@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FintechYazilim</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/favicon/favicon-16x16.png" />
+    <link rel="shortcut icon" href="~/favicon/favicon.ico" />
+    <link rel="manifest" href="~/favicon/site.webmanifest" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/FintechYazilim.styles.css" asp-append-version="true" />
+    @if (ViewData["Title"]?.ToString() == "Blog")
+    {
+        <link rel="stylesheet" href="~/css/blog.css" asp-append-version="true" />
+    }
+    @if (ViewData["Title"]?.ToString() == "Blog Detail")
+    {
+        <link rel="stylesheet" href="~/css/blog-detail.css" asp-append-version="true" />
+    }
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="~/images/fintech_icon.svg" alt="FinTech Logo" class="navbar-logo">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item dropdown products-dropdown">
+                            <a class="nav-link dropdown-toggle" href="@Url.Action("Products", "Home")" role="button">
+                                Ürünler
+                            </a>
+                            <div class="dropdown-menu products-mega-menu">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <!-- Main Products Section -->
+                                        <div class="col-lg-8">
+                                            <h6 class="mega-menu-title">Ürünler</h6>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Trading Platform">
+                                                        </div>
+                                                        <h6>Trading Platform</h6>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Back Office">
+                                                        </div>
+                                                        <h6>Back Office Solutions</h6>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Mobile Trading">
+                                                        </div>
+                                                        <h6>Mobile Trading</h6>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Algorithmic Trading">
+                                                        </div>
+                                                        <h6>Algorithmic Trading</h6>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Market Maker">
+                                                        </div>
+                                                        <h6>Market Maker</h6>
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                        <div class="mega-product-image">
+                                                            <img src="/images/bg-special.jpg" alt="Risk Management">
+                                                        </div>
+                                                        <h6>Risk Management</h6>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Other Products Section -->
+                                        <div class="col-lg-4">
+                                            <div class="other-products-wrapper">
+                                                <div class="other-products-header">
+                                                    <h6 class="mega-menu-title">Diğer Ürünler</h6>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12 mb-3">
+                                                        <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                            <div class="mega-product-image">
+                                                                <img src="/images/bg-special.jpg" alt="SGK Teşvik">
+                                                            </div>
+                                                            <h6>SGK Teşvik</h6>
+                                                        </a>
+                                                    </div>
+                                                    <div class="col-md-12 mb-3">
+                                                        <a href="@Url.Action("Products", "Home")" class="mega-product-item">
+                                                            <div class="mega-product-image">
+                                                                <img src="/images/bg-special.jpg" alt="Security Solutions">
+                                                            </div>
+                                                            <h6>Security Solutions</h6>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div class="other-products-footer">
+                                                    <a href="@Url.Action("Products", "Home")" class="view-all-products">
+                                                        <span>Tüm Ürünleri Görüntüle</span>
+                                                        <i class="fas fa-arrow-right"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("About", "Home")">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Blog", "Home")">Blog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Contact", "Home")">İletişim</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Career", "Home")">Kariyer</a>
+                        </li>
+                    </ul>
+
+                    <div class="navbar-actions">
+                        <button class="btn-language-toggle" id="languageToggle" type="button">
+                            <img src="~/images/flags/tr.png" alt="TR" class="flag-icon-img" />
+                            <span class="lang-code">TR</span>
+                        </button>
+
+                        <div class="theme-toggle">
+                            <input type="checkbox" id="themeSwitch" class="theme-switch-input">
+                            <label for="themeSwitch" class="theme-switch-label">
+                                <i class="fas fa-sun sun-icon"></i>
+                                <i class="fas fa-moon moon-icon"></i>
+                                <span class="theme-switch-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-main">
+        <div class="container">
+            <div class="footer-content">
+                <div class="row">
+                    <!-- Company Info -->
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="footer-section">
+                            <div class="footer-logo">
+                                <img src="~/images/fintech_icon.svg" alt="FinTech Logo" class="footer-logo-img">
+                            </div>
+                            <div class="footer-social">
+                                <a href="#" class="social-link" aria-label="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-link" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-link" aria-label="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="footer-section">
+                            <h4 class="footer-title">İletişim</h4>
+                            <ul class="footer-contact">
+                                <li>
+                                    <i class="fas fa-envelope"></i>
+                                    <a href="mailto:info@fintechyazilim.com">info@fintechyazilim.com</a>
+                                </li>
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Sakarya Üniversitesi Teknoloji Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-phone"></i>
+                                    <a href="tel:+905419045752">+90 541 904 57 52</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                        <div class="footer-section">
+                            <h4 class="footer-title">Başlıca Ürünlerimiz</h4>
+                            <ul class="footer-links">
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Trading Platform
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Back Office Software
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Mobile Trading App
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Algorithmic Trading
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Market Maker Solutions
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Sitemap -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-section">
+                            <h4 class="footer-title">Site Haritası</h4>
+                            <ul class="footer-links">
+                                <li>
+                                    <a href="@Url.Action("Index", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Ana Sayfa
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Products", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Ürünler
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("About", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Hakkımızda
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Blog", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Blog
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Contact", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        İletişim
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("Career", "Home")">
+                                        <i class="fas fa-chevron-right"></i>
+                                        Kariyer
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="copyright-text">
+                            &copy; 2026 <strong>FinTech Yazılım</strong>. Tüm hakları saklıdır.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <ul class="footer-bottom-links">
+                            <li><a href="#">Gizlilik Politikası</a></li>
+                            <li><a href="#">Kullanım Koşulları</a></li>
+                            <li><a href="#">KVKK</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll to Top Button with Progress -->
+        <div class="scroll-to-top" id="scrollToTop">
+            <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+            </svg>
+        </div>
+    </footer>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,159 @@
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<!-- Blog Page -->
+<main class="blog-page">
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <div class="hero-badge">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog & Haberler</span>
+                    </div>
+                    <h1 class="hero-title">Fintech Dünyasından<br><span class="gradient-text">Haberler ve İçerikler</span></h1>
+                    <p class="hero-description">Kripto para, blockchain teknolojisi ve dijital finans dünyasındaki en güncel haberler, analizler ve eğitici içerikler.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Elements -->
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="grid-pattern"></div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-content-section">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <div class="blog-sidebar" data-aos="fade-right">
+                        <!-- Search Box -->
+                        <div class="sidebar-widget search-widget">
+                            <div class="search-box">
+                                <input type="text" class="search-input" placeholder="Blog ara..." id="blogSearch">
+                                <button class="search-btn">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="sidebar-widget categories-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-folder"></i>
+                                Kategoriler
+                            </h3>
+                            <ul class="category-list" id="categoryList">
+                                <li class="category-item active" data-category="all">
+                                    <span class="category-name">Tümü</span>
+                                    <span class="category-count" id="countAll">0</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Recent Posts -->
+                        <div class="sidebar-widget recent-posts-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-clock"></i>
+                                Son Yazılar
+                            </h3>
+                            <div class="recent-posts-list" id="recentPostsList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="sidebar-widget tags-widget">
+                            <h3 class="widget-title">
+                                <i class="fas fa-tags"></i>
+                                Etiketler
+                            </h3>
+                            <div class="tags-container" id="tagsList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-9">
+                    <!-- Filter Bar -->
+                    <div class="blog-filter-bar" data-aos="fade-up">
+                        <div class="filter-left">
+                            <span class="results-count">
+                                <strong id="resultsCount">0</strong> yazı bulundu
+                            </span>
+                        </div>
+                        <div class="filter-right">
+                            <select class="filter-select" id="sortSelect">
+                                <option value="newest">En Yeni</option>
+                                <option value="oldest">En Eski</option>
+                                <option value="popular">En Popüler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Blog Grid -->
+                    <div class="blog-grid" id="blogGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="blog-pagination" id="blogPagination">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- No Results -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>Sonuç Bulunamadı</h3>
+                        <p>Arama kriterlerinize uygun blog yazısı bulunamadı. Lütfen farklı bir arama deneyin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" data-aos="fade-up">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="newsletter-content">
+                            <i class="fas fa-envelope-open-text newsletter-icon"></i>
+                            <h2 class="newsletter-title">Blog Güncellemelerini Kaçırmayın</h2>
+                            <p class="newsletter-description">En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="newsletter-form" id="newsletterForm">
+                            <div class="form-group">
+                                <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" required>
+                                <button type="submit" class="newsletter-btn">
+                                    <span>Abone Ol</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <p class="newsletter-privacy">
+                                <i class="fas fa-lock"></i>
+                                Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/blog.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,96 @@
+@model IReadOnlyList<FintechYazilim.Models.ProductDetailViewModel>
+@{
+    ViewData["Title"] = "Ürünlerimiz";
+}
+
+<!-- Products Hero Section -->
+<section class="products-hero">
+    <div class="container">
+        <div class="products-hero-content text-center" data-aos="fade-up">
+            <h1 class="products-hero-title">Ürünlerimiz</h1>
+            <p class="products-hero-description">
+                Finans sektöründeki şirketlere özelleştirilmiş yazılım çözümleri ve Fintech alanındaki 
+                uzmanlığımızı sağlayarak, müşterilerimizin büyümelerine ve rekabet avantajı elde etmelerine 
+                yardımcı olmaktayız.
+            </p>
+            <div class="products-features">
+                <div class="feature-badge" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Perfect Responsive</span>
+                </div>
+                <div class="feature-badge" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Modern Design</span>
+                </div>
+                <div class="feature-badge" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-check-circle"></i>
+                    <span>High Performance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Grid Section -->
+<section class="products-grid-section">
+    <div class="container">
+        <div class="row g-4">
+            @for (var index = 0; index < Model.Count; index++)
+            {
+                var product = Model[index];
+                var animationDelay = 100 + (index % 3) * 100;
+                var heroImage = product.Images.Count > 0 ? product.Images[0] : string.Empty;
+                var detailUrl = Url.RouteUrl("product-detail", new { slug = product.Slug });
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@animationDelay">
+                    <div class="product-card-wrapper">
+                        <div class="product-card">
+                            <div class="product-image-container">
+                                <div class="product-image">
+                                    <img src="@heroImage" alt="@product.Title">
+                                    <a class="product-hover-panel" href="@detailUrl" aria-label="@product.Title detaylı bilgi">
+                                        <span class="product-hover-title">Detaylı Bilgi</span>
+                                        <span class="product-hover-subtitle">Ürünü yakından inceleyin</span>
+                                        <span class="product-hover-icon">
+                                            <i class="fas fa-arrow-right"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">@product.Title</h3>
+                                <p class="product-description">@product.ShortDescription</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="products-cta-section">
+    <div class="container">
+        <div class="products-cta-card" data-aos="fade-up">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">Ürünlerimiz Hakkında Detaylı Bilgi Almak İster Misiniz?</h2>
+                    <p class="cta-description">Uzman ekibimiz size en uygun çözümü sunmak için hazır</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="@Url.Action("Contact", "Home")" class="btn btn-primary btn-lg cta-btn">
+                        <i class="fas fa-phone"></i>
+                        İletişime Geçin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,316 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <div class="hero-badge" data-aos="fade-up">
+                    <i class="fas fa-star"></i>
+                    <span>Sektörde Öncü</span>
+                </div>
+                
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                    Hızlı, Güvenilir, Yenilikçi
+                    <span class="gradient-text">Fintech Yazılımı</span>
+                </h1>
+                
+                <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
+                    Fintech Yazılım finans sektörüne danışmanlık ve yazılım geliştirme hizmetleri sunmaktadır. 
+                    Müşterilerimize sunduğumuz kaliteli hizmeti belirleyen en önemli faktör, piyasa alım-satım 
+                    işlemleri konusundaki tecrübemiz ve köklü sektör bilgimizdir.
+                </p>
+                
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                    <a href="@Url.Action("Contact", "Home")" class="btn btn-primary btn-lg hero-btn">
+                        <i class="fas fa-envelope"></i>
+                        İletişime Geçin
+                    </a>
+                    <a href="@Url.Action("Products", "Home")" class="btn btn-outline btn-lg hero-btn">
+                        <i class="fas fa-box"></i>
+                        Ürünlerimiz
+                    </a>
+                </div>
+                
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Yıllık Tecrübe</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>200+</h3>
+                        <p>Mutlu Müşteri</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>99.9%</h3>
+                        <p>Uptime</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 hero-visual" data-aos="fade-left" data-aos-delay="200">
+                <div class="platform-mockup">
+                    <div class="mockup-glow"></div>
+                    <div class="mockup-container">
+                        <div class="browser-header">
+                            <div class="browser-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="chart-container">
+                                <canvas id="tradingChart"></canvas>
+                            </div>
+                            <div class="trading-info">
+                                <div class="price-display">
+                                    <span class="symbol">BTC/USD</span>
+                                    <span class="price">$45,234.56</span>
+                                    <span class="change positive">+2.45%</span>
+                                </div>
+                                <div class="trading-actions">
+                                    <button class="trade-btn buy">BUY</button>
+                                    <button class="trade-btn sell">SELL</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-1" data-aos="fade-up" data-aos-delay="600">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Güvenli İşlem</span>
+                    </div>
+                    <div class="floating-card card-2" data-aos="fade-up" data-aos-delay="700">
+                        <i class="fas fa-bolt"></i>
+                        <span>Hızlı İşlem</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="grid-pattern"></div>
+    </div>
+</section>
+
+<!-- Brand Carousel Section -->
+<section class="brand-carousel-section">
+    <div class="brand-carousel-wrapper">
+        <div class="brand-carousel-track" id="brandCarousel">
+            <!-- First set -->
+            <a class="brand-item" href="https://www.takasbank.com.tr/tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/takasbank.png" alt="Takasbank">
+                </div>
+                <span class="brand-name">Takasbank</span>
+            </a>
+            
+            <a class="brand-item" href="https://www.mkk.com.tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/mkk-logo.png" alt="Merkezi Kayıt İstanbul">
+                </div>
+                <span class="brand-name">Merkezi Kayıt İstanbul</span>
+            </a>
+
+            <a class="brand-item" href="https://www.borsaistanbul.com" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/bist.png" alt="Borsa İstanbul">
+                </div>
+                <span class="brand-name">Borsa İstanbul</span>
+            </a>
+            
+            <!-- Second set (duplicate for seamless loop) -->
+            <a class="brand-item" href="https://www.takasbank.com.tr/tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/takasbank.png" alt="Takasbank">
+                </div>
+                <span class="brand-name">Takasbank</span>
+            </a>
+            
+            <a class="brand-item" href="https://www.mkk.com.tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/mkk-logo.png" alt="Merkezi Kayıt İstanbul">
+                </div>
+                <span class="brand-name">Merkezi Kayıt İstanbul</span>
+            </a>
+
+            <a class="brand-item" href="https://www.borsaistanbul.com" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/bist.png" alt="Borsa İstanbul">
+                </div>
+                <span class="brand-name">Borsa İstanbul</span>
+            </a>
+
+            <!-- Third set (duplicate for seamless loop) -->
+            <a class="brand-item" href="https://www.takasbank.com.tr/tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/takasbank.png" alt="Takasbank">
+                </div>
+                <span class="brand-name">Takasbank</span>
+            </a>
+            
+            <a class="brand-item" href="https://www.mkk.com.tr" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/mkk-logo.png" alt="Merkezi Kayıt İstanbul">
+                </div>
+                <span class="brand-name">Merkezi Kayıt İstanbul</span>
+            </a>
+
+            <a class="brand-item" href="https://www.borsaistanbul.com" target="_blank" rel="noopener noreferrer">
+                <div class="brand-logo">
+                    <img src="~/images/brands/bist.png" alt="Borsa İstanbul">
+                </div>
+                <span class="brand-name">Borsa İstanbul</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Solutions Slider Section -->
+<section class="solutions-section" id="solutions">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <h2 class="section-title">Çözümlerimiz</h2>
+            <p class="section-subtitle">Modern ve yenilikçi fintech çözümleri ile işinizi bir üst seviyeye taşıyın</p>
+        </div>
+        
+        <div class="solutions-slider-wrapper" data-aos="fade-up" data-aos-delay="200">
+            <div class="swiper solutionsSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Solution Card 1 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="solution-badge">HIGH FREQUENCY</div>
+                            <h3 class="solution-title">Yüksek Frekanslı Alım Satım</h3>
+                            <p class="solution-description">
+                                Yüksek frekanslı-düşük gecikme uygulamalarla mikro saniyeler içinde işlem 
+                                yapabilen ve karlılığınızı maksimize eder. Tüm gecikmeleri ortadan kaldırır 
+                                ve değişime giden yolunuzu kısaltır.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Card 2 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="solution-badge">RELIABILITY</div>
+                            <h3 class="solution-title">Yüksek Performans ve Güvenirlik</h3>
+                            <p class="solution-description">
+                                Tüm seviyelerde optimizasyonlarla en iyi performans veren (hardware, OS, software, 
+                                network) seçimi ve uyumu.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Card 3 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <div class="solution-badge">ALGORITHMIC</div>
+                            <h3 class="solution-title">Algoritmik Ticaret</h3>
+                            <p class="solution-description">
+                                Daha iyi kontrol ve kazanç için deneyiminizi yazılıma dönüştürün. Her stratejiyi 
+                                uygulanabilir ve uygulanabilir hale getirin.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Card 4 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="solution-badge">AI & ML</div>
+                            <h3 class="solution-title">Yapay Zeka ve Makine Öğrenimi</h3>
+                            <p class="solution-description">
+                                Yapay zeka ve makine öğrenimi ile stratejilerinizi günden güne geliştirin. 
+                                Piyasa koşullarına daha iyi uyum sağlayın.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Card 5 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="solution-badge">FAST & SAFE</div>
+                            <h3 class="solution-title">Web Trade</h3>
+                            <p class="solution-description">
+                                Tek Platform, Çok Seçenek ! bütünleşik, çok kanalı ve üçlü uca kurumsal yazılım 
+                                çözümüz ile sermaye piyasalarında faaliyet gösteren aracı kurum ve bankaların 
+                                ihtiyaçlarına yönelik çözümler.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Card 6 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="solution-badge">MARKET MAKER</div>
+                            <h3 class="solution-title">Piyasa Yapıcılığı Uygulaması</h3>
+                            <p class="solution-description">
+                                Piyasa yapıcılık ürünü ile borsanın vermiş olduğu kurallar çerçevesinde kendi 
+                                formülünüz ile hesaplanan opsiyon sözleşmelerine emir girerek piyasa oluşturulması sağlanır.
+                            </p>
+                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
+                                Detaylı Bilgi
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"><i class="fas fa-chevron-left"></i></div>
+                <div class="swiper-button-next"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}

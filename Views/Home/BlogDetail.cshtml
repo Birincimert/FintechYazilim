@@ -1,0 +1,146 @@
+@{
+    ViewData["Title"] = "Blog Detail";
+    var blogId = ViewBag.BlogId;
+}
+
+<!-- Blog Detail Page -->
+<main class="blog-detail-page">
+    <!-- Hero Section -->
+    <section class="blog-detail-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <!-- Back Link -->
+                    <a href="/Home/Blog" class="back-link" data-aos="fade-right">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Bloga Dön</span>
+                    </a>
+
+                    <!-- Blog Header -->
+                    <div class="blog-header" data-aos="fade-up" id="blogHeader">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-detail-content">
+        <div class="container">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="col-lg-8 mx-auto">
+                    <!-- Featured Image -->
+                    <div class="blog-featured-image" data-aos="fade-up" id="featuredImage">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Blog Content -->
+                    <article class="blog-article" data-aos="fade-up" id="blogContent">
+                        <!-- Populated by JavaScript -->
+                    </article>
+
+                    <!-- Tags -->
+                    <div class="blog-tags-section" data-aos="fade-up" id="blogTags">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Author Box -->
+                    <div class="author-box" data-aos="fade-up" id="authorBox">
+                        <!-- Populated by JavaScript -->
+                    </div>
+
+                    <!-- Social Share -->
+                    <div class="social-share-box" data-aos="fade-up">
+                        <h4 class="share-title">
+                            <i class="fas fa-share-alt"></i>
+                            Bu Yazıyı Paylaş
+                        </h4>
+                        <div class="share-buttons">
+                            <button class="share-btn twitter" onclick="shareOnTwitter()">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </button>
+                            <button class="share-btn facebook" onclick="shareOnFacebook()">
+                                <i class="fab fa-facebook-f"></i>
+                                <span>Facebook</span>
+                            </button>
+                            <button class="share-btn linkedin" onclick="shareOnLinkedIn()">
+                                <i class="fab fa-linkedin-in"></i>
+                                <span>LinkedIn</span>
+                            </button>
+                            <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                            <button class="share-btn copy" onclick="copyLink()">
+                                <i class="fas fa-link"></i>
+                                <span>Linki Kopyala</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Posts -->
+    <section class="related-posts-section" data-aos="fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title">
+                        <i class="fas fa-book-open"></i>
+                        İlgili Yazılar
+                    </h2>
+                </div>
+            </div>
+            <div class="row" id="relatedPosts">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" data-aos="fade-up">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="newsletter-content">
+                            <i class="fas fa-envelope-open-text newsletter-icon"></i>
+                            <h2 class="newsletter-title">Blog Güncellemelerini Kaçırmayın</h2>
+                            <p class="newsletter-description">En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="newsletter-form" id="newsletterForm">
+                            <div class="form-group">
+                                <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" required>
+                                <button type="submit" class="newsletter-btn">
+                                    <span>Abone Ol</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <p class="newsletter-privacy">
+                                <i class="fas fa-lock"></i>
+                                Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Link Copied Toast -->
+<div class="toast-notification" id="linkCopiedToast">
+    <i class="fas fa-check-circle"></i>
+    <span>Link panoya kopyalandı!</span>
+</div>
+
+@section Scripts {
+    <script src="~/js/blog-detail.js" asp-append-version="true"></script>
+}

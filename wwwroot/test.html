@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+</head>
+<body>
+    <h1>Test Page - Cache Buster</h1>
+    <p>Current Time: <span id="time"></span></p>
+    <p>This page tests if JavaScript is loading correctly.</p>
+    
+    <button id="testBtn">Test Language Toggle</button>
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString();
+        document.getElementById('testBtn').addEventListener('click', function() {
+            document.getElementById('result').innerHTML = 
+                '<p style="color: green;">JavaScript is working! ✓</p>' +
+                '<p>Flag images exist:</p>' +
+                '<img src="/images/flags/tr.png" alt="TR" style="width:50px"> ' +
+                '<img src="/images/flags/eng.png" alt="EN" style="width:50px">';
+        });
+    </script>
+</body>
+</html>

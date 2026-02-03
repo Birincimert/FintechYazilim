@@ -1,0 +1,95 @@
+@model FintechYazilim.Models.ProductDetailViewModel
+@{
+    ViewData["Title"] = $"{Model.Title} Detay";
+    var mainImage = Model.Images.Count > 0 ? Model.Images[0] : string.Empty;
+}
+
+<section class="product-detail-hero">
+    <div class="container">
+        <div class="product-detail-header" data-aos="fade-up">
+            <a class="product-back-link" href="@Url.Action("Products", "Home")">
+                <i class="fas fa-arrow-left"></i>
+                Ürünlerimize Dön
+            </a>
+            <span class="product-detail-badge">Ürün Detayı</span>
+            <h1 class="product-detail-title">@Model.Title</h1>
+            <p class="product-detail-subtitle">@Model.ShortDescription</p>
+        </div>
+    </div>
+</section>
+
+<section class="product-detail-content">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="product-gallery">
+                    <div class="product-main-image">
+                        <img src="@mainImage" alt="@Model.Title">
+                    </div>
+                    @if (Model.Images.Count > 1)
+                    {
+                        <div class="product-thumbnail-grid">
+                            @for (var index = 1; index < Model.Images.Count; index++)
+                            {
+                                <div class="product-thumbnail">
+                                    <img src="@Model.Images[index]" alt="@Model.Title görsel @index">
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="product-detail-card">
+                    <h2 class="product-detail-heading">Ürün Hakkında</h2>
+                    <p class="product-detail-description">@Model.Description</p>
+                    <div class="product-detail-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Kurumsal güvenlik ve sürdürülebilir mimari</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Esnek yapılandırma ve entegrasyon seçenekleri</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Veri odaklı yönetim ve raporlama altyapısı</span>
+                        </div>
+                    </div>
+                    <a class="product-detail-cta" href="@Url.Action("Contact", "Home")">
+                        Teklif Alın
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="product-features-section">
+    <div class="container">
+        <div class="product-features-header" data-aos="fade-up">
+            <h2 class="product-features-title">Anahtar Özellikler</h2>
+            <p class="product-features-subtitle">Ürünün fark yaratan yetkinliklerini öne çıkaran seçilmiş özellikler.</p>
+        </div>
+        <div class="row g-4">
+            @for (var index = 0; index < Model.KeyFeatures.Count; index++)
+            {
+                var delay = 100 + (index * 100);
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@delay">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <p class="feature-text">@Model.KeyFeatures[index]</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/product-detail.css" asp-append-version="true" />
+}

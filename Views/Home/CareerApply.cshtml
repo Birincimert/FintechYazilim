@@ -1,0 +1,297 @@
+@{
+    ViewData["Title"] = "İş Başvurusu";
+    var position = ViewBag.Position ?? "Pozisyon";
+}
+
+<!-- Application Hero Section -->
+<section class="application-hero">
+    <div class="container">
+        <div class="application-hero-content" data-aos="fade-up">
+            <a href="@Url.Action("Career", "Home")" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                <span>Tüm İlanlar</span>
+            </a>
+            <h1 class="application-hero-title">@position</h1>
+            <div class="job-meta-info">
+                <span class="meta-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Türkiye, Sakarya
+                </span>
+                <span class="meta-item">
+                    <i class="far fa-clock"></i>
+                    Tam Zamanlı
+                </span>
+                <span class="meta-item">
+                    <i class="fas fa-briefcase"></i>
+                    Orta Seviye
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="application-content-section">
+    <div class="container">
+        <div class="row">
+            <!-- Job Details Column -->
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="job-details-card">
+                    <h2 class="details-title">Pozisyon Detayları</h2>
+                    
+                    <!-- Job Overview -->
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Genel Bakış
+                        </h3>
+                        <p class="section-text">
+                            Bu pozisyon için ekibimize katılacak yetenekli bir profesyonel arıyoruz. 
+                            Finans teknolojileri alanında yenilikçi projelerde yer alacak ve 
+                            kariyerinizi geliştirme fırsatı bulacaksınız.
+                        </p>
+                    </div>
+
+                    <!-- Responsibilities -->
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Sorumluluklar
+                        </h3>
+                        <ul class="requirements-list">
+                            <li>Bilgisayar Mühendisliği ya da diğer mühendislik bölümlerinden mezuniyet</li>
+                            <li>.Net core framework'üne ve c# programlama diline hakimsen</li>
+                            <li>Agile-Scrum çalışma metodolojisi tam sana göre ise</li>
+                            <li>Microservice, mimarisi Redis, ve RabbitMQ konularında bilgi/tecrübe sahibiysen</li>
+                            <li>Object oriented tasarım ve uygulama geliştirme süreçleri ilgini çekiyorsa</li>
+                            <li>T-sql ve webAPI konusunda bilgin varsa, bu iş bizce tam sana göre, başvuru yapmak için hiç bekleme dersi</li>
+                            <li>Yeni şeyler öğrenmek ve kişisel gelişim önemlidir</li>
+                            <li>Literatür takip edecek seviyede İngilizcem var "Takım çalışması benim işim" diyorsan, takımınızda yerinizi almaya şimdi bir adım daha yakınsınız</li>
+                            <li>Sakarya'da ikamet edebilecek .Net Core Yazılım Mühendisi arayışımız bulunmaktadır</li>
+                        </ul>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-check-circle"></i>
+                            Aranan Özellikler
+                        </h3>
+                        <ul class="requirements-list">
+                            <li>En az 3 yıl ilgili alanda deneyim</li>
+                            <li>Modern teknolojilere hakim</li>
+                            <li>Takım çalışmasına yatkın</li>
+                            <li>Problem çözme yeteneği gelişmiş</li>
+                            <li>İyi seviye İngilizce bilgisi</li>
+                        </ul>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-gift"></i>
+                            Sunduklarımız
+                        </h3>
+                        <div class="benefits-grid">
+                            <div class="benefit-item">
+                                <i class="fas fa-home"></i>
+                                <span>Hibrit Çalışma</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Sağlık Sigortası</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Eğitim Desteği</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-utensils"></i>
+                                <span>Yemek Kartı</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-coffee"></i>
+                                <span>Ücretsiz Kahve</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Sosyal Aktiviteler</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Form Column -->
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="application-form-card">
+                    <div class="form-header">
+                        <h2 class="form-title">Başvuru Formu</h2>
+                        <p class="form-description">
+                            Lütfen aşağıdaki formu eksiksiz doldurun. En kısa sürede size geri dönüş yapacağız.
+                        </p>
+                    </div>
+
+                    <form id="applicationForm" class="application-form">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Kişisel Bilgiler</h3>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">
+                                            <i class="fas fa-user"></i>
+                                            İsim
+                                        </label>
+                                        <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Adınız" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">
+                                            <i class="fas fa-user"></i>
+                                            Soyisim
+                                        </label>
+                                        <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Soyadınız" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope"></i>
+                                            Email Adresi
+                                        </label>
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="ornek@email.com" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">
+                                            <i class="fas fa-phone"></i>
+                                            Telefon
+                                        </label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="+90 5XX XXX XX XX" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Profesyonel Bilgiler</h3>
+                            
+                            <div class="form-group">
+                                <label for="linkedinUrl" class="form-label">
+                                    <i class="fab fa-linkedin"></i>
+                                    LinkedIn Profil Adresi
+                                </label>
+                                <input type="url" class="form-control" id="linkedinUrl" name="linkedinUrl" placeholder="https://linkedin.com/in/kullaniciadi">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="githubUrl" class="form-label">
+                                    <i class="fab fa-github"></i>
+                                    GitHub Profil Adresi
+                                </label>
+                                <input type="url" class="form-control" id="githubUrl" name="githubUrl" placeholder="https://github.com/kullaniciadi">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="experience" class="form-label">
+                                    <i class="fas fa-briefcase"></i>
+                                    Deneyim Yılı
+                                </label>
+                                <select class="form-control" id="experience" name="experience" required>
+                                    <option value="">Seçiniz</option>
+                                    <option value="0-1">0-1 yıl</option>
+                                    <option value="1-3">1-3 yıl</option>
+                                    <option value="3-5">3-5 yıl</option>
+                                    <option value="5-10">5-10 yıl</option>
+                                    <option value="10+">10+ yıl</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Ek Bilgiler</h3>
+                            
+                            <div class="form-group">
+                                <label for="coverLetter" class="form-label">
+                                    <i class="fas fa-file-alt"></i>
+                                    Neden FinTech'te çalışmak istiyorsunuz? (İsteğe bağlı)
+                                </label>
+                                <textarea class="form-control" id="coverLetter" name="coverLetter" rows="5" placeholder="Kendinizi tanıtın ve bu pozisyona neden uygun olduğunuzu açıklayın..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cv" class="form-label">
+                                    <i class="fas fa-file-upload"></i>
+                                    CV Yükle
+                                </label>
+                                <div class="file-upload-wrapper">
+                                    <input type="file" class="form-control file-input" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                                    <label for="cv" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span class="file-upload-text">Dosya seçin veya sürükleyin</span>
+                                        <span class="file-upload-info">PDF, DOC, DOCX (Max 5MB)</span>
+                                    </label>
+                                    <div class="file-upload-name"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="consent" name="consent" required>
+                                    <label class="form-check-label" for="consent">
+                                        <a href="#" class="consent-link">KVKK Aydınlatma Metni</a>'ni okudum ve kabul ediyorum
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <span class="btn-text">Başvuruyu Gönder</span>
+                                <span class="btn-icon">
+                                    <i class="fas fa-paper-plane"></i>
+                                </span>
+                                <span class="btn-loading">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div class="success-modal" id="successModal">
+    <div class="success-modal-content" data-aos="zoom-in">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="success-title">Başvurunuz Alındı!</h2>
+        <p class="success-message">
+            Başvurunuz için teşekkür ederiz. CV'nizi inceleyip en kısa sürede size geri dönüş yapacağız.
+        </p>
+        <button class="btn-close-modal" onclick="closeSuccessModal()">
+            Tamam
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="~/css/career-apply.css" asp-append-version="true" />
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="~/js/career-apply.js" asp-append-version="true"></script>
+}
