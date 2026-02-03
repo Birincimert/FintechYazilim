@@ -1,0 +1,174 @@
+@{
+    ViewData["Title"] = "Kariyer Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Career Management Page -->
+<div class="admin-career-container">
+    <!-- Header -->
+    <div class="admin-top-header">
+        <div class="header-title">
+            <h1>Kariyer Yönetimi</h1>
+            <p class="header-subtitle">İş ilanlarını ekleyin, düzenleyin ve yönetin</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-primary" id="newJobBtn">
+                <i class="fas fa-plus"></i>
+                Yeni İş İlanı
+            </button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-career-content">
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="list">
+                <i class="fas fa-list"></i>
+                İş İlanları
+            </button>
+            <button class="tab-btn" data-tab="editor">
+                <i class="fas fa-edit"></i>
+                İlan Ekle/Düzenle
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- List Tab -->
+            <div class="tab-pane active" id="list">
+                <div class="jobs-list-header">
+                    <input type="text" class="search-input" id="jobSearch" placeholder="İş ilanı ara...">
+                    <span class="result-count">Toplam: <span id="jobCount">0</span> iş ilanı</span>
+                </div>
+
+                <div class="jobs-list" id="jobsList">
+                    <!-- Jobs will be loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyJobsState" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Henüz iş ilanı yok</p>
+                </div>
+            </div>
+
+            <!-- Editor Tab -->
+            <div class="tab-pane" id="editor">
+                <form id="jobForm" class="job-form">
+                    <input type="hidden" id="jobId" name="jobId" value="">
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="jobTitle">İş İlanı Başlığı *</label>
+                        <input type="text" class="form-control" id="jobTitle" placeholder="Pozisyon başlığını giriniz" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="jobDescription">Açıklama *</label>
+                        <textarea class="form-control" id="jobDescription" rows="4" placeholder="İş ilanı açıklamasını yazınız" required></textarea>
+                    </div>
+
+                    <!-- Overview -->
+                    <div class="form-group">
+                        <label for="jobOverview">Genel Bakış *</label>
+                        <textarea class="form-control" id="jobOverview" rows="4" placeholder="Pozisyon hakkında genel bilgi..." required></textarea>
+                    </div>
+
+                    <!-- Responsibilities -->
+                    <div class="form-group">
+                        <label for="jobResponsibilities">Sorumluluklar (her satırda bir) *</label>
+                        <textarea class="form-control" id="jobResponsibilities" rows="6" placeholder="Sorumluluk 1&#10;Sorumluluk 2&#10;Sorumluluk 3..." required></textarea>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="jobCategory">Kategori *</label>
+                        <select class="form-control" id="jobCategory" required>
+                            <option value="">Kategori seçiniz</option>
+                            <option value="backend">Arka Uç Geliştiricisi</option>
+                            <option value="frontend">Ön Uç Geliştiricisi</option>
+                            <option value="fullstack">Full Stack Geliştiricisi</option>
+                            <option value="devops">DevOps Mühendisi</option>
+                            <option value="qa">QA Mühendisi</option>
+                            <option value="pm">Proje Yöneticisi</option>
+                        </select>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="jobLocation">Konum *</label>
+                        <input type="text" class="form-control" id="jobLocation" placeholder="Türkiye, Sakarya" required>
+                    </div>
+
+                    <!-- Job Type -->
+                    <div class="form-group">
+                        <label for="jobType">İş Türü *</label>
+                        <select class="form-control" id="jobType" required>
+                            <option value="">İş türü seçiniz</option>
+                            <option value="Tam Zamanlı">Tam Zamanlı</option>
+                            <option value="Yarı Zamanlı">Yarı Zamanlı</option>
+                            <option value="Stajyer">Stajyer</option>
+                            <option value="Uzaktan">Uzaktan</option>
+                        </select>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="form-group">
+                        <label for="jobRequirements">Aranan Özellikler (her satırda bir) *</label>
+                        <textarea class="form-control" id="jobRequirements" rows="4" placeholder="Gereksinim 1&#10;Gereksinim 2&#10;Gereksinim 3&#10;Gereksinim 4" required></textarea>
+                    </div>
+
+                    <!-- Badge -->
+                    <div class="form-group">
+                        <label for="jobBadge">Badge/Etiket *</label>
+                        <input type="text" class="form-control" id="jobBadge" placeholder="Tam Zamanlı" required>
+                    </div>
+
+                    <!-- Is Active -->
+                    <div class="form-group checkbox">
+                        <label>
+                            <input type="checkbox" id="jobActive" checked>
+                            <span>Bu iş ilanı aktiftir</span>
+                        </label>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitJobBtn">
+                            <i class="fas fa-save"></i>
+                            Kaydet
+                        </button>
+                        <button type="reset" class="btn-secondary" id="cancelJobBtn">
+                            <i class="fas fa-times"></i>
+                            İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteJobModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">İş İlanını Sil</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Bu iş ilanını silmek istediğinizden emin misiniz?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-dismiss="modal">İptal</button>
+                <button type="button" class="btn-danger" id="confirmDeleteJobBtn">Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-career-management.js" asp-append-version="true"></script>
+}

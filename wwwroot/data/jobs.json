@@ -1,0 +1,64 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "C# Yazılım Geliştiricisi",
+      "description": "Ekibimize katılmak üzere, deneyimli ve son derece motive olmuş bir C# yazılım geliştiricisi arıyoruz. Başarılı adayların yazılım geliştirme konusunda güçlü bir arka planı olmalı ve yüksek kaliteli C# uygulamalarını teslim etme konusunda kanıtlanmış bir başarı geçmişi olmalıdır.",
+      "overview": "Fintech sektöründe öncü bir şirket olan FinTech Yazılım'da C# yazılım geliştiricisi olarak yüksek performanslı finansal uygulamalar geliştirme sorumluluğunuz olacak. Kurumsal düzeyde projelerde çalışmak, modern teknolojiler kullanmak ve deneyimli bir ekiple birlikte başarılı ürünler ortaya koymak için benzersiz bir fırsat.",
+      "responsibilities": [
+        "ASP.NET Core kullanarak RESTful API'ler ve web uygulamaları geliştirmek",
+        "Entity Framework Core ile veritabanı işlemleri gerçekleştirmek",
+        "Kod kalitesini yüksek tutmak ve yazılım geliştirme best practice'lerini takip etmek",
+        "Ekip üyeleriyle iş birliği yaparak kompleks sorunları çözmek",
+        "Sistem performansını optimize etmek ve güvenlik açıklarını kapatmak",
+        "Yazılan kodun testlerini yazmak ve kod review süreçlerine katılmak"
+      ],
+      "category": "backend",
+      "categoryLabel": "Arka Uç Geliştiricisi",
+      "location": "Türkiye, Sakarya",
+      "jobType": "Tam Zamanlı",
+      "badge": "Tam Zamanlı",
+      "icon": "fa-server",
+      "requirements": [
+        "C# ve .NET Core konusunda en az 3 yıl deneyim",
+        "ASP.NET Core, Entity Framework bilgisi",
+        "RESTful API geliştirme deneyimi",
+        "SQL ve NoSQL veritabanı bilgisi"
+      ],
+      "createdDate": "2024-01-20",
+      "updatedDate": "2024-01-20",
+      "isActive": true,
+      "postedBy": "Yönetici"
+    },
+    {
+      "id": 2,
+      "title": "Vue.js, React.js Ön Uç Geliştiricisi",
+      "description": "Ekibimize katılmak üzere, yetenekli bir Vue.js ve React.js geliştiricisi arıyoruz. Vue.js ve React.js geliştirici olarak, Vue.js çerçevesini kullanarak web uygulamalarını oluşturma ve bakımını yapma sorumluluğu üstleneceksiniz.",
+      "overview": "Modern web teknolojileriyle son kullanıcılar için etkileyici ve responsive web uygulamaları geliştirme fırsatı. FinTech Yazılım'da ön uç geliştirici olarak, kullanıcı deneyimini geliştirmek, performans optimizasyonu yapmak ve yenilikçi UI çözümleri sunmak için bir ekibin parçası olacaksınız.",
+      "responsibilities": [
+        "Vue.js ve React.js kullanarak responsive web uygulamaları geliştirmek",
+        "Kullanıcı arayüzü tasarımlarını kodlamak ve optimize etmek",
+        "API'lar ile entegrasyon yaparak dinamik içerik sunmak",
+        "Web uygulamalarının performansını ölçmek ve geliştirmek",
+        "Cross-browser compatibility'yi sağlamak",
+        "Takım arkadaşlarıyla iş birliği yaparak projeler tamamlamak"
+      ],
+      "category": "frontend",
+      "categoryLabel": "Ön Uç Geliştiricisi",
+      "location": "Türkiye, Sakarya",
+      "jobType": "Tam Zamanlı",
+      "badge": "Tam Zamanlı",
+      "icon": "fa-code",
+      "requirements": [
+        "Vue.js ve React.js konusunda en az 2 yıl deneyim",
+        "HTML5, CSS3, JavaScript bilgisi",
+        "RESTful API entegrasyonu deneyimi",
+        "Responsive tasarım prensipleri"
+      ],
+      "createdDate": "2024-01-20",
+      "updatedDate": "2024-01-20",
+      "isActive": true,
+      "postedBy": "Yönetici"
+    }
+  ]
+}

@@ -22,6 +22,10 @@
     {
         <link rel="stylesheet" href="~/css/blog-detail.css" asp-append-version="true" />
     }
+    @if (ViewData["Title"]?.ToString() == "Blog Yönetim Paneli")
+    {
+        <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    }
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>

@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Admin Giriş";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FinTech Yazılım</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/favicon/favicon-16x16.png" />
+    <link rel="shortcut icon" href="~/favicon/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-login.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="admin-login-wrapper">
+        <div class="admin-login-card">
+            <div class="login-brand">
+                <img src="~/favicon/apple-touch-icon.png" alt="FinTech Yazılım" class="login-logo" />
+                <div>
+                    <h1>FinTech Yazılım</h1>
+                    <p>Admin Panel Girişi</p>
+                </div>
+            </div>
+
+            <form method="post" class="login-form">
+                @Html.AntiForgeryToken()
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="email" class="form-control" id="username" name="username" placeholder="Yönetici" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Şifrenizi girin" required />
+                </div>
+
+                <button type="submit" class="btn-primary login-submit">
+                    <i class="fas fa-right-to-bracket"></i>
+                    Giriş Yap
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="@Url.Action("Index", "Home")">
+                    <i class="fas fa-arrow-left"></i>
+                    Siteye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Admin Dashboard -->
+<div class="admin-dashboard-wrapper">
+    <!-- Header -->
+    <div class="admin-top-header">
+        <div class="header-title">
+            <h1>Dashboard</h1>
+            <p class="header-subtitle">Admin yönetim paneline hoş geldiniz</p>
+        </div>
+        <div class="header-actions">
+            <span class="admin-user">
+                <i class="fas fa-user-circle"></i>
+                Admin
+            </span>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="fade-up">
+                <div class="stat-icon blog">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="totalBlogs">0</h3>
+                    <p class="stat-label">Blog Yazısı</p>
+                </div>
+            </div>
+
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon career">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="totalJobs">0</h3>
+                    <p class="stat-label">İş İlanı</p>
+                </div>
+            </div>
+
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon views">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="totalViews">0</h3>
+                    <p class="stat-label">Toplam Görüntülenme</p>
+                </div>
+            </div>
+
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon active">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="activeJobs">0</h3>
+                    <p class="stat-label">Aktif İş İlanı</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" data-aos="fade-up" data-aos-delay="400">
+            <h2 class="section-title">Hızlı Erişim</h2>
+            <div class="actions-grid">
+                <a href="@Url.Action("BlogManagement", "Admin")" class="action-card blog">
+                    <div class="action-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Yeni Blog Yazısı</h3>
+                        <p>Yeni bir blog yazısı ekleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="@Url.Action("BlogManagement", "Admin")" class="action-card blog">
+                    <div class="action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Blog Yazılarını Yönet</h3>
+                        <p>Mevcut yazıları düzenleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="@Url.Action("CareerManagement", "Admin")" class="action-card career">
+                    <div class="action-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Yeni İş İlanı</h3>
+                        <p>Yeni bir iş ilanı ekleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="@Url.Action("CareerManagement", "Admin")" class="action-card career">
+                    <div class="action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>İş İlanlarını Yönet</h3>
+                        <p>Mevcut iş ilanlarını düzenleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity" data-aos="fade-up" data-aos-delay="500">
+            <h2 class="section-title">Sistem Bilgileri</h2>
+            <div class="activity-info">
+                <div class="info-item">
+                    <span class="info-label">Son Güncelleme:</span>
+                    <span class="info-value" id="lastUpdate">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sistem Durumu:</span>
+                    <span class="info-value status-active">
+                        <i class="fas fa-circle"></i>
+                        Aktif
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-dashboard.js" asp-append-version="true"></script>
+}

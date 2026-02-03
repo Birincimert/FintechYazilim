@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel | FinTech Yazılım</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="~/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/favicon/favicon-16x16.png" />
+    <link rel="shortcut icon" href="~/favicon/favicon.ico" />
+    <link rel="manifest" href="~/favicon/site.webmanifest" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Admin Panel
+                </h2>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <a href="@Url.Action("Dashboard", "Admin")" class="sidebar-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "BlogManagement" ? "active" : "")">
+                    <a href="@Url.Action("BlogManagement", "Admin")" class="sidebar-link">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog Yönetimi</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "CareerManagement" ? "active" : "")">
+                    <a href="@Url.Action("CareerManagement", "Admin")" class="sidebar-link">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Kariyer Yönetimi</span>
+                    </a>
+                </li>
+                <li class="sidebar-divider"></li>
+                <li class="sidebar-menu-item">
+                    <a href="@Url.Action("Index", "Home")" class="sidebar-link">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Siteye Dön</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="admin-main-content">
+            <div class="main-wrapper">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

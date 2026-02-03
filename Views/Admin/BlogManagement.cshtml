@@ -1,0 +1,181 @@
+@{
+    ViewData["Title"] = "Blog Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Blog Management Page -->
+<div class="admin-blog-container">
+    <!-- Header -->
+    <div class="admin-top-header">
+        <div class="header-title">
+            <h1>Blog Yönetimi</h1>
+            <p class="header-subtitle">Blog yazılarınızı ekleyin, düzenleyin ve yönetin</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-primary" id="newBlogBtn">
+                <i class="fas fa-plus"></i>
+                Yeni Yazı
+            </button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-blog-content">
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="list">
+                <i class="fas fa-list"></i>
+                Blog Yazıları
+            </button>
+            <button class="tab-btn" data-tab="editor">
+                <i class="fas fa-edit"></i>
+                Yazı Ekle/Düzenle
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- List Tab -->
+            <div class="tab-pane active" id="list">
+                <div class="blog-list-header">
+                    <input type="text" class="search-input" id="blogSearch" placeholder="Blog ara...">
+                    <span class="result-count">Toplam: <span id="blogCount">0</span> yazı</span>
+                </div>
+
+                <div class="blog-list" id="blogList">
+                    <!-- Blogs will be loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyBlogState" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Henüz blog yazısı yok</p>
+                </div>
+            </div>
+
+            <!-- Editor Tab -->
+            <div class="tab-pane" id="editor">
+                <form id="blogForm" class="blog-form">
+                    <input type="hidden" id="blogId" name="blogId" value="">
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="blogTitle">Blog Başlığı *</label>
+                        <input type="text" class="form-control" id="blogTitle" placeholder="Blog başlığını giriniz" required>
+                    </div>
+
+                    <!-- Excerpt -->
+                    <div class="form-group">
+                        <label for="blogExcerpt">Özet *</label>
+                        <textarea class="form-control" id="blogExcerpt" rows="2" placeholder="Kısa bir özet yazınız" required></textarea>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="form-group">
+                        <label for="blogContent">İçerik *</label>
+                        <textarea class="form-control" id="blogContent" rows="8" placeholder="Blog içeriğini yazınız" required></textarea>
+                        <small>HTML etiketleri destekleniyor</small>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="form-group">
+                        <label for="blogImage">Görsel URL *</label>
+                        <input type="url" class="form-control" id="blogImage" placeholder="https://example.com/image.jpg" required>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Önizleme">
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="blogCategory">Kategori *</label>
+                        <select class="form-control" id="blogCategory" required>
+                            <option value="">Kategori seçiniz</option>
+                            <option value="Blockchain">Blockchain</option>
+                            <option value="Güvenlik">Güvenlik</option>
+                            <option value="DeFi">DeFi</option>
+                            <option value="Geliştirme">Geliştirme</option>
+                            <option value="NFT">NFT</option>
+                            <option value="Fintech">Fintech</option>
+                        </select>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="form-group">
+                        <label for="blogTags">Etiketler (virgülle ayırınız) *</label>
+                        <input type="text" class="form-control" id="blogTags" placeholder="tag1, tag2, tag3" required>
+                    </div>
+
+                    <!-- Author Info -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="authorName">Yazar Adı *</label>
+                            <input type="text" class="form-control" id="authorName" placeholder="Adı Soyadı" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="authorRole">Yazar Ünvanı *</label>
+                            <input type="text" class="form-control" id="authorRole" placeholder="Ünvan" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="authorAvatar">Yazar Avatar URL *</label>
+                            <input type="url" class="form-control" id="authorAvatar" placeholder="https://i.pravatar.cc/150?img=12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="authorBio">Yazar Biyografisi *</label>
+                            <input type="text" class="form-control" id="authorBio" placeholder="Yazar hakkında kısa bilgi" required>
+                        </div>
+                    </div>
+
+                    <!-- Meta -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="readTime">Okuma Süresi (dk) *</label>
+                            <input type="number" class="form-control" id="readTime" min="1" placeholder="8" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="views">Görüntülenme *</label>
+                            <input type="number" class="form-control" id="views" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <i class="fas fa-save"></i>
+                            Kaydet
+                        </button>
+                        <button type="reset" class="btn-secondary" id="cancelBtn">
+                            <i class="fas fa-times"></i>
+                            İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteBlogModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Blog Yazısını Sil</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Bu blog yazısını silmek istediğinizden emin misiniz?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-dismiss="modal">İptal</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-blog-management.js" asp-append-version="true"></script>
+}

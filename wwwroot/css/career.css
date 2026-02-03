@@ -416,6 +416,59 @@
   font-size: 0.875rem;
 }
 
+/* Job Sections (Overview, Responsibilities) */
+.job-section {
+  padding: 1.5rem;
+  background: var(--hover-bg);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.job-section h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.job-section p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin: 0;
+}
+
+.job-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.job-section li {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  font-size: 0.9375rem;
+  color: var(--text-color);
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.job-section li:last-child {
+  margin-bottom: 0;
+}
+
+.job-section li::before {
+  content: '\f0da';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+}
+
 .job-card-footer {
   display: flex;
   justify-content: flex-end;
