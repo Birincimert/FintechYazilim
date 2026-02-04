@@ -3,6 +3,9 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Sensitive data folders - JSON files with credentials and user data
+App_Data/
+
 # User-specific files
 *.rsuser
 *.suo

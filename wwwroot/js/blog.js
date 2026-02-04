@@ -40,28 +40,31 @@ function loadBlogPostsFromJSON() {
         try {
             const data = JSON.parse(stored);
             blogPosts = data.blogs || [];
+            initializeContent();
+            return;
         } catch (e) {
-            console.log('Using default blogs.json');
+            console.log('Using API endpoint');
         }
     }
 
-    // If no localStorage data, load from JSON file
-    if (blogPosts.length === 0) {
-        fetch('/data/blogs.json')
-            .then(response => response.json())
-            .then(data => {
-                blogPosts = data.blogs || [];
-                initializeContent();
-            })
-            .catch(error => {
-                console.error('Error loading blog posts:', error);
-                // Use empty array if fetch fails
-                blogPosts = [];
-                initializeContent();
-            });
-    } else {
-        initializeContent();
-    }
+    // If no localStorage data, load from API
+    fetch('/api/blogsapi')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            blogPosts = data.blogs || [];
+            initializeContent();
+        })
+        .catch(error => {
+            console.error('Error loading blog posts:', error);
+            // Use empty array if fetch fails
+            blogPosts = [];
+            initializeContent();
+        });
 }
 
 // Initialize content after loading blogs

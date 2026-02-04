@@ -68,8 +68,13 @@ function loadBlogs() {
 }
 
 function loadBlogsFromJson() {
-    fetch('/data/blogs.json')
-        .then(response => response.json())
+    fetch('/api/blogsapi')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
         .then(data => {
             allBlogs = data.blogs || [];
             renderBlogsList();

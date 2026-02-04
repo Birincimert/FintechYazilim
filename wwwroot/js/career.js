@@ -17,13 +17,18 @@ function loadJobsData() {
             renderJobs();
             return;
         } catch (e) {
-            console.log('Loading from JSON file');
+            console.log('Using API endpoint');
         }
     }
 
-    // Load from JSON file
-    fetch('/data/jobs.json')
-        .then(response => response.json())
+    // Load from API
+    fetch('/api/jobsapi')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
         .then(data => {
             jobsData = data.jobs || [];
             renderJobs();

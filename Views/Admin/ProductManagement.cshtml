@@ -1,0 +1,225 @@
+@{
+    ViewData["Title"] = "Ürün Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Admin Product Management -->
+<div class="admin-dashboard-wrapper">
+    <!-- Header -->
+    <div class="admin-top-header">
+        <div class="header-title">
+            <h1><i class="fas fa-box"></i> Ürün Yönetimi</h1>
+            <p class="header-subtitle">Ürünleri ekleyin, düzenleyin veya sıralayın</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-primary" id="addProductBtn">
+                <i class="fas fa-plus"></i>
+                Yeni Ürün Ekle
+            </button>
+        </div>
+    </div>
+
+    <!-- Products List -->
+    <div class="dashboard-container">
+        <div class="management-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-grip-vertical"></i>
+                    Tüm Ürünler
+                    <span class="drag-hint">Sıralamak için sürükleyin</span>
+                </h2>
+                <div class="section-stats">
+                    <span class="stat-badge">
+                        <i class="fas fa-box"></i>
+                        <span id="totalProductsCount">0</span> Ürün
+                    </span>
+                    <span class="stat-badge active">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="activeProductsCount">0</span> Aktif
+                    </span>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Ürünler yükleniyor...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal">
+    <div class="modal-content large-modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">
+                <i class="fas fa-box"></i>
+                <span>Yeni Ürün Ekle</span>
+            </h2>
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="productForm">
+                <input type="hidden" id="productId" value="0">
+
+                <!-- Basic Info Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Temel Bilgiler</span>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productTitle">
+                                <i class="fas fa-heading"></i>
+                                Ürün Başlığı *
+                            </label>
+                            <input type="text" id="productTitle" class="form-control" required placeholder="Örn: Trading Platform">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productSlug">
+                                <i class="fas fa-link"></i>
+                                Slug (URL) *
+                            </label>
+                            <input type="text" id="productSlug" class="form-control" required placeholder="Örn: trading-platform">
+                            <small>URL dostu format: küçük harf, tire ile ayrılmış</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productShortDescription">
+                            <i class="fas fa-align-left"></i>
+                            Kısa Açıklama *
+                        </label>
+                        <textarea id="productShortDescription" class="form-control" rows="2" required 
+                                  placeholder="Ürün için kısa bir açıklama (maks 200 karakter)"></textarea>
+                        <small class="char-counter"><span id="shortDescCounter">0</span> / 200 karakter</small>
+                    </div>
+                </div>
+
+                <!-- Description Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Detaylı Açıklama</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">
+                            <i class="fas fa-paragraph"></i>
+                            Açıklama Metni *
+                        </label>
+                        <textarea id="productDescription" class="form-control" rows="5" required 
+                                  placeholder="Ürün hakkında detaylı açıklama yazın..."></textarea>
+                        <small class="char-counter"><span id="descCounter">0</span> karakter</small>
+                    </div>
+                </div>
+
+                <!-- Images Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-images"></i>
+                        <span>Görseller</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImages">
+                            <i class="fas fa-image"></i>
+                            Görsel URL'leri *
+                        </label>
+                        <textarea id="productImages" class="form-control" rows="3" required 
+                                  placeholder="Her satıra bir görsel URL'i girin&#10;Örn: /images/product1.jpg&#10;/images/product2.jpg"></textarea>
+                        <small>Her satıra bir görsel yolu yazın</small>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-star"></i>
+                        <span>Anahtar Özellikler</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productKeyFeatures">
+                            <i class="fas fa-list-ul"></i>
+                            Özellikler *
+                        </label>
+                        <textarea id="productKeyFeatures" class="form-control" rows="4" required 
+                                  placeholder="Her satıra bir özellik girin&#10;Örn: Gerçek zamanlı veri akışı&#10;Yüksek güvenlik&#10;Kolay entegrasyon"></textarea>
+                        <small>Her satıra bir özellik yazın</small>
+                    </div>
+                </div>
+
+                <!-- Status Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-toggle-on"></i>
+                        <span>Durum</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productIsActive" checked>
+                            <span class="checkbox-text">
+                                <strong>Ürünü Aktif Et</strong>
+                                <small>Sadece aktif ürünler web sitesinde gösterilir</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">
+                        <i class="fas fa-times"></i>
+                        İptal
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        <span id="saveButtonText">Kaydet</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content small-modal">
+        <div class="modal-header danger">
+            <h2><i class="fas fa-exclamation-triangle"></i> Ürünü Sil</h2>
+            <button class="modal-close" id="closeDeleteModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="delete-warning">
+                Bu ürünü silmek istediğinizden emin misiniz?<br>
+                <strong id="deleteProductTitle"></strong>
+            </p>
+            <p class="delete-info">Bu işlem geri alınamaz.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">
+                    <i class="fas fa-times"></i>
+                    İptal
+                </button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">
+                    <i class="fas fa-trash"></i>
+                    Sil
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="~/js/admin-product-management.js" asp-append-version="true"></script>
+}

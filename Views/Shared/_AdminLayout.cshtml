@@ -44,6 +44,12 @@
                         <span>Kariyer Yönetimi</span>
                     </a>
                 </li>
+                <li class="sidebar-menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ProductManagement" ? "active" : "")">
+                    <a href="@Url.Action("ProductManagement", "Admin")" class="sidebar-link">
+                        <i class="fas fa-box"></i>
+                        <span>Ürün Yönetimi</span>
+                    </a>
+                </li>
                 <li class="sidebar-divider"></li>
                 <li class="sidebar-menu-item">
                     <a href="@Url.Action("Index", "Home")" class="sidebar-link">

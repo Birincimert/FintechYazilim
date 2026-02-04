@@ -232,121 +232,408 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollToTop();
 });
 
-// Trading Chart Initialization
+// Trading Chart Initialization with REAL-TIME BTC/USD Data from Binance
 function initTradingChart() {
     const chartCanvas = document.getElementById('tradingChart');
     if (!chartCanvas || typeof Chart === 'undefined') return;
     
     const ctx = chartCanvas.getContext('2d');
     
-    // Generate sample data
-    const labels = [];
-    const data = [];
-    const now = new Date();
+    // Configuration
+    const MAX_DATA_POINTS = 30;
+    const UPDATE_INTERVAL = 10000; // 10 seconds - Real-time updates
+    const BINANCE_API = 'https://api.binance.com/api/v3';
     
-    for (let i = 30; i >= 0; i--) {
-        const date = new Date(now.getTime() - i * 60 * 60 * 1000);
-        labels.push(date.getHours() + ':00');
-        data.push(45000 + Math.random() * 1000 - 500);
+    let chart;
+    let priceHistory = []; // Store price history for chart
+    let currentPrice = 0;
+    let previousPrice = 0;
+    let priceChangePercent24h = 0;
+    let updateInterval = null;
+    let isInitialized = false;
+    
+    // Show loading state
+    function showLoadingState() {
+        const priceElement = document.querySelector('.price');
+        const changeElement = document.querySelector('.change');
+        const symbolElement = document.querySelector('.symbol');
+        
+        if (priceElement) {
+            priceElement.innerHTML = '<span class="loading-dots">Yükleniyor</span>';
+        }
+        if (changeElement) {
+            changeElement.textContent = '...';
+            changeElement.className = 'change';
+        }
+        if (symbolElement) {
+            // Updated to show BTC/USDT - Binance
+            symbolElement.innerHTML = 'BTC/USDT - Binance <span class="loading-indicator">●</span>';
+        }
     }
     
-    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-    gradient.addColorStop(0, 'rgba(37, 99, 235, 0.3)');
-    gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
-    
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'BTC/USD',
-                data: data,
-                borderColor: '#2563eb',
-                backgroundColor: gradient,
-                borderWidth: 2,
-                fill: true,
-                tension: 0.4,
-                pointRadius: 0,
-                pointHoverRadius: 6,
-                pointHoverBackgroundColor: '#2563eb',
-                pointHoverBorderColor: '#fff',
-                pointHoverBorderWidth: 2,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    mode: 'index',
-                    intersect: false,
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                    padding: 12,
-                    cornerRadius: 8,
-                    titleColor: '#fff',
-                    bodyColor: '#fff',
-                    callbacks: {
-                        label: function(context) {
-                            return '$' + context.parsed.y.toFixed(2);
-                        }
-                    }
-                }
+    // Initialize chart
+    function createChart(labels, data) {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.3)');
+        gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'BTC/USDT - Binance',
+                    data: data,
+                    borderColor: '#2563eb',
+                    backgroundColor: gradient,
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#2563eb',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 2,
+                }]
             },
-            scales: {
-                x: {
-                    display: true,
-                    grid: {
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 750,
+                    easing: 'easeInOutQuart'
+                },
+                plugins: {
+                    legend: {
                         display: false
                     },
-                    ticks: {
-                        maxTicksLimit: 6,
-                        color: getComputedStyle(document.documentElement)
-                            .getPropertyValue('--text-color').trim()
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        cornerRadius: 8,
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        callbacks: {
+                            label: function(context) {
+                                return '$' + context.parsed.y.toLocaleString('en-US', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+                            }
+                        }
                     }
                 },
-                y: {
-                    display: true,
-                    grid: {
-                        color: getComputedStyle(document.documentElement)
-                            .getPropertyValue('--border-color').trim(),
-                        drawBorder: false
-                    },
-                    ticks: {
-                        callback: function(value) {
-                            return '$' + value.toFixed(0);
+                scales: {
+                    x: {
+                        display: true,
+                        grid: {
+                            display: false
                         },
-                        color: getComputedStyle(document.documentElement)
-                            .getPropertyValue('--text-color').trim()
+                        ticks: {
+                            maxTicksLimit: 6,
+                            color: getComputedStyle(document.documentElement)
+                                .getPropertyValue('--text-color').trim()
+                        }
+                    },
+                    y: {
+                        display: true,
+                        grid: {
+                            color: getComputedStyle(document.documentElement)
+                                .getPropertyValue('--border-color').trim(),
+                            drawBorder: false
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString('en-US', {
+                                    minimumFractionDigits: 0,
+                                    maximumFractionDigits: 0
+                                });
+                            },
+                            color: getComputedStyle(document.documentElement)
+                                .getPropertyValue('--text-color').trim()
+                        }
                     }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
                 }
-            },
-            interaction: {
-                mode: 'nearest',
-                axis: 'x',
-                intersect: false
             }
+        });
+    }
+    
+    // Fetch recent 24h data with 1-minute intervals
+    async function fetchRecentData() {
+        try {
+            // Get last 24 hours with 1-minute intervals (more granular)
+            // We'll fetch 30 data points spread across 24h for smooth chart
+            const response = await fetch(
+                `${BINANCE_API}/klines?symbol=BTCUSDT&interval=30m&limit=48`
+            );
+            
+            if (!response.ok) {
+                throw new Error('Binance API request failed');
+            }
+            
+            const data = await response.json();
+            
+            // Take last 30 data points for chart
+            const recentData = data.slice(-MAX_DATA_POINTS);
+            
+            // Process kline data and store in priceHistory
+            priceHistory = recentData.map(kline => ({
+                timestamp: kline[0],
+                price: parseFloat(kline[4]) // close price
+            }));
+            
+            return priceHistory;
+            
+        } catch (error) {
+            console.error('❌ Error fetching recent data:', error);
+            throw error;
+        }
+    }
+    
+    // Fetch current real-time price and 24h stats
+    async function fetchCurrentPrice() {
+        try {
+            const response = await fetch(
+                `${BINANCE_API}/ticker/24hr?symbol=BTCUSDT`
+            );
+            
+            if (!response.ok) {
+                throw new Error('Price fetch failed');
+            }
+            
+            const data = await response.json();
+            
+            previousPrice = currentPrice;
+            currentPrice = parseFloat(data.lastPrice);
+            priceChangePercent24h = parseFloat(data.priceChangePercent);
+            
+            return {
+                price: currentPrice,
+                change: priceChangePercent24h,
+                timestamp: Date.now()
+            };
+            
+        } catch (error) {
+            console.error('❌ Error fetching current price:', error);
+            throw error;
+        }
+    }
+    
+    // Initialize data - FAST parallel loading
+    async function initializeData() {
+        showLoadingState();
+        
+        try {
+            // Fetch both recent history and current price in parallel
+            const [recentHistory, currentData] = await Promise.all([
+                fetchRecentData(),
+                fetchCurrentPrice()
+            ]);
+            
+            // Create labels and data arrays
+            const labels = recentHistory.map(item => {
+                const date = new Date(item.timestamp);
+                const hours = date.getHours();
+                const minutes = date.getMinutes();
+                return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+            });
+            
+            const chartData = recentHistory.map(item => item.price);
+            
+            // Create chart with real data
+            createChart(labels, chartData);
+            
+            // Update price display
+            updatePriceDisplay();
+            
+            isInitialized = true;
+            console.log('✅ Real-time BTC/USD data loaded from Binance');
+            console.log(`📊 Current Price: $${currentPrice.toFixed(2)}`);
+            console.log(`📈 24h Change: ${priceChangePercent24h.toFixed(2)}%`);
+            
+            // Start real-time updates
+            startRealtimeUpdates();
+            
+        } catch (error) {
+            console.error('❌ Error initializing data:', error);
+            showErrorState();
+        }
+    }
+    
+    // Start real-time price updates (every 10 seconds)
+    function startRealtimeUpdates() {
+        if (updateInterval) {
+            clearInterval(updateInterval);
+        }
+        
+        updateInterval = setInterval(async () => {
+            if (!document.hidden) {
+                try {
+                    const currentData = await fetchCurrentPrice();
+                    
+                    // Update price display
+                    updatePriceDisplay();
+                    
+                    // Add new real-time data point to chart
+                    if (chart && priceHistory.length > 0) {
+                        const now = new Date();
+                        const newLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                        
+                        // Add new data point
+                        chart.data.labels.push(newLabel);
+                        chart.data.datasets[0].data.push(currentPrice);
+                        
+                        // Add to history
+                        priceHistory.push({
+                            timestamp: currentData.timestamp,
+                            price: currentPrice
+                        });
+                        
+                        // Remove oldest data point to maintain window size
+                        if (chart.data.labels.length > MAX_DATA_POINTS) {
+                            chart.data.labels.shift();
+                            chart.data.datasets[0].data.shift();
+                            priceHistory.shift();
+                        }
+                        
+                        // Smooth update without animation for real-time feel
+                        chart.update('none');
+                        addChartPulse();
+                        
+                        console.log(`🔄 Updated: $${currentPrice.toFixed(2)} (${priceChangePercent24h >= 0 ? '+' : ''}${priceChangePercent24h.toFixed(2)}%)`);
+                    }
+                    
+                } catch (error) {
+                    console.error('❌ Error updating price:', error);
+                }
+            }
+        }, UPDATE_INTERVAL);
+    }
+    
+    // Update price display with real data
+    function updatePriceDisplay() {
+        const priceElement = document.querySelector('.price');
+        const changeElement = document.querySelector('.change');
+        const symbolElement = document.querySelector('.symbol');
+        
+        if (priceElement) {
+            priceElement.textContent = '$' + currentPrice.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            // Flash animation
+            priceElement.style.animation = 'none';
+            setTimeout(() => {
+                priceElement.style.animation = 'priceFlash 0.5s ease';
+            }, 10);
+        }
+        
+        if (changeElement) {
+            const isPositive = priceChangePercent24h >= 0;
+            changeElement.textContent = (isPositive ? '+' : '') + 
+                priceChangePercent24h.toFixed(2) + '%';
+            changeElement.className = 'change ' + (isPositive ? 'positive' : 'negative');
+            
+            // Flash animation
+            changeElement.style.animation = 'none';
+            setTimeout(() => {
+                changeElement.style.animation = 'priceFlash 0.5s ease';
+            }, 10);
+        }
+        
+        if (symbolElement) {
+            // Updated to show BTC/USDT - Binance
+            symbolElement.innerHTML = 'BTC/USDT - Binance <span class="live-indicator">●</span>';
+        }
+    }
+    
+    // Show error state
+    function showErrorState() {
+        const priceElement = document.querySelector('.price');
+        const changeElement = document.querySelector('.change');
+        
+        if (priceElement) {
+            priceElement.innerHTML = '<span style="color: var(--text-color); opacity: 0.6;">Veriler yüklenemedi</span>';
+        }
+        if (changeElement) {
+            changeElement.textContent = '---';
+            changeElement.className = 'change';
+        }
+        
+        // Create empty chart
+        const labels = Array(MAX_DATA_POINTS).fill('').map((_, i) => {
+            const hours = Math.floor(i / 2);
+            const minutes = (i % 2) * 30;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        });
+        const data = Array(MAX_DATA_POINTS).fill(null);
+        createChart(labels, data);
+        
+        console.log('⚠️ Binance API unavailable - showing error state');
+    }
+    
+    // Add pulse effect to chart container
+    function addChartPulse() {
+        const mockupContainer = document.querySelector('.mockup-container');
+        if (mockupContainer) {
+            mockupContainer.style.animation = 'none';
+            setTimeout(() => {
+                mockupContainer.style.animation = 'chartPulse 0.5s ease';
+            }, 10);
+        }
+    }
+    
+    // Initialize immediately
+    initializeData();
+    
+    // Pause/resume updates when tab visibility changes
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isInitialized) {
+            // Refresh data when tab becomes visible
+            fetchCurrentPrice().then(() => {
+                updatePriceDisplay();
+                if (!updateInterval) {
+                    startRealtimeUpdates();
+                }
+            });
+        } else if (document.hidden && updateInterval) {
+            clearInterval(updateInterval);
+            updateInterval = null;
         }
     });
     
     // Update chart colors on theme change
-    themeSwitch.addEventListener('change', function() {
-        setTimeout(() => {
-            const chart = Chart.getChart(chartCanvas);
-            if (chart) {
-                const textColor = getComputedStyle(document.documentElement)
-                    .getPropertyValue('--text-color').trim();
-                const borderColor = getComputedStyle(document.documentElement)
-                    .getPropertyValue('--border-color').trim();
-                
-                chart.options.scales.x.ticks.color = textColor;
-                chart.options.scales.y.ticks.color = textColor;
-                chart.options.scales.y.grid.color = borderColor;
-                chart.update();
-            }
-        }, 300);
+    if (typeof themeSwitch !== 'undefined' && themeSwitch) {
+        themeSwitch.addEventListener('change', function() {
+            setTimeout(() => {
+                if (chart) {
+                    const textColor = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--text-color').trim();
+                    const borderColor = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--border-color').trim();
+                    
+                    chart.options.scales.x.ticks.color = textColor;
+                    chart.options.scales.y.ticks.color = textColor;
+                    chart.options.scales.y.grid.color = borderColor;
+                    chart.update();
+                }
+            }, 300);
+        });
+    }
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+        if (updateInterval) {
+            clearInterval(updateInterval);
+        }
     });
 }
 
@@ -448,3 +735,145 @@ function initScrollToTop() {
         });
     });
 }
+
+// Typewriter Effect for CTA Section
+let typewriterHasRun = false;
+
+function initTypewriterEffect() {
+    if (typewriterHasRun) return;
+    typewriterHasRun = true;
+    
+    const typewriterElement = document.getElementById('typewriterText');
+    const cursorElement = document.getElementById('cursor');
+    const subtitleElement = document.getElementById('subtitle');
+    const ctaButton = document.getElementById('ctaButton');
+    
+    if (!typewriterElement) return;
+    
+    const mainText = 'Siz hayal edin, biz gerçekleştirelim';
+    const subtitleText = 'Fikirlerinizi artık hayata geçirmek çok kolay!';
+    
+    let charIndex = 0;
+    const typingSpeed = 240;
+    let cursorBlinkInterval = null;
+    
+    function startCursorBlink() {
+        if (cursorElement) {
+            cursorElement.style.display = 'inline-block';
+            cursorElement.style.opacity = '1';
+            
+            cursorBlinkInterval = setInterval(() => {
+                cursorElement.style.opacity = cursorElement.style.opacity === '1' ? '0' : '1';
+            }, 530);
+        }
+    }
+    
+    function stopCursorBlink() {
+        if (cursorBlinkInterval) {
+            clearInterval(cursorBlinkInterval);
+            cursorBlinkInterval = null;
+        }
+        
+        if (cursorElement) {
+            cursorElement.style.opacity = '0';
+            cursorElement.style.display = 'none';
+        }
+    }
+    
+    function typeWriter() {
+        if (charIndex < mainText.length) {
+            const currentChar = mainText.charAt(charIndex);
+            typewriterElement.textContent += currentChar;
+            charIndex++;
+            
+            if (charIndex % 4 === 0) {
+                createSparkle(typewriterElement);
+            }
+            
+            let delay = typingSpeed;
+            if (currentChar === ' ') {
+                delay = typingSpeed * 0.5;
+            } else if (currentChar === ',' || currentChar === '.') {
+                delay = typingSpeed * 2.5;
+            }
+            
+            setTimeout(typeWriter, delay);
+        } else {
+            // Typing tamamlandı
+            setTimeout(() => {
+                stopCursorBlink();
+                
+                setTimeout(() => {
+                    if (subtitleElement) {
+                        subtitleElement.textContent = subtitleText;
+                        subtitleElement.style.opacity = '1';
+                        subtitleElement.style.transform = 'translateY(0)';
+                    }
+                    
+                    if (ctaButton) {
+                        ctaButton.style.opacity = '1';
+                    }
+                }, 300);
+            }, 800);
+        }
+    }
+    
+    setTimeout(() => {
+        startCursorBlink();
+        setTimeout(typeWriter, 500);
+    }, 1000);
+}
+
+function createSparkle(element) {
+    if (!element.parentElement) return;
+    
+    const sparkle = document.createElement('span');
+    sparkle.className = 'sparkle';
+    
+    const rect = element.getBoundingClientRect();
+    const parentRect = element.parentElement.getBoundingClientRect();
+    
+    sparkle.style.left = (rect.right - parentRect.left) + 'px';
+    sparkle.style.top = (rect.top - parentRect.top + Math.random() * rect.height) + 'px';
+    
+    element.parentElement.appendChild(sparkle);
+    
+    setTimeout(() => sparkle.remove(), 1500);
+}
+
+const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !typewriterHasRun) {
+            initTypewriterEffect();
+            ctaObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+const ctaSection = document.querySelector('.solutions-cta-section');
+if (ctaSection) {
+    ctaObserver.observe(ctaSection);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const ctaBtn = document.querySelector('.btn-solutions-cta');
+    
+    if (ctaBtn) {
+        ctaBtn.addEventListener('mouseenter', function() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('span');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = (Math.random() * this.offsetWidth) + 'px';
+                    sparkle.style.top = (Math.random() * this.offsetHeight) + 'px';
+                    sparkle.style.position = 'absolute';
+                    
+                    this.style.position = 'relative';
+                    this.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1500);
+                }, i * 100);
+            }
+        });
+    }
+});

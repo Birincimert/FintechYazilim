@@ -67,13 +67,13 @@
                             </div>
                             <div class="trading-info">
                                 <div class="price-display">
-                                    <span class="symbol">BTC/USD</span>
-                                    <span class="price">$45,234.56</span>
-                                    <span class="change positive">+2.45%</span>
+                                    <span class="symbol">BTC/USDT - Binance</span>
+                                    <span class="price" title="Güncel Bitcoin Fiyatı">$45,234.56</span>
+                                    <span class="change positive" title="24 Saatlik Değişim">+2.45%</span>
                                 </div>
                                 <div class="trading-actions">
-                                    <button class="trade-btn buy">BUY</button>
-                                    <button class="trade-btn sell">SELL</button>
+                                    <button class="trade-btn buy" title="Satın Al">BUY</button>
+                                    <button class="trade-btn sell" title="Sat">SELL</button>
                                 </div>
                             </div>
                         </div>
@@ -195,10 +195,6 @@
                                 yapabilen ve karlılığınızı maksimize eder. Tüm gecikmeleri ortadan kaldırır 
                                 ve değişime giden yolunuzu kısaltır.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                     
@@ -212,12 +208,8 @@
                             <h3 class="solution-title">Yüksek Performans ve Güvenirlik</h3>
                             <p class="solution-description">
                                 Tüm seviyelerde optimizasyonlarla en iyi performans veren (hardware, OS, software, 
-                                network) seçimi ve uyumu.
+                                network) seçimi ve uyumuyla güçlendirilmiş çözümler.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                     
@@ -231,12 +223,8 @@
                             <h3 class="solution-title">Algoritmik Ticaret</h3>
                             <p class="solution-description">
                                 Daha iyi kontrol ve kazanç için deneyiminizi yazılıma dönüştürün. Her stratejiyi 
-                                uygulanabilir ve uygulanabilir hale getirin.
+                                uygulanabilir ve optimize edilmiş hale getirin.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                     
@@ -252,10 +240,6 @@
                                 Yapay zeka ve makine öğrenimi ile stratejilerinizi günden güne geliştirin. 
                                 Piyasa koşullarına daha iyi uyum sağlayın.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                     
@@ -272,10 +256,6 @@
                                 çözümüz ile sermaye piyasalarında faaliyet gösteren aracı kurum ve bankaların 
                                 ihtiyaçlarına yönelik çözümler.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                     
@@ -291,10 +271,6 @@
                                 Piyasa yapıcılık ürünü ile borsanın vermiş olduğu kurallar çerçevesinde kendi 
                                 formülünüz ile hesaplanan opsiyon sözleşmelerine emir girerek piyasa oluşturulması sağlanır.
                             </p>
-                            <a href="@Url.Action("Contact", "Home")" class="solution-link">
-                                Detaylı Bilgi
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -302,6 +278,34 @@
                 <div class="swiper-pagination"></div>
                 <div class="swiper-button-prev"><i class="fas fa-chevron-left"></i></div>
                 <div class="swiper-button-next"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Solutions CTA Section -->
+<section class="solutions-cta-section">
+    <div class="solutions-cta-decorations">
+        <div class="decoration-dot"></div>
+        <div class="decoration-dot"></div>
+        <div class="decoration-dot"></div>
+        <div class="decoration-dot"></div>
+        <div class="decoration-line"></div>
+        <div class="decoration-line"></div>
+    </div>
+    <div class="container">
+        <div class="solutions-cta-wrapper" data-aos="fade-up">
+            <div class="solutions-cta-content">
+                <h2 class="solutions-cta-title">
+                    <span class="typewriter-text" id="typewriterText"></span><span class="cursor" id="cursor"></span>
+                </h2>
+                <p class="solutions-cta-subtitle" id="subtitle"></p>
+            </div>
+            <div class="solutions-cta-button" id="ctaButton">
+                <a href="@Url.Action("Contact", "Home")" class="btn-solutions-cta">
+                    <span>Detaylı Bilgi Almak İçin</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>

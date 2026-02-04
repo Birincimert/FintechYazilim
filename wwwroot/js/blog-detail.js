@@ -15,19 +15,25 @@ function loadBlogsData() {
                 resolve();
                 return;
             } catch (e) {
-                console.log('Using default blogs.json');
+                console.log('Using API endpoint');
             }
         }
 
-        // If no localStorage data, load from JSON file
-        fetch('/data/blogs.json')
-            .then(response => response.json())
+        // If no localStorage data, load from API
+        fetch('/api/blogsapi')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
             .then(data => {
                 blogPosts = data.blogs || [];
                 resolve();
             })
             .catch(error => {
                 console.error('Error loading blog posts:', error);
+                blogPosts = [];
                 resolve();
             });
     });

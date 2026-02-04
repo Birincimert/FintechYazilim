@@ -44,12 +44,12 @@
             </div>
 
             <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="stat-icon views">
-                    <i class="fas fa-eye"></i>
+                <div class="stat-icon product">
+                    <i class="fas fa-box"></i>
                 </div>
                 <div class="stat-content">
-                    <h3 class="stat-number" id="totalViews">0</h3>
-                    <p class="stat-label">Toplam Görüntülenme</p>
+                    <h3 class="stat-number" id="totalProducts">0</h3>
+                    <p class="stat-label">Ürün</p>
                 </div>
             </div>
 
@@ -114,6 +114,32 @@
                     <div class="action-content">
                         <h3>İş İlanlarını Yönet</h3>
                         <p>Mevcut iş ilanlarını düzenleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="@Url.Action("ProductManagement", "Admin")" class="action-card product">
+                    <div class="action-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Yeni Ürün</h3>
+                        <p>Yeni bir ürün ekleyin</p>
+                    </div>
+                    <div class="action-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="@Url.Action("ProductManagement", "Admin")" class="action-card product">
+                    <div class="action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <div class="action-content">
+                        <h3>Ürünleri Yönet</h3>
+                        <p>Mevcut ürünleri düzenleyin</p>
                     </div>
                     <div class="action-arrow">
                         <i class="fas fa-arrow-right"></i>

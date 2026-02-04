@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Sayfa Bulunamadı";
+    Layout = "_Layout";
+}
+
+<section class="error-page">
+    <div class="container">
+        <div class="error-content" data-aos="fade-up">
+            <!-- Animated 404 -->
+            <div class="error-illustration">
+                <div class="error-code">
+                    <span class="four">4</span>
+                    <span class="zero">
+                        <div class="zero-inner">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </span>
+                    <span class="four">4</span>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message">
+                <h1 class="error-title">Sayfa Bulunamadı</h1>
+                <p class="error-description">
+                    Aradığınız sayfa mevcut değil, taşınmış veya silinmiş olabilir.
+                </p>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="error-actions">
+                <a href="@Url.Action("Index", "Home")" class="btn-primary">
+                    <i class="fas fa-home"></i>
+                    Ana Sayfaya Dön
+                </a>
+                <a href="@Url.Action("Contact", "Home")" class="btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    İletişime Geçin
+                </a>
+            </div>
+
+            <!-- Helpful Links -->
+            <div class="helpful-links">
+                <h3>Size Yardımcı Olabilecek Sayfalar</h3>
+                <div class="links-grid">
+                    <a href="@Url.Action("Products", "Home")" class="link-item">
+                        <i class="fas fa-box"></i>
+                        <span>Ürünler</span>
+                    </a>
+                    <a href="@Url.Action("About", "Home")" class="link-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Hakkımızda</span>
+                    </a>
+                    <a href="@Url.Action("Blog", "Home")" class="link-item">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                    <a href="@Url.Action("Career", "Home")" class="link-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Kariyer</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="error-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="grid-pattern"></div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/error.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+}

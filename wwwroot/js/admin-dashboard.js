@@ -2,6 +2,7 @@
 
 let blogsData = [];
 let jobsData = [];
+let productsData = [];
 
 document.addEventListener('DOMContentLoaded', function() {
     loadDashboardData();
@@ -10,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function loadDashboardData() {
     // Load blogs
-    fetch('/data/blogs.json')
+    fetch('/api/blogsapi')
         .then(response => response.json())
         .then(data => {
             blogsData = data.blogs || [];
@@ -19,13 +20,22 @@ function loadDashboardData() {
         .catch(error => console.error('Error loading blogs:', error));
 
     // Load jobs
-    fetch('/data/jobs.json')
+    fetch('/api/jobsapi')
         .then(response => response.json())
         .then(data => {
             jobsData = data.jobs || [];
             updateStats();
         })
         .catch(error => console.error('Error loading jobs:', error));
+
+    // Load products
+    fetch('/api/productsapi')
+        .then(response => response.json())
+        .then(data => {
+            productsData = data.products || [];
+            updateStats();
+        })
+        .catch(error => console.error('Error loading products:', error));
 }
 
 function updateStats() {
@@ -39,9 +49,9 @@ function updateStats() {
     document.getElementById('totalJobs').textContent = totalJobs;
     document.getElementById('activeJobs').textContent = activeJobs;
 
-    // Total views
-    const totalViews = blogsData.reduce((sum, blog) => sum + (blog.views || 0), 0);
-    document.getElementById('totalViews').textContent = totalViews.toLocaleString('tr-TR');
+    // Product stats
+    const totalProducts = productsData.length;
+    document.getElementById('totalProducts').textContent = totalProducts;
 
     // Last update
     const stored = localStorage.getItem('fintech_admin_update');

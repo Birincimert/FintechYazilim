@@ -38,13 +38,13 @@
                 }
 
                 <div class="form-group">
-                    <label for="username">Kullanıcı Adı</label>
-                    <input type="email" class="form-control" id="username" name="username" placeholder="Yönetici" required />
+                    <label for="username">Kullanıcı Adı veya E-posta</label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Yönetici" required autocomplete="username" />
                 </div>
 
                 <div class="form-group">
                     <label for="password">Şifre</label>
-                    <input type="password" class="form-control" id="password" name="password" placeholder="Şifrenizi girin" required />
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Şifreniz" required autocomplete="current-password" />
                 </div>
 
                 <button type="submit" class="btn-primary login-submit">
