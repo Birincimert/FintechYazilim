@@ -54,91 +54,162 @@
                             </a>
                             <div class="dropdown-menu products-mega-menu">
                                 <div class="container-fluid">
-                                    <div class="row">
-                                        <!-- Main Products Section -->
-                                        <div class="col-lg-8">
-                                            <h6 class="mega-menu-title">Ürünler</h6>
-                                            <div class="row">
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Trading Platform">
-                                                        </div>
-                                                        <h6>Trading Platform</h6>
-                                                    </a>
+                                    <div class="row g-0">
+                                        <!-- Categories Section -->
+                                        <div class="col-lg-4 categories-section">
+                                            <div class="category-item" data-category="fintech">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-chart-line"></i>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Back Office">
-                                                        </div>
-                                                        <h6>Back Office Solutions</h6>
-                                                    </a>
+                                                <div class="category-content">
+                                                    <h6 class="category-title">Fintech Uygulamalarımız</h6>
+                                                    <p class="category-description">Yenilikçi finansal teknoloji çözümlerimizle dijital finans dünyasında öne çıkın!</p>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Mobile Trading">
-                                                        </div>
-                                                        <h6>Mobile Trading</h6>
-                                                    </a>
+                                            </div>
+                                            
+                                            <div class="category-item" data-category="regtech">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-file-alt"></i>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Algorithmic Trading">
-                                                        </div>
-                                                        <h6>Algorithmic Trading</h6>
-                                                    </a>
+                                                <div class="category-content">
+                                                    <h6 class="category-title">Regtech Uygulamalarımız</h6>
+                                                    <p class="category-description">Uyumluluk süreçlerinizi dijitalleştiren akıllı regülasyon teknolojilerinizi keşfedin!</p>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Market Maker">
-                                                        </div>
-                                                        <h6>Market Maker</h6>
-                                                    </a>
+                                            </div>
+                                            
+                                            <div class="category-item" data-category="other">
+                                                <div class="category-icon">
+                                                    <i class="fas fa-puzzle-piece"></i>
                                                 </div>
-                                                <div class="col-md-4">
-                                                    <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                        <div class="mega-product-image">
-                                                            <img src="/images/bg-special.jpg" alt="Risk Management">
-                                                        </div>
-                                                        <h6>Risk Management</h6>
-                                                    </a>
+                                                <div class="category-content">
+                                                    <h6 class="category-title">Diğer Uygulamalarımız</h6>
+                                                    <p class="category-description">Farklı ihtiyaçlara özel olarak geliştirdiğimiz yenilikçi yazılım çözümlerimizi keşfedin!</p>
                                                 </div>
                                             </div>
                                         </div>
                                         
-                                        <!-- Other Products Section -->
-                                        <div class="col-lg-4">
-                                            <div class="other-products-wrapper">
-                                                <div class="other-products-header">
-                                                    <h6 class="mega-menu-title">Diğer Ürünler</h6>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-12 mb-3">
-                                                        <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                            <div class="mega-product-image">
-                                                                <img src="/images/bg-special.jpg" alt="SGK Teşvik">
-                                                            </div>
-                                                            <h6>SGK Teşvik</h6>
-                                                        </a>
+                                        <!-- Products Section -->
+                                        <div class="col-lg-8 products-section">
+                                            <div class="products-list" data-products="fintech">
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Kripto Varlık Alım-Satım Platformu">
                                                     </div>
-                                                    <div class="col-md-12 mb-3">
-                                                        <a href="@Url.Action("Products", "Home")" class="mega-product-item">
-                                                            <div class="mega-product-image">
-                                                                <img src="/images/bg-special.jpg" alt="Security Solutions">
-                                                            </div>
-                                                            <h6>Security Solutions</h6>
-                                                        </a>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Kripto Varlık Alım-Satım Platformu</h6>
                                                     </div>
                                                 </div>
-                                                <div class="other-products-footer">
-                                                    <a href="@Url.Action("Products", "Home")" class="view-all-products">
-                                                        <span>Tüm Ürünleri Görüntüle</span>
-                                                        <i class="fas fa-arrow-right"></i>
-                                                    </a>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Finans Piyasaları İçin Çoklu İşlem Platformu">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Finans Piyasaları İçin Çoklu İşlem Platformu</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="FIX Protokolü Emir İletim Servisi">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">FIX Protokolü Emir İletim Servisi</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="T-Wap / V-Wap Algo Trade Robotları">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">T-Wap / V-Wap Algo Trade Robotları</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Otomatik Karar Destek Sistemi">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Otomatik Karar Destek Sistemi</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="E-Teminat Mektubu">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">E-Teminat Mektubu</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Portföy Emir İletim Platformu">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Portföy Emir İletim Platformu</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="products-list" data-products="regtech" style="display: none;">
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="KYC Uygulaması">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">KYC Uygulaması</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Risk Yönetim Sistemi">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Risk Yönetim Sistemi</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Uyumluluk İzleme Platformu">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Uyumluluk İzleme Platformu</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="products-list" data-products="other" style="display: none;">
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="SGK Teşvik">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">SGK Teşvik</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Güvenlik Çözümleri">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Güvenlik Çözümleri</h6>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="product-item">
+                                                    <div class="product-image">
+                                                        <img src="/images/bg-special.jpg" alt="Özel Yazılım Geliştirme">
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <h6 class="product-title">Özel Yazılım Geliştirme</h6>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

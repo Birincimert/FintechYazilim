@@ -3,7 +3,29 @@
 let allBlogs = [];
 let currentEditBlogId = null;
 
+// ===================================
+// SAFETY CHECK: Ensure toast functions exist
+// ===================================
+function ensureToastFunctionsExist() {
+    if (typeof window.showSuccessToast === 'undefined') {
+        console.error('❌ Toast functions not loaded! Defining fallbacks...');
+        
+        // Define fallback functions that use console
+        window.showSuccessToast = function(msg) { console.log('✅ SUCCESS:', msg); alert('✅ ' + msg); };
+        window.showErrorToast = function(msg) { console.error('❌ ERROR:', msg); alert('❌ ' + msg); };
+        window.showWarningToast = function(msg) { console.warn('⚠️ WARNING:', msg); alert('⚠️ ' + msg); };
+        window.showInfoToast = function(msg) { console.info('ℹ️ INFO:', msg); alert('ℹ️ ' + msg); };
+    } else {
+        console.log('✅ Toast functions are available');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('📋 Blog Management Script Loaded');
+    
+    // Check if toast functions exist
+    ensureToastFunctionsExist();
+    
     loadBlogs();
     setupEventListeners();
 });
@@ -81,7 +103,9 @@ function loadBlogsFromJson() {
         })
         .catch(error => {
             console.error('Error loading blogs:', error);
-            showAlert('Blog yazıları yükleme başarısız!', 'danger');
+            if (typeof window.showErrorToast !== 'undefined') {
+                window.showErrorToast('Blog yazıları yüklenirken hata oluştu');
+            }
         });
 }
 
@@ -113,10 +137,6 @@ function renderBlogsList() {
                     <span class="meta-tag">
                         <i class="fas fa-calendar"></i>
                         ${formatDate(blog.date)}
-                    </span>
-                    <span class="meta-tag">
-                        <i class="fas fa-eye"></i>
-                        ${blog.views} görüntülenme
                     </span>
                 </div>
             </div>
@@ -169,10 +189,6 @@ function filterBlogs(query) {
                         <i class="fas fa-calendar"></i>
                         ${formatDate(blog.date)}
                     </span>
-                    <span class="meta-tag">
-                        <i class="fas fa-eye"></i>
-                        ${blog.views} görüntülenme
-                    </span>
                 </div>
             </div>
             <div class="item-actions">
@@ -207,7 +223,6 @@ function editBlog(blogId) {
     document.getElementById('authorAvatar').value = blog.author.avatar;
     document.getElementById('authorBio').value = blog.author.bio;
     document.getElementById('readTime').value = blog.readTime.replace(' dk', '');
-    document.getElementById('views').value = blog.views;
 
     previewImage(blog.image);
     document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
@@ -217,6 +232,8 @@ function editBlog(blogId) {
 }
 
 function saveBlog() {
+    console.log('💾 Saving blog...');
+    
     const blogId = document.getElementById('blogId').value;
     const formData = {
         title: document.getElementById('blogTitle').value,
@@ -232,34 +249,159 @@ function saveBlog() {
             bio: document.getElementById('authorBio').value
         },
         date: new Date().toISOString().split('T')[0],
-        readTime: document.getElementById('readTime').value + ' dk',
-        views: parseInt(document.getElementById('views').value) || 0
+        readTime: document.getElementById('readTime').value + ' dk'
     };
 
+    // Yeni blog veya güncelleme
     if (blogId) {
-        const index = allBlogs.findIndex(b => b.id === parseInt(blogId));
-        if (index !== -1) {
-            allBlogs[index] = { ...allBlogs[index], ...formData };
-            showAlert('Blog yazısı başarıyla güncellendi!', 'success');
-        }
+        updateBlogViaAPI(parseInt(blogId), formData);
     } else {
-        const newId = allBlogs.length > 0 ? Math.max(...allBlogs.map(b => b.id)) + 1 : 1;
-        allBlogs.push({ id: newId, ...formData });
-        document.getElementById('blogId').value = newId;
-        document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
-        showAlert('Yeni blog yazısı başarıyla eklendi!', 'success');
+        createBlogViaAPI(formData);
     }
+}
 
-    saveBlogsToLocalStorage();
-    renderBlogsList();
+// API üzerinden blog oluştur
+function createBlogViaAPI(blogData) {
+    console.log('📝 Creating blog via API...');
+    
+    if (typeof window.showInfoToast !== 'undefined') {
+        window.showInfoToast('Blog oluşturuluyor...');
+    }
+    
+    fetch('/api/blogsapi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(blogData)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Blog oluşturulamadı');
+        }
+        return response.json();
+    })
+    .then(createdBlog => {
+        console.log('✅ Blog created successfully');
+        
+        // LocalStorage'ı da güncelle
+        allBlogs.push(createdBlog);
+        saveBlogsToLocalStorage();
+        
+        // Form'u güncelle
+        document.getElementById('blogId').value = createdBlog.id;
+        document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
+        
+        renderBlogsList();
+        
+        if (typeof window.showSuccessToast !== 'undefined') {
+            window.showSuccessToast('Yeni blog yazısı başarıyla eklendi!');
+        } else {
+            alert('✅ Yeni blog yazısı başarıyla eklendi!');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Error creating blog:', error);
+        
+        if (typeof window.showErrorToast !== 'undefined') {
+            window.showErrorToast('Blog eklenirken hata oluştu: ' + error.message);
+        } else {
+            alert('❌ Blog eklenirken hata oluştu: ' + error.message);
+        }
+    });
+}
+
+// API üzerinden blog güncelle
+function updateBlogViaAPI(blogId, blogData) {
+    console.log('✏️ Updating blog via API...');
+    
+    if (typeof window.showInfoToast !== 'undefined') {
+        window.showInfoToast('Blog güncelleniyor...');
+    }
+    
+    fetch(`/api/blogsapi/${blogId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ...blogData, id: blogId })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Blog güncellenemedi');
+        }
+        return response.json();
+    })
+    .then(updatedBlog => {
+        console.log('✅ Blog updated successfully');
+        
+        // LocalStorage'ı da güncelle
+        const index = allBlogs.findIndex(b => b.id === blogId);
+        if (index !== -1) {
+            allBlogs[index] = updatedBlog;
+            saveBlogsToLocalStorage();
+        }
+        
+        renderBlogsList();
+        
+        if (typeof window.showSuccessToast !== 'undefined') {
+            window.showSuccessToast('Blog yazısı başarıyla güncellendi!');
+        } else {
+            alert('✅ Blog yazısı başarıyla güncellendi!');
+        }
+    })
+    .catch(error => {
+        console.error('❌ Error updating blog:', error);
+        
+        if (typeof window.showErrorToast !== 'undefined') {
+            window.showErrorToast('Blog güncellenirken hata oluştu: ' + error.message);
+        } else {
+            alert('❌ Blog güncellenirken hata oluştu: ' + error.message);
+        }
+    });
 }
 
 function deleteBlog(blogId) {
-    allBlogs = allBlogs.filter(b => b.id !== blogId);
-    saveBlogsToLocalStorage();
-    renderBlogsList();
-    showAlert('Blog yazısı başarıyla silindi!', 'success');
-    $('#deleteBlogModal').modal('hide');
+    console.log('🗑️ Deleting blog...');
+    
+    if (typeof window.showWarningToast !== 'undefined') {
+        window.showWarningToast('Blog siliniyor...');
+    }
+    
+    // API üzerinden sil
+    fetch(`/api/blogsapi/${blogId}`, {
+        method: 'DELETE'
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Blog silinemedi');
+        }
+        
+        console.log('✅ Blog deleted successfully');
+        
+        // LocalStorage'dan da sil
+        allBlogs = allBlogs.filter(b => b.id !== blogId);
+        saveBlogsToLocalStorage();
+        
+        renderBlogsList();
+        
+        if (typeof window.showSuccessToast !== 'undefined') {
+            window.showSuccessToast('Blog yazısı başarıyla silindi!');
+        } else {
+            alert('✅ Blog yazısı başarıyla silindi!');
+        }
+        
+        $('#deleteBlogModal').modal('hide');
+    })
+    .catch(error => {
+        console.error('❌ Error deleting blog:', error);
+        
+        if (typeof window.showErrorToast !== 'undefined') {
+            window.showErrorToast('Blog silinirken hata oluştu: ' + error.message);
+        } else {
+            alert('❌ Blog silinirken hata oluştu: ' + error.message);
+        }
+    });
 }
 
 function showDeleteBlogModal(blogId, title) {
@@ -312,21 +454,4 @@ function formatDate(dateString) {
     const date = new Date(dateString);
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('tr-TR', options);
-}
-
-function showAlert(message, type) {
-    // Create alert
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type}`;
-    alertDiv.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span>${message}</span>
-            <button class="close" onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 1.5rem;">×</button>
-        </div>
-    `;
-    
-    const mainContent = document.querySelector('.admin-main-content');
-    mainContent.insertBefore(alertDiv, mainContent.firstChild);
-
-    setTimeout(() => alertDiv.remove(), 4000);
 }

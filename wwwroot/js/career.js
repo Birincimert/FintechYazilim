@@ -59,7 +59,8 @@ function setupEventListeners() {
             e.preventDefault();
             const jobCard = this.closest('.job-card');
             const jobTitle = jobCard.querySelector('.job-title').textContent;
-            window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}`;
+            const jobId = jobCard.dataset.jobId;
+            window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}&jobId=${jobId}`;
         });
     });
 }
@@ -85,7 +86,8 @@ function renderJobs() {
             e.preventDefault();
             const jobCard = this.closest('.job-card');
             const jobTitle = jobCard.querySelector('.job-title').textContent;
-            window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}`;
+            const jobId = jobCard.dataset.jobId;
+            window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}&jobId=${jobId}`;
         });
     });
 
@@ -102,7 +104,7 @@ function createJobCard(job) {
         .join('');
 
     return `
-        <div class="job-card" data-category="${job.category}" data-aos="fade-up">
+        <div class="job-card" data-category="${job.category}" data-job-id="${job.id}" data-aos="fade-up">
             <div class="job-card-header">
                 <div class="job-icon">
                     <i class="fas ${iconClass}"></i>
@@ -181,7 +183,8 @@ function filterJobs(filter) {
                 e.preventDefault();
                 const jobCard = this.closest('.job-card');
                 const jobTitle = jobCard.querySelector('.job-title').textContent;
-                window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}`;
+                const jobId = jobCard.dataset.jobId;
+                window.location.href = `/Home/CareerApply?position=${encodeURIComponent(jobTitle)}&jobId=${jobId}`;
             });
         });
 

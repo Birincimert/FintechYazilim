@@ -10,6 +10,7 @@ let filteredPosts = [...blogPosts];
 let activeCategory = 'all';
 let activeTags = [];
 let searchQuery = '';
+let currentSort = 'newest'; // Aktif sıralama durumu
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -95,7 +96,8 @@ function setupEventListeners() {
     const sortSelect = document.getElementById('sortSelect');
     if (sortSelect) {
         sortSelect.addEventListener('change', function(e) {
-            sortPosts(e.target.value);
+            currentSort = e.target.value; // Sıralama durumunu kaydet
+            currentPage = 1;
             filterAndRenderPosts();
         });
     }
@@ -175,15 +177,15 @@ function renderTags() {
     });
 }
 
-// Render recent posts
+// Render recent posts (son 3 yazı tarihe göre)
 function renderRecentPosts() {
     const recentPostsList = document.getElementById('recentPostsList');
     if (!recentPostsList) return;
     
-    // Get 5 most recent posts
+    // Get 3 most recent posts by date (son 3 yazı)
     const recentPosts = [...blogPosts]
         .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .slice(0, 5);
+        .slice(0, 3);
     
     recentPostsList.innerHTML = recentPosts.map(post => `
         <a href="/Home/BlogDetail/${post.id}" class="recent-post-item">
@@ -239,7 +241,7 @@ function filterByTag(tag) {
     filterAndRenderPosts();
 }
 
-// Filter and render posts
+// Filter and render posts (default sıralama: en yeni → en eski)
 function filterAndRenderPosts() {
     // Apply filters
     filteredPosts = blogPosts.filter(post => {
@@ -262,6 +264,9 @@ function filterAndRenderPosts() {
         
         return true;
     });
+    
+    // Aktif sıralamayı uygula
+    applySorting();
     
     // Update results count
     const resultsCount = document.getElementById('resultsCount');
@@ -295,7 +300,7 @@ function renderBlogPosts() {
     const endIndex = startIndex + postsPerPage;
     const postsToShow = filteredPosts.slice(startIndex, endIndex);
     
-    // Render posts
+    // Render posts (okunma sayısı kaldırıldı)
     blogGrid.innerHTML = postsToShow.map(post => `
         <article class="blog-card" data-aos="fade-up" onclick="window.location.href='/Home/BlogDetail/${post.id}'">
             <div class="blog-card-image">
@@ -389,19 +394,24 @@ function changePage(page) {
     }
 }
 
-// Sort posts
-function sortPosts(sortBy) {
-    switch(sortBy) {
+// Apply sorting based on current sort state
+function applySorting() {
+    switch(currentSort) {
         case 'newest':
             filteredPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
             break;
         case 'oldest':
             filteredPosts.sort((a, b) => new Date(a.date) - new Date(b.date));
             break;
-        case 'popular':
-            filteredPosts.sort((a, b) => b.views - a.views);
-            break;
+        default:
+            // Default: newest
+            filteredPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
     }
+}
+
+// Sort posts - sadece state güncelle
+function sortPosts(sortBy) {
+    currentSort = sortBy;
 }
 
 // Handle newsletter submit

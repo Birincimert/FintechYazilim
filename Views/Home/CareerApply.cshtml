@@ -1,6 +1,7 @@
 @{
     ViewData["Title"] = "İş Başvurusu";
     var position = ViewBag.Position ?? "Pozisyon";
+    var job = ViewBag.Job as FintechYazilim.Models.Job;
 }
 
 <!-- Application Hero Section -->
@@ -15,15 +16,11 @@
             <div class="job-meta-info">
                 <span class="meta-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    Türkiye, Sakarya
+                    @(job?.Location ?? "Türkiye, Sakarya")
                 </span>
                 <span class="meta-item">
                     <i class="far fa-clock"></i>
-                    Tam Zamanlı
-                </span>
-                <span class="meta-item">
-                    <i class="fas fa-briefcase"></i>
-                    Orta Seviye
+                    @(job?.JobType ?? "Tam Zamanlı")
                 </span>
             </div>
         </div>
@@ -39,52 +36,71 @@
                 <div class="job-details-card">
                     <h2 class="details-title">Pozisyon Detayları</h2>
                     
-                    <!-- Job Overview -->
-                    <div class="detail-section">
-                        <h3 class="section-title">
-                            <i class="fas fa-info-circle"></i>
-                            Genel Bakış
-                        </h3>
-                        <p class="section-text">
-                            Bu pozisyon için ekibimize katılacak yetenekli bir profesyonel arıyoruz. 
-                            Finans teknolojileri alanında yenilikçi projelerde yer alacak ve 
-                            kariyerinizi geliştirme fırsatı bulacaksınız.
-                        </p>
-                    </div>
+                    @if (job != null)
+                    {
+                        <!-- Job Overview -->
+                        @if (!string.IsNullOrEmpty(job.Overview))
+                        {
+                            <div class="detail-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-info-circle"></i>
+                                    Genel Bakış
+                                </h3>
+                                <p class="section-text">
+                                    @job.Overview
+                                </p>
+                            </div>
+                        }
 
-                    <!-- Responsibilities -->
-                    <div class="detail-section">
-                        <h3 class="section-title">
-                            <i class="fas fa-tasks"></i>
-                            Sorumluluklar
-                        </h3>
-                        <ul class="requirements-list">
-                            <li>Bilgisayar Mühendisliği ya da diğer mühendislik bölümlerinden mezuniyet</li>
-                            <li>.Net core framework'üne ve c# programlama diline hakimsen</li>
-                            <li>Agile-Scrum çalışma metodolojisi tam sana göre ise</li>
-                            <li>Microservice, mimarisi Redis, ve RabbitMQ konularında bilgi/tecrübe sahibiysen</li>
-                            <li>Object oriented tasarım ve uygulama geliştirme süreçleri ilgini çekiyorsa</li>
-                            <li>T-sql ve webAPI konusunda bilgin varsa, bu iş bizce tam sana göre, başvuru yapmak için hiç bekleme dersi</li>
-                            <li>Yeni şeyler öğrenmek ve kişisel gelişim önemlidir</li>
-                            <li>Literatür takip edecek seviyede İngilizcem var "Takım çalışması benim işim" diyorsan, takımınızda yerinizi almaya şimdi bir adım daha yakınsınız</li>
-                            <li>Sakarya'da ikamet edebilecek .Net Core Yazılım Mühendisi arayışımız bulunmaktadır</li>
-                        </ul>
-                    </div>
+                        <!-- Responsibilities -->
+                        @if (job.Responsibilities != null && job.Responsibilities.Any())
+                        {
+                            <div class="detail-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-tasks"></i>
+                                    Sorumluluklar
+                                </h3>
+                                <ul class="requirements-list">
+                                    @foreach (var responsibility in job.Responsibilities)
+                                    {
+                                        <li>@responsibility</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
 
-                    <!-- Requirements -->
-                    <div class="detail-section">
-                        <h3 class="section-title">
-                            <i class="fas fa-check-circle"></i>
-                            Aranan Özellikler
-                        </h3>
-                        <ul class="requirements-list">
-                            <li>En az 3 yıl ilgili alanda deneyim</li>
-                            <li>Modern teknolojilere hakim</li>
-                            <li>Takım çalışmasına yatkın</li>
-                            <li>Problem çözme yeteneği gelişmiş</li>
-                            <li>İyi seviye İngilizce bilgisi</li>
-                        </ul>
-                    </div>
+                        <!-- Requirements -->
+                        @if (job.Requirements != null && job.Requirements.Any())
+                        {
+                            <div class="detail-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-check-circle"></i>
+                                    Aranan Özellikler
+                                </h3>
+                                <ul class="requirements-list">
+                                    @foreach (var requirement in job.Requirements)
+                                    {
+                                        <li>@requirement</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <!-- Fallback content when job is not available -->
+                        <div class="detail-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-info-circle"></i>
+                                Genel Bakış
+                            </h3>
+                            <p class="section-text">
+                                Bu pozisyon için ekibimize katılacak yetenekli bir profesyonel arıyoruz. 
+                                Finans teknolojileri alanında yenilikçi projelerde yer alacak ve 
+                                kariyerinizi geliştirme fırsatı bulacaksınız.
+                            </p>
+                        </div>
+                    }
 
                     <!-- Benefits -->
                     <div class="detail-section">

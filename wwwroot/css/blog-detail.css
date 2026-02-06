@@ -415,6 +415,11 @@
     background: var(--text-color);
 }
 
+[data-theme='dark'] .share-btn.copy i,
+[data-theme='dark'] .share-btn.copy span {
+    color: #000000;
+}
+
 /* Related Posts Section */
 .related-posts-section {
     padding: 60px 0 80px;

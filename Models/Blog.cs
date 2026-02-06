@@ -31,9 +31,6 @@ public class Blog
     [JsonPropertyName("readTime")]
     public string ReadTime { get; set; } = string.Empty;
 
-    [JsonPropertyName("views")]
-    public int Views { get; set; }
-
     [JsonPropertyName("image")]
     public string Image { get; set; } = string.Empty;
 }

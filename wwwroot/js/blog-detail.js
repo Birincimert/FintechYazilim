@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Render blog post
 function renderBlogPost(post) {
-    // Header
+    // Header (okunma sayısı kaldırıldı)
     const blogHeader = document.getElementById('blogHeader');
     if (blogHeader) {
         blogHeader.innerHTML = `
@@ -118,10 +118,6 @@ function renderBlogPost(post) {
                 <div class="meta-item">
                     <i class="fas fa-clock"></i>
                     <span>${post.readTime} okuma</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-eye"></i>
-                    <span>${post.views.toLocaleString('tr-TR')} görüntülenme</span>
                 </div>
             </div>
         `;
@@ -246,38 +242,79 @@ function shareOnWhatsApp() {
     window.open(whatsappUrl, '_blank');
 }
 
+// Copy link function (düzeltildi)
 function copyLink() {
     const url = window.location.href;
+    const button = document.querySelector('[onclick="copyLink()"]');
     
-    // Copy to clipboard
-    navigator.clipboard.writeText(url).then(() => {
-        // Show toast notification
-        showToast();
-    }).catch(err => {
-        console.error('Failed to copy link:', err);
+    // Modern clipboard API
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+            showCopySuccess(button);
+        }).catch(err => {
+            console.error('Clipboard API failed:', err);
+            fallbackCopyTextToClipboard(url, button);
+        });
+    } else {
         // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = url;
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showToast();
-        } catch (err) {
-            console.error('Fallback: Failed to copy', err);
-        }
-        document.body.removeChild(textArea);
-    });
+        fallbackCopyTextToClipboard(url, button);
+    }
 }
 
-// Show toast notification
-function showToast() {
+// Fallback copy method
+function fallbackCopyTextToClipboard(text, button) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.top = '0';
+    textArea.style.left = '0';
+    textArea.style.width = '2em';
+    textArea.style.height = '2em';
+    textArea.style.padding = '0';
+    textArea.style.border = 'none';
+    textArea.style.outline = 'none';
+    textArea.style.boxShadow = 'none';
+    textArea.style.background = 'transparent';
+    
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+            showCopySuccess(button);
+        } else {
+            console.error('Fallback: Copy command failed');
+        }
+    } catch (err) {
+        console.error('Fallback: Failed to copy', err);
+    }
+    
+    document.body.removeChild(textArea);
+}
+
+// Show copy success feedback
+function showCopySuccess(button) {
+    // Show toast if exists
     const toast = document.getElementById('linkCopiedToast');
     if (toast) {
         toast.classList.add('show');
         setTimeout(() => {
             toast.classList.remove('show');
         }, 3000);
+    }
+    
+    // Change button text temporarily
+    if (button) {
+        const originalHTML = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i> Kopyalandı!';
+        button.style.background = '#10b981';
+        
+        setTimeout(() => {
+            button.innerHTML = originalHTML;
+            button.style.background = '';
+        }, 2000);
     }
 }
 

@@ -103,7 +103,6 @@ public class BlogsApiController : ControllerBase
             
             blog.Id = data.Blogs.Any() ? data.Blogs.Max(b => b.Id) + 1 : 1;
             blog.Date = DateTime.Now.ToString("yyyy-MM-dd");
-            blog.Views = 0;
 
             data.Blogs.Add(blog);
             await SaveDataAsync(data);

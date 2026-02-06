@@ -85,60 +85,97 @@ if (languageToggle) {
     }
 }
 
-// Products dropdown hover functionality
+// Products dropdown - NEW Category-based functionality
 const productsDropdown = document.querySelector('.products-dropdown');
 let hoverTimeout;
 
 if (productsDropdown) {
     const dropdownToggle = productsDropdown.querySelector('.dropdown-toggle');
     const dropdownMenu = productsDropdown.querySelector('.products-mega-menu');
-    
+    const categoryItems = dropdownMenu.querySelectorAll('.category-item');
+    const productsLists = dropdownMenu.querySelectorAll('.products-list');
+
+    function showCategory(categoryEl) {
+        const key = categoryEl.getAttribute('data-category');
+
+        // set active on categories
+        categoryItems.forEach(item => item.classList.toggle('active', item === categoryEl));
+
+        // show matching product list, hide others
+        productsLists.forEach(list => {
+            if (list.getAttribute('data-products') === key) {
+                list.style.display = 'flex';
+                list.style.flexDirection = 'column';
+                list.classList.add('visible');
+            } else {
+                list.style.display = 'none';
+                list.classList.remove('visible');
+            }
+        });
+    }
+
     // Show dropdown on hover
     productsDropdown.addEventListener('mouseenter', function() {
         clearTimeout(hoverTimeout);
         productsDropdown.classList.add('show');
-        if (dropdownMenu) {
-            dropdownMenu.classList.add('show');
+        if (dropdownMenu) dropdownMenu.classList.add('show');
+
+        // activate first category if none
+        if (categoryItems.length > 0 && !dropdownMenu.querySelector('.category-item.active')) {
+            showCategory(categoryItems[0]);
         }
     });
-    
+
     // Hide dropdown on mouse leave with delay
     productsDropdown.addEventListener('mouseleave', function() {
         hoverTimeout = setTimeout(() => {
             productsDropdown.classList.remove('show');
-            if (dropdownMenu) {
-                dropdownMenu.classList.remove('show');
-            }
-        }, 300);
+            if (dropdownMenu) dropdownMenu.classList.remove('show');
+        }, 250);
     });
-    
+
     // Keep dropdown open when hovering over menu
     if (dropdownMenu) {
         dropdownMenu.addEventListener('mouseenter', function() {
             clearTimeout(hoverTimeout);
         });
-        
+
         dropdownMenu.addEventListener('mouseleave', function() {
             hoverTimeout = setTimeout(() => {
                 productsDropdown.classList.remove('show');
                 dropdownMenu.classList.remove('show');
-            }, 300);
+            }, 250);
         });
     }
-    
-    // Prevent default click behavior but allow navigation to products page
-    dropdownToggle.addEventListener('click', function(e) {
-        // If mega menu is already shown, allow navigation
-        if (productsDropdown.classList.contains('show')) {
-            window.location.href = this.getAttribute('href');
-        } else {
+
+    // Category hover/click functionality
+    categoryItems.forEach(category => {
+        category.addEventListener('mouseenter', function() {
+            showCategory(this);
+        });
+
+        // also allow click to activate
+        category.addEventListener('click', function(e) {
             e.preventDefault();
-            productsDropdown.classList.add('show');
-            if (dropdownMenu) {
-                dropdownMenu.classList.add('show');
-            }
-        }
+            showCategory(this);
+        });
     });
+
+    // Prevent default click behavior on toggle (keep hover behavior)
+    if (dropdownToggle) {
+        dropdownToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            // toggle open on click for touch devices
+            if (productsDropdown.classList.contains('show')) {
+                productsDropdown.classList.remove('show');
+                dropdownMenu.classList.remove('show');
+            } else {
+                productsDropdown.classList.add('show');
+                dropdownMenu.classList.add('show');
+                if (categoryItems.length > 0) showCategory(categoryItems[0]);
+            }
+        });
+    }
 }
 
 // Smooth dropdown animation
@@ -754,7 +791,7 @@ function initTypewriterEffect() {
     const subtitleText = 'Fikirlerinizi artık hayata geçirmek çok kolay!';
     
     let charIndex = 0;
-    const typingSpeed = 240;
+    const typingSpeed = 140;
     let cursorBlinkInterval = null;
     
     function startCursorBlink() {

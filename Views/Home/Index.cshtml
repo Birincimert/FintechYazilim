@@ -24,14 +24,17 @@
                 </p>
                 
                 <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+
+                    <a href="@Url.Action("Products", "Home")" class="btn btn-secondary btn-lg hero-btn">
+                        <i class="fas fa-box"></i>
+                        Tüm Ürünlerimiz
+                    </a>
+
                     <a href="@Url.Action("Contact", "Home")" class="btn btn-primary btn-lg hero-btn">
                         <i class="fas fa-envelope"></i>
                         İletişime Geçin
                     </a>
-                    <a href="@Url.Action("Products", "Home")" class="btn btn-outline btn-lg hero-btn">
-                        <i class="fas fa-box"></i>
-                        Ürünlerimiz
-                    </a>
+                
                 </div>
                 
                 <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
@@ -176,7 +179,7 @@
     <div class="container">
         <div class="section-header text-center" data-aos="fade-up">
             <h2 class="section-title">Çözümlerimiz</h2>
-            <p class="section-subtitle">Modern ve yenilikçi fintech çözümleri ile işinizi bir üst seviyeye taşıyın</p>
+            <p class="section-subtitle">Modern ve yenilikçi fintech çözümleri ile işinizi bir üst seviyeye taşıyın.</p>
         </div>
         
         <div class="solutions-slider-wrapper" data-aos="fade-up" data-aos-delay="200">
@@ -186,13 +189,13 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-tachometer-alt"></i>
+                                <img src="/images/solutions/highfrequency.png" alt="high-frequency" />
                             </div>
                             <div class="solution-badge">HIGH FREQUENCY</div>
                             <h3 class="solution-title">Yüksek Frekanslı Alım Satım</h3>
                             <p class="solution-description">
                                 Yüksek frekanslı-düşük gecikme uygulamalarla mikro saniyeler içinde işlem 
-                                yapabilen ve karlılığınızı maksimize eder. Tüm gecikmeleri ortadan kaldırır 
+                                yapabilir ve kârlılığınızı maksimize eder. Tüm gecikmeleri ortadan kaldırır 
                                 ve değişime giden yolunuzu kısaltır.
                             </p>
                         </div>
@@ -202,7 +205,7 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-server"></i>
+                                <img src="/images/solutions/reliability.png" alt="reliability" />
                             </div>
                             <div class="solution-badge">RELIABILITY</div>
                             <h3 class="solution-title">Yüksek Performans ve Güvenirlik</h3>
@@ -217,7 +220,7 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-sitemap"></i>
+                                <img src="/images/solutions/algorithm.png" alt="algorithm" />
                             </div>
                             <div class="solution-badge">ALGORITHMIC</div>
                             <h3 class="solution-title">Algoritmik Ticaret</h3>
@@ -232,7 +235,7 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-brain"></i>
+                                <img src="/images/solutions/ai-ml.png" alt="ai-ml" />
                             </div>
                             <div class="solution-badge">AI & ML</div>
                             <h3 class="solution-title">Yapay Zeka ve Makine Öğrenimi</h3>
@@ -247,14 +250,14 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-globe"></i>
+                                <img src="/images/solutions/fast-safe.png" alt="fast-safe" />
                             </div>
                             <div class="solution-badge">FAST & SAFE</div>
                             <h3 class="solution-title">Web Trade</h3>
                             <p class="solution-description">
-                                Tek Platform, Çok Seçenek ! bütünleşik, çok kanalı ve üçlü uca kurumsal yazılım 
-                                çözümüz ile sermaye piyasalarında faaliyet gösteren aracı kurum ve bankaların 
-                                ihtiyaçlarına yönelik çözümler.
+                                Tek Platform, Çok Seçenek! Bütünleşik, çok kanallı ve uçtan uca kurumsal yazılım 
+                                çözümümüz ile sermaye piyasalarında faaliyet gösteren aracı kurum ve bankaların 
+                                ihtiyaçlarına yönelik çözümler sunuyoruz.
                             </p>
                         </div>
                     </div>
@@ -263,16 +266,129 @@
                     <div class="swiper-slide">
                         <div class="solution-card">
                             <div class="solution-icon">
-                                <i class="fas fa-chart-bar"></i>
+                                <img src="/images/solutions/market-maker.png" alt="market-maker" />
                             </div>
                             <div class="solution-badge">MARKET MAKER</div>
                             <h3 class="solution-title">Piyasa Yapıcılığı Uygulaması</h3>
                             <p class="solution-description">
-                                Piyasa yapıcılık ürünü ile borsanın vermiş olduğu kurallar çerçevesinde kendi 
+                                Piyasa yapıcılık ürünü ile borsanın vermiş olduğu kurallar çerçevesinde, kendi 
                                 formülünüz ile hesaplanan opsiyon sözleşmelerine emir girerek piyasa oluşturulması sağlanır.
                             </p>
                         </div>
                     </div>
+
+                    <!-- Solution Card 7 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/blockchain.png" alt="blockchain" />
+                            </div>
+                            <div class="solution-badge">BLOCKCHAIN</div>
+                            <h3 class="solution-title">Blokzinciri (Blockchain) Teknolojisi</h3>
+                            <p class="solution-description">           
+                                Blockchain teknolojisi ile merkezi bir otoriteye bağlı olmaksızın Blokzincir ağları üzerinde yazılım çözümleri.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 8 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/de-fi.png" alt="de-fi" />
+                            </div>
+                            <div class="solution-badge">DE-FI</div>
+                            <h3 class="solution-title">De-Fi (Merkezi Olmayan Finans)</h3>
+                            <p class="solution-description">
+                                Merkezi Olmayan Finans uygulamaları geliştirme.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 9 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/contracts.png" alt="contracts" />
+                            </div>
+                            <div class="solution-badge">CONTRACTS</div>
+                            <h3 class="solution-title">Akıllı Sözleşmeler</h3>
+                            <p class="solution-description">
+                                Süreçleri otomatikleştirerek hızlandırmak ve kusursuzlaştırmak amacıyla kodlanmış iş sözleşmelerinin tasarımını, geliştirilmesini ve optimizasyonunu sağlıyoruz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 10 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/consulting.png" alt="consulting" />
+                            </div>
+                            <div class="solution-badge">CONSULTING</div>
+                            <h3 class="solution-title">Blockchain Danışmanlığı</h3>
+                            <p class="solution-description">
+                                Bu teknoloji alanındaki deneyimimizle, iş ortaklarımızın blokzinciri (blockchain) teknolojisi için potansiyellerini ortaya çıkarıyoruz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 11 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/cryptocurrency-exchange.png" alt="cryptocurrency-exchange" />
+                            </div>
+                            <div class="solution-badge">CRYPTOCURRENCY EXCHANGE</div>
+                            <h3 class="solution-title">Kripto Para Borsa Yazılımı</h3>
+                            <p class="solution-description">
+                                Uçtan uca kendi yazılım alt yapımız ile geliştirilmiş Kripto Borsa Yazılımı.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 12 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/crypto-wallet.png" alt="crypto-wallet" />
+                            </div>
+                            <div class="solution-badge">CRYPTO WALLET</div>
+                            <h3 class="solution-title">Kripto Para Cüzdanı</h3>
+                            <p class="solution-description">
+                                Blok zinciri (blockchain) teknolojisi tabanlı cüzdan ile kripto para birimlerinin gönderilmesi, alınması ve yönetilmesinde güvenli bir yol sunuyoruz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 13 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/hyperledger.png" alt="hyperledger" />
+                            </div>
+                            <div class="solution-badge">HYPERLEDGER</div>
+                            <h3 class="solution-title">Hyperledger Platformu</h3>
+                            <p class="solution-description">
+                                HyperLedger ile finans, perakende, sağlık, üretim ve daha birçok alanda özel blokzinciri (blockchain) oluşturarak iş ortaklarımızın gelişimine yardımcı oluyoruz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solution Card 14 -->
+                    <div class="swiper-slide">
+                        <div class="solution-card">
+                            <div class="solution-icon">
+                                <img src="/images/solutions/nft.png" alt="nft" />
+                            </div>
+                            <div class="solution-badge">NFT</div>
+                            <h3 class="solution-title">NFT Platformları</h3>
+                            <p class="solution-description">
+                                Non-Fungible Token Pazaryeri ve Platformlarının geliştirilmesi.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
                 
                 <div class="swiper-pagination"></div>

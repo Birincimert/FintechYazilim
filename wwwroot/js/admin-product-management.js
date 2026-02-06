@@ -1,5 +1,28 @@
 // Admin Product Management
+
+// ===================================
+// SAFETY CHECK: Ensure toast functions exist
+// ===================================
+function ensureToastFunctionsExist() {
+    if (typeof window.showSuccessToast === 'undefined') {
+        console.error('❌ Toast functions not loaded! Defining fallbacks...');
+        
+        // Define fallback functions that use console
+        window.showSuccessToast = function(msg) { console.log('✅ SUCCESS:', msg); alert('✅ ' + msg); };
+        window.showErrorToast = function(msg) { console.error('❌ ERROR:', msg); alert('❌ ' + msg); };
+        window.showWarningToast = function(msg) { console.warn('⚠️ WARNING:', msg); alert('⚠️ ' + msg); };
+        window.showInfoToast = function(msg) { console.info('ℹ️ INFO:', msg); alert('ℹ️ ' + msg); };
+    } else {
+        console.log('✅ Toast functions are available');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+    console.log('📦 Product Management Script Loaded');
+    
+    // Check if toast functions exist
+    ensureToastFunctionsExist();
+    
     let products = [];
     let editingProductId = null;
     let sortable = null;
@@ -56,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(error => {
                 console.error('Ürünler yüklenirken hata:', error);
-                showNotification('Ürünler yüklenirken bir hata oluştu', 'error');
+                showErrorToast('Ürünler yüklenirken bir hata oluştu');
             });
     }
 
@@ -96,17 +119,17 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    showNotification('Sıralama güncellendi', 'success');
+                    showSuccessToast('Sıralama güncellendi');
                     // Update local products array
                     products.sort((a, b) => productIds.indexOf(a.id) - productIds.indexOf(b.id));
                 } else {
-                    showNotification(data.error || 'Sıralama güncellenirken hata oluştu', 'error');
+                    showErrorToast(data.error || 'Sıralama güncellenirken hata oluştu');
                     loadProducts(); // Reload on error
                 }
             })
             .catch(error => {
                 console.error('Sıralama hatası:', error);
-                showNotification('Sıralama güncellenirken bir hata oluştu', 'error');
+                showErrorToast('Sıralama güncellenirken bir hata oluştu');
                 loadProducts(); // Reload on error
             });
     }
@@ -270,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!productData.title || !productData.slug || !productData.shortDescription || 
             !productData.description || productData.images.length === 0 || 
             productData.keyFeatures.length === 0) {
-            showNotification('Lütfen tüm zorunlu alanları doldurun', 'error');
+            showErrorToast('Lütfen tüm zorunlu alanları doldurun');
             return;
         }
 
@@ -280,11 +303,12 @@ document.addEventListener('DOMContentLoaded', function () {
             p.id !== productData.id
         );
         if (duplicateSlug) {
-            showNotification('Bu slug zaten kullanılıyor. Lütfen farklı bir slug girin.', 'error');
+            showErrorToast('Bu slug zaten kullanılıyor. Lütfen farklı bir slug girin.');
             return;
         }
 
         // Save product
+        showInfoToast('Ürün kaydediliyor...');
         saveButtonText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...';
         document.querySelector('#productForm button[type="submit"]').disabled = true;
 
@@ -298,16 +322,16 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    showNotification(data.message || 'Ürün başarıyla kaydedildi', 'success');
+                    showSuccessToast(data.message || 'Ürün başarıyla kaydedildi');
                     closeProductModal();
                     loadProducts();
                 } else {
-                    showNotification(data.error || 'Bir hata oluştu', 'error');
+                    showErrorToast(data.error || 'Bir hata oluştu');
                 }
             })
             .catch(error => {
                 console.error('Kaydetme hatası:', error);
-                showNotification('Ürün kaydedilirken bir hata oluştu', 'error');
+                showErrorToast('Ürün kaydedilirken bir hata oluştu');
             })
             .finally(() => {
                 saveButtonText.textContent = editingProductId ? 'Güncelle' : 'Kaydet';
@@ -335,6 +359,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function confirmDelete() {
         if (!editingProductId) return;
 
+        showWarningToast('Ürün siliniyor...');
         const confirmBtn = document.getElementById('confirmDeleteBtn');
         confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Siliniyor...';
         confirmBtn.disabled = true;
@@ -345,16 +370,16 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    showNotification(data.message || 'Ürün başarıyla silindi', 'success');
+                    showSuccessToast(data.message || 'Ürün başarıyla silindi');
                     closeDeleteModal();
                     loadProducts();
                 } else {
-                    showNotification(data.error || 'Bir hata oluştu', 'error');
+                    showErrorToast(data.error || 'Bir hata oluştu');
                 }
             })
             .catch(error => {
                 console.error('Silme hatası:', error);
-                showNotification('Ürün silinirken bir hata oluştu', 'error');
+                showErrorToast('Ürün silinirken bir hata oluştu');
             })
             .finally(() => {
                 confirmBtn.innerHTML = '<i class="fas fa-trash"></i> Sil';
@@ -400,28 +425,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
-    }
-
-    // Show notification
-    function showNotification(message, type = 'info') {
-        // Create notification element
-        const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        notification.innerHTML = `
-            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
-            <span>${message}</span>
-        `;
-
-        document.body.appendChild(notification);
-
-        // Show notification
-        setTimeout(() => notification.classList.add('show'), 100);
-
-        // Hide and remove notification
-        setTimeout(() => {
-            notification.classList.remove('show');
-            setTimeout(() => notification.remove(), 300);
-        }, 3000);
     }
 
     // Close modals on outside click

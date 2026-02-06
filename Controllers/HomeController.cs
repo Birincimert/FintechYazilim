@@ -94,9 +94,35 @@ namespace FintechYazilim.Controllers
             return View();
         }
 
-        public IActionResult CareerApply(string position)
+        public async Task<IActionResult> CareerApply(string position, int? jobId)
         {
             ViewBag.Position = position;
+            ViewBag.JobId = jobId;
+            
+            // If jobId is provided, try to fetch job details
+            if (jobId.HasValue)
+            {
+                try
+                {
+                    var jobFilePath = Path.Combine(Directory.GetCurrentDirectory(), "App_Data", "jobs.json");
+                    if (System.IO.File.Exists(jobFilePath))
+                    {
+                        var jobJson = await System.IO.File.ReadAllTextAsync(jobFilePath);
+                        var jobsData = System.Text.Json.JsonSerializer.Deserialize<JobsData>(jobJson);
+                        var job = jobsData?.Jobs?.FirstOrDefault(j => j.Id == jobId.Value);
+                        
+                        if (job != null)
+                        {
+                            ViewBag.Job = job;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error loading job details for id: {JobId}", jobId);
+                }
+            }
+            
             return View();
         }
 

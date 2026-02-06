@@ -3,7 +3,29 @@
 let allJobs = [];
 let currentEditJobId = null;
 
+// ===================================
+// SAFETY CHECK: Ensure toast functions exist
+// ===================================
+function ensureToastFunctionsExist() {
+    if (typeof window.showSuccessToast === 'undefined') {
+        console.error('❌ Toast functions not loaded! Defining fallbacks...');
+        
+        // Define fallback functions that use console
+        window.showSuccessToast = function(msg) { console.log('✅ SUCCESS:', msg); alert('✅ ' + msg); };
+        window.showErrorToast = function(msg) { console.error('❌ ERROR:', msg); alert('❌ ' + msg); };
+        window.showWarningToast = function(msg) { console.warn('⚠️ WARNING:', msg); alert('⚠️ ' + msg); };
+        window.showInfoToast = function(msg) { console.info('ℹ️ INFO:', msg); alert('ℹ️ ' + msg); };
+    } else {
+        console.log('✅ Toast functions are available');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('💼 Career Management Script Loaded');
+    
+    // Check if toast functions exist
+    ensureToastFunctionsExist();
+    
     loadJobs();
     setupEventListeners();
 });
@@ -76,7 +98,7 @@ function loadJobsFromJson() {
         })
         .catch(error => {
             console.error('Error loading jobs:', error);
-            showAlert('İş ilanları yükleme başarısız!', 'danger');
+            showErrorToast('İş ilanları yüklenirken hata oluştu');
         });
 }
 
@@ -233,43 +255,111 @@ function saveJob() {
         requirements: requirements,
         badge: document.getElementById('jobBadge').value,
         isActive: document.getElementById('jobActive').checked,
-        postedBy: 'Yönetici'
+        postedBy: 'Yönetici',
+        icon: 'fa-briefcase'
     };
 
+    // Yeni iş ilanı veya güncelleme
     if (jobId) {
-        const index = allJobs.findIndex(j => j.id === parseInt(jobId));
-        if (index !== -1) {
-            allJobs[index] = { 
-                ...allJobs[index], 
-                ...formData,
-                updatedDate: new Date().toISOString().split('T')[0]
-            };
-            showAlert('İş ilanı başarıyla güncellendi!', 'success');
-        }
+        updateJobViaAPI(parseInt(jobId), formData);
     } else {
-        const newId = allJobs.length > 0 ? Math.max(...allJobs.map(j => j.id)) + 1 : 1;
-        allJobs.push({ 
-            id: newId, 
-            ...formData,
-            createdDate: new Date().toISOString().split('T')[0],
-            updatedDate: new Date().toISOString().split('T')[0],
-            icon: 'fa-briefcase'
-        });
-        document.getElementById('jobId').value = newId;
-        document.getElementById('submitJobBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
-        showAlert('Yeni iş ilanı başarıyla eklendi!', 'success');
+        createJobViaAPI(formData);
     }
+}
 
-    saveJobsToLocalStorage();
-    renderJobsList();
+// API üzerinden iş ilanı oluştur
+function createJobViaAPI(jobData) {
+    showInfoToast('İş ilanı oluşturuluyor...');
+    
+    fetch('/api/jobsapi', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(jobData)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('İş ilanı oluşturulamadı');
+        }
+        return response.json();
+    })
+    .then(createdJob => {
+        // LocalStorage'ı da güncelle
+        allJobs.push(createdJob);
+        saveJobsToLocalStorage();
+        
+        // Form'u güncelle
+        document.getElementById('jobId').value = createdJob.id;
+        document.getElementById('submitJobBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
+        
+        renderJobsList();
+        showSuccessToast('Yeni iş ilanı başarıyla eklendi!');
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showErrorToast('İş ilanı eklenirken hata oluştu: ' + error.message);
+    });
+}
+
+// API üzerinden iş ilanı güncelle
+function updateJobViaAPI(jobId, jobData) {
+    showInfoToast('İş ilanı güncelleniyor...');
+    
+    fetch(`/api/jobsapi/${jobId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ...jobData, id: jobId })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('İş ilanı güncellenemedi');
+        }
+        return response.json();
+    })
+    .then(updatedJob => {
+        // LocalStorage'ı da güncelle
+        const index = allJobs.findIndex(j => j.id === jobId);
+        if (index !== -1) {
+            allJobs[index] = updatedJob;
+            saveJobsToLocalStorage();
+        }
+        
+        renderJobsList();
+        showSuccessToast('İş ilanı başarıyla güncellendi!');
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showErrorToast('İş ilanı güncellenirken hata oluştu: ' + error.message);
+    });
 }
 
 function deleteJob(jobId) {
-    allJobs = allJobs.filter(j => j.id !== jobId);
-    saveJobsToLocalStorage();
-    renderJobsList();
-    showAlert('İş ilanı başarıyla silindi!', 'success');
-    $('#deleteJobModal').modal('hide');
+    showWarningToast('İş ilanı siliniyor...');
+    
+    // API üzerinden sil
+    fetch(`/api/jobsapi/${jobId}`, {
+        method: 'DELETE'
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('İş ilanı silinemedi');
+        }
+        
+        // LocalStorage'dan da sil
+        allJobs = allJobs.filter(j => j.id !== jobId);
+        saveJobsToLocalStorage();
+        
+        renderJobsList();
+        showSuccessToast('İş ilanı başarıyla silindi!');
+        $('#deleteJobModal').modal('hide');
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showErrorToast('İş ilanı silinirken hata oluştu: ' + error.message);
+    });
 }
 
 function showDeleteJobModal(jobId, title) {
@@ -298,20 +388,4 @@ function switchTab(tabName) {
     
     document.getElementById(tabName).classList.add('active');
     event.target?.classList.add('active');
-}
-
-function showAlert(message, type) {
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type}`;
-    alertDiv.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span>${message}</span>
-            <button class="close" onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; cursor: pointer; font-size: 1.5rem;">×</button>
-        </div>
-    `;
-    
-    const mainContent = document.querySelector('.admin-main-content');
-    mainContent.insertBefore(alertDiv, mainContent.firstChild);
-
-    setTimeout(() => alertDiv.remove(), 4000);
 }

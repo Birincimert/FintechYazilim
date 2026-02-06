@@ -58,6 +58,35 @@
                     </a>
                 </li>
             </ul>
+
+            <!-- Admin User Section at Bottom -->
+            <div class="sidebar-footer">
+                <div class="admin-user-dropdown">
+                    <button class="admin-user-toggle" id="adminUserToggle">
+                        <div class="admin-user-info">
+                            <i class="fas fa-user-shield"></i>
+                            <span class="admin-name">@(ViewBag.AdminName ?? "Admin")</span>
+                        </div>
+                        <i class="fas fa-chevron-up dropdown-icon"></i>
+                    </button>
+                    <div class="admin-dropdown-menu" id="adminDropdownMenu">
+                        <div class="dropdown-header">
+                            <div class="admin-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="admin-details">
+                                <strong>@(ViewBag.AdminName ?? "Admin")</strong>
+                                <span class="admin-role">@(ViewBag.AdminRole ?? "Yönetici")</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Çıkış Yap</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </nav>
 
         <!-- Main Content -->
@@ -68,8 +97,20 @@
         </div>
     </div>
 
+    <!-- Modern Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Logout Form (Hidden) -->
+    <form id="logoutForm" method="post" action="@Url.Action("Logout", "Admin")" style="display: none;">
+        @Html.AntiForgeryToken()
+    </form>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- IMPORTANT: Load admin-layout.js FIRST before other admin scripts -->
+    <script src="~/js/admin-layout.js" asp-append-version="true"></script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
