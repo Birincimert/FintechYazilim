@@ -800,4 +800,8 @@
     .author-box-name {
         font-size: 1.25rem;
     }
+
+    .newsletter-section {
+        padding-top: 0rem;
+    }
 }

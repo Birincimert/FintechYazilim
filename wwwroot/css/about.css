@@ -355,10 +355,12 @@
   .about-hero-section {
     padding: 140px 0 80px;
     margin-top: 0;
+    overflow: hidden;
   }
 
   .about-hero-bg {
     width: 80%;
+    overflow: hidden;
   }
 
   .about-hero-title {
@@ -371,6 +373,7 @@
 
   .about-stats-section {
     padding: 80px 0;
+    overflow: hidden;
   }
 
   .about-content {
@@ -384,26 +387,46 @@
 
   .mission-vision-section {
     padding: 80px 0;
+    overflow: hidden;
   }
 
   .values-section {
     padding: 80px 0;
+    overflow: hidden;
   }
 
   .section-title {
     font-size: 2rem;
   }
+
+  .about-image-wrapper {
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .about-image {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 @media (max-width: 767px) {
   .about-hero-section {
-    padding: 120px 0 60px;
+    padding: 150px 0 60px;
     margin-top: 0;
+    overflow: hidden;
   }
 
   .about-hero-bg {
     width: 100%;
     opacity: 0.3;
+    overflow: hidden;
+  }
+
+  .bg-special-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .about-hero-title {
@@ -416,6 +439,7 @@
 
   .about-stats-section {
     padding: 60px 0;
+    overflow: hidden;
   }
 
   .stats-grid {
@@ -431,8 +455,22 @@
     font-size: 2.5rem;
   }
 
+  .about-image-wrapper {
+    overflow: hidden;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .about-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: hidden;
+  }
+
   .mission-vision-section {
     padding: 60px 0;
+    overflow: hidden;
   }
 
   .mission-card,
@@ -454,6 +492,7 @@
 
   .values-section {
     padding: 60px 0;
+    overflow: hidden;
   }
 
   .section-title {
@@ -462,5 +501,88 @@
 
   .value-card {
     padding: 2rem 1.5rem;
+  }
+
+  .row {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-hero-section {
+    padding: 150px 0 50px;
+    overflow: hidden;
+  }
+
+  .about-hero-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .about-hero-description {
+    font-size: 0.875rem;
+  }
+
+  .about-stats-section {
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+  }
+
+  .mission-vision-section {
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .mission-card,
+  .vision-card {
+    padding: 1.5rem;
+  }
+
+  .values-section {
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .value-card {
+    padding: 1.5rem;
+  }
+
+  .value-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  .value-title {
+    font-size: 1.125rem;
+  }
+
+  .value-description {
+    font-size: 0.875rem;
+  }
+
+  .container {
+    overflow: hidden;
   }
 }

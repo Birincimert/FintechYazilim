@@ -1,5 +1,13 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+    var htmlLang = currentCulture.StartsWith("en") ? "en" : "tr";
+    var culturePrefix = currentCulture.StartsWith("en") ? "/en" : "";
+}
+
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="@htmlLang" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +27,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/nav.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/footer.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/FintechYazilim.styles.css" asp-append-version="true" />
     @if (ViewData["Title"]?.ToString() == "Blog")
     {
@@ -38,214 +48,119 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
             <div class="container-fluid">
-                <a class="navbar-brand" href="/">
+                <a class="navbar-brand" href="@(culturePrefix)/">
                     <img src="~/images/fintech_icon.svg" alt="FinTech Logo" class="navbar-logo">
                 </a>
                 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
                 <div class="collapse navbar-collapse" id="navbarContent">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item dropdown products-dropdown">
-                            <a class="nav-link dropdown-toggle" href="@Url.Action("Products", "Home")" role="button">
-                                Ürünler
+                            <a class="nav-link dropdown-toggle" href="@(culturePrefix)/Home/Products" role="button">
+                                @Localizer["NavProducts"]
                             </a>
                             <div class="dropdown-menu products-mega-menu">
                                 <div class="container-fluid">
                                     <div class="row g-0">
-                                        <!-- Categories Section -->
-                                        <div class="col-lg-4 categories-section">
-                                            <div class="category-item" data-category="fintech">
-                                                <div class="category-icon">
-                                                    <i class="fas fa-chart-line"></i>
-                                                </div>
-                                                <div class="category-content">
-                                                    <h6 class="category-title">Fintech Uygulamalarımız</h6>
-                                                    <p class="category-description">Yenilikçi finansal teknoloji çözümlerimizle dijital finans dünyasında öne çıkın!</p>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="category-item" data-category="regtech">
-                                                <div class="category-icon">
-                                                    <i class="fas fa-file-alt"></i>
-                                                </div>
-                                                <div class="category-content">
-                                                    <h6 class="category-title">Regtech Uygulamalarımız</h6>
-                                                    <p class="category-description">Uyumluluk süreçlerinizi dijitalleştiren akıllı regülasyon teknolojilerinizi keşfedin!</p>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="category-item" data-category="other">
-                                                <div class="category-icon">
-                                                    <i class="fas fa-puzzle-piece"></i>
-                                                </div>
-                                                <div class="category-content">
-                                                    <h6 class="category-title">Diğer Uygulamalarımız</h6>
-                                                    <p class="category-description">Farklı ihtiyaçlara özel olarak geliştirdiğimiz yenilikçi yazılım çözümlerimizi keşfedin!</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Products Section -->
-                                        <div class="col-lg-8 products-section">
-                                            <div class="products-list" data-products="fintech">
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Kripto Varlık Alım-Satım Platformu">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Kripto Varlık Alım-Satım Platformu</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Finans Piyasaları İçin Çoklu İşlem Platformu">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Finans Piyasaları İçin Çoklu İşlem Platformu</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="FIX Protokolü Emir İletim Servisi">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">FIX Protokolü Emir İletim Servisi</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="T-Wap / V-Wap Algo Trade Robotları">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">T-Wap / V-Wap Algo Trade Robotları</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Otomatik Karar Destek Sistemi">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Otomatik Karar Destek Sistemi</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="E-Teminat Mektubu">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">E-Teminat Mektubu</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Portföy Emir İletim Platformu">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Portföy Emir İletim Platformu</h6>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="products-list" data-products="regtech" style="display: none;">
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="KYC Uygulaması">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">KYC Uygulaması</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Risk Yönetim Sistemi">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Risk Yönetim Sistemi</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Uyumluluk İzleme Platformu">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Uyumluluk İzleme Platformu</h6>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="products-list" data-products="other" style="display: none;">
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="SGK Teşvik">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">SGK Teşvik</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Güvenlik Çözümleri">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Güvenlik Çözümleri</h6>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="product-item">
-                                                    <div class="product-image">
-                                                        <img src="/images/bg-special.jpg" alt="Özel Yazılım Geliştirme">
-                                                    </div>
-                                                    <div class="product-info">
-                                                        <h6 class="product-title">Özel Yazılım Geliştirme</h6>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        @await Component.InvokeAsync("NavbarCategories")
                                     </div>
                                 </div>
                             </div>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("About", "Home")">Hakkımızda</a>
+                            <a class="nav-link" href="@(culturePrefix)/Home/About">@Localizer["NavAbout"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Blog", "Home")">Blog</a>
+                            <a class="nav-link" href="@(culturePrefix)/Home/Blog">@Localizer["NavBlog"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Contact", "Home")">İletişim</a>
+                            <a class="nav-link" href="@(culturePrefix)/Home/Contact">@Localizer["NavContact"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Career", "Home")">Kariyer</a>
+                            <a class="nav-link" href="@(culturePrefix)/Home/Career">@Localizer["NavCareer"]</a>
                         </li>
                     </ul>
+                </div>
 
-                    <div class="navbar-actions">
-                        <button class="btn-language-toggle" id="languageToggle" type="button">
+                <!-- Navbar Actions - Always Visible (Outside collapse) -->
+                <div class="navbar-actions">
+                    <button class="btn-language-toggle" id="languageToggle" type="button">
+                        @if (htmlLang == "tr")
+                        {
                             <img src="~/images/flags/tr.png" alt="TR" class="flag-icon-img" />
                             <span class="lang-code">TR</span>
-                        </button>
+                        }
+                        else
+                        {
+                            <img src="~/images/flags/eng.png" alt="EN" class="flag-icon-img" />
+                            <span class="lang-code">EN</span>
+                        }
+                    </button>
 
-                        <div class="theme-toggle">
-                            <input type="checkbox" id="themeSwitch" class="theme-switch-input">
-                            <label for="themeSwitch" class="theme-switch-label">
-                                <i class="fas fa-sun sun-icon"></i>
-                                <i class="fas fa-moon moon-icon"></i>
-                                <span class="theme-switch-slider"></span>
-                            </label>
-                        </div>
+                    <div class="theme-toggle">
+                        <input type="checkbox" id="themeSwitch" class="theme-switch-input">
+                        <label for="themeSwitch" class="theme-switch-label">
+                            <i class="fas fa-sun sun-icon"></i>
+                            <i class="fas fa-moon moon-icon"></i>
+                            <span class="theme-switch-slider"></span>
+                        </label>
                     </div>
+
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button class="navbar-mobile-toggle" id="mobileToggle" type="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Sidebar -->
+        <nav class="navbar-mobile-sidebar" id="mobileSidebar">
+            <div class="mobile-sidebar-header">
+                <img src="~/images/fintech_icon.svg" alt="FinTech Logo" class="mobile-sidebar-logo">
+                <button class="mobile-sidebar-close" id="mobileSidebarClose" type="button">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="mobile-sidebar-content">
+                <!-- Products Section -->
+                <div>
+                    <h3 class="mobile-products-title">@Localizer["NavProducts"]</h3>
+                    <div class="mobile-products-accordion" id="mobileProductsAccordion">
+                        <!-- Will be populated by JavaScript from NavbarCategories component -->
+                    </div>
+                </div>
+
+                <!-- Main Navigation Items -->
+                <div>
+                    <ul class="mobile-nav-list" style="margin: 0; padding: 0; list-style: none;">
+                        <li class="mobile-nav-item">
+                            <a href="@(culturePrefix)/Home/About" class="mobile-nav-link">
+                                <i class="fas fa-info-circle"></i>
+                                <span>@Localizer["NavAbout"]</span>
+                            </a>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a href="@(culturePrefix)/Home/Blog" class="mobile-nav-link">
+                                <i class="fas fa-newspaper"></i>
+                                <span>@Localizer["NavBlog"]</span>
+                            </a>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a href="@(culturePrefix)/Home/Contact" class="mobile-nav-link">
+                                <i class="fas fa-envelope"></i>
+                                <span>@Localizer["NavContact"]</span>
+                            </a>
+                        </li>
+                        <li class="mobile-nav-item">
+                            <a href="@(culturePrefix)/Home/Career" class="mobile-nav-link">
+                                <i class="fas fa-briefcase"></i>
+                                <span>@Localizer["NavCareer"]</span>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -284,7 +199,7 @@
                     <!-- Contact Info -->
                     <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
                         <div class="footer-section">
-                            <h4 class="footer-title">İletişim</h4>
+                            <h4 class="footer-title">@Localizer["FooterContactTitle"]</h4>
                             <ul class="footer-contact">
                                 <li>
                                     <i class="fas fa-envelope"></i>
@@ -292,7 +207,7 @@
                                 </li>
                                 <li>
                                     <i class="fas fa-map-marker-alt"></i>
-                                    <span>Sakarya Üniversitesi Teknoloji Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</span>
+                                    <span>@Localizer["FooterAddress"]</span>
                                 </li>
                                 <li>
                                     <i class="fas fa-phone"></i>
@@ -305,36 +220,36 @@
                     <!-- Products -->
                     <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
                         <div class="footer-section">
-                            <h4 class="footer-title">Başlıca Ürünlerimiz</h4>
+                            <h4 class="footer-title">@Localizer["FooterProductsTitle"]</h4>
                             <ul class="footer-links">
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Trading Platform
+                                        @Localizer["FooterProductTradingPlatform"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Back Office Software
+                                        @Localizer["FooterProductBackOffice"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Mobile Trading App
+                                        @Localizer["FooterProductMobileTrading"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Algorithmic Trading
+                                        @Localizer["FooterProductAlgorithmicTrading"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Market Maker Solutions
+                                        @Localizer["FooterProductMarketMaker"]
                                     </a>
                                 </li>
                             </ul>
@@ -344,42 +259,42 @@
                     <!-- Sitemap -->
                     <div class="col-lg-3 col-md-6">
                         <div class="footer-section">
-                            <h4 class="footer-title">Site Haritası</h4>
+                            <h4 class="footer-title">@Localizer["FooterSiteMapTitle"]</h4>
                             <ul class="footer-links">
                                 <li>
-                                    <a href="@Url.Action("Index", "Home")">
+                                    <a href="@(culturePrefix)/">
                                         <i class="fas fa-chevron-right"></i>
-                                        Ana Sayfa
+                                        @Localizer["FooterHome"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Products", "Home")">
+                                    <a href="@(culturePrefix)/Home/Products">
                                         <i class="fas fa-chevron-right"></i>
-                                        Ürünler
+                                        @Localizer["FooterProducts"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("About", "Home")">
+                                    <a href="@(culturePrefix)/Home/About">
                                         <i class="fas fa-chevron-right"></i>
-                                        Hakkımızda
+                                        @Localizer["FooterAbout"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Blog", "Home")">
+                                    <a href="@(culturePrefix)/Home/Blog">
                                         <i class="fas fa-chevron-right"></i>
-                                        Blog
+                                        @Localizer["FooterBlog"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Contact", "Home")">
+                                    <a href="@(culturePrefix)/Home/Contact">
                                         <i class="fas fa-chevron-right"></i>
-                                        İletişim
+                                        @Localizer["FooterContact"]
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="@Url.Action("Career", "Home")">
+                                    <a href="@(culturePrefix)/Home/Career">
                                         <i class="fas fa-chevron-right"></i>
-                                        Kariyer
+                                        @Localizer["FooterCareer"]
                                     </a>
                                 </li>
                             </ul>
@@ -392,15 +307,15 @@
             <div class="footer-bottom">
                 <div class="row align-items-center">
                     <div class="col-md-6 text-center text-md-start">
-                        <p class="copyright-text">
-                            &copy; 2026 <strong>FinTech Yazılım</strong>. Tüm hakları saklıdır.
+                        <p class="copyright-text" data-copyright="@Localizer["FooterCopyright"]">
+                            @Html.Raw(Localizer["FooterCopyright"])
                         </p>
                     </div>
                     <div class="col-md-6 text-center text-md-end">
                         <ul class="footer-bottom-links">
-                            <li><a href="#">Gizlilik Politikası</a></li>
-                            <li><a href="#">Kullanım Koşulları</a></li>
-                            <li><a href="#">KVKK</a></li>
+                            <li><a href="#">@Localizer["FooterPrivacyPolicy"]</a></li>
+                            <li><a href="#">@Localizer["FooterTerms"]</a></li>
+                            <li><a href="#">@Localizer["FooterKvkk"]</a></li>
                         </ul>
                     </div>
                 </div>

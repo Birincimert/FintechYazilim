@@ -2,6 +2,7 @@
 
 let allBlogs = [];
 let currentEditBlogId = null;
+let isSlugManual = false;
 
 // ===================================
 // SAFETY CHECK: Ensure toast functions exist
@@ -25,10 +26,29 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Check if toast functions exist
     ensureToastFunctionsExist();
-    
+
+    initializeEditor();
     loadBlogs();
     setupEventListeners();
 });
+
+function initializeEditor() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#blogContent').summernote({
+            height: 320,
+            placeholder: 'Blog içeriğini yazınız',
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'clear', 'strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture']],
+                ['view', ['codeview', 'help']]
+            ]
+        });
+    }
+}
 
 function setupEventListeners() {
     // Tab switching
@@ -66,6 +86,23 @@ function setupEventListeners() {
         previewImage(this.value);
     });
 
+    const blogTitle = document.getElementById('blogTitle');
+    const blogSlug = document.getElementById('blogSlug');
+
+    if (blogSlug) {
+        blogSlug.addEventListener('input', function() {
+            isSlugManual = true;
+        });
+    }
+
+    if (blogTitle) {
+        blogTitle.addEventListener('input', function() {
+            if (!isSlugManual && blogSlug) {
+                blogSlug.value = slugify(blogTitle.value);
+            }
+        });
+    }
+
     // Delete confirmation
     document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
         const blogId = parseInt(this.dataset.blogId);
@@ -78,7 +115,12 @@ function loadBlogs() {
     if (stored) {
         try {
             const data = JSON.parse(stored);
-            allBlogs = data.blogs || [];
+            const storedBlogs = Array.isArray(data) ? data : data.blogs;
+            if (Array.isArray(storedBlogs) && storedBlogs.length > 0) {
+                allBlogs = storedBlogs;
+            } else {
+                loadBlogsFromJson();
+            }
         } catch (e) {
             console.log('Loading from JSON file');
             loadBlogsFromJson();
@@ -125,7 +167,7 @@ function renderBlogsList() {
 
     blogList.innerHTML = allBlogs.map(blog => `
         <div class="blog-item">
-            <img src="${blog.image}" alt="${blog.title}" class="blog-thumbnail" onerror="this.src='/images/placeholder.png'">
+            <img src="${blog.image}" alt="${blog.title}" class="blog-thumbnail" onerror="this.src='/images/placeholder.jpg'">
             <div class="blog-meta">
                 <h3 class="blog-title">${blog.title}</h3>
                 <p class="blog-excerpt">${blog.excerpt}</p>
@@ -176,7 +218,7 @@ function filterBlogs(query) {
 
     blogList.innerHTML = filtered.map(blog => `
         <div class="blog-item">
-            <img src="${blog.image}" alt="${blog.title}" class="blog-thumbnail" onerror="this.src='/images/placeholder.png'">
+            <img src="${blog.image}" alt="${blog.title}" class="blog-thumbnail" onerror="this.src='/images/placeholder.jpg'">
             <div class="blog-meta">
                 <h3 class="blog-title">${blog.title}</h3>
                 <p class="blog-excerpt">${blog.excerpt}</p>
@@ -213,8 +255,9 @@ function editBlog(blogId) {
 
     document.getElementById('blogId').value = blog.id;
     document.getElementById('blogTitle').value = blog.title;
+    document.getElementById('blogSlug').value = blog.slug || '';
     document.getElementById('blogExcerpt').value = blog.excerpt;
-    document.getElementById('blogContent').value = blog.content;
+    setEditorContent(blog.content);
     document.getElementById('blogImage').value = blog.image;
     document.getElementById('blogCategory').value = blog.category;
     document.getElementById('blogTags').value = blog.tags.join(', ');
@@ -224,6 +267,7 @@ function editBlog(blogId) {
     document.getElementById('authorBio').value = blog.author.bio;
     document.getElementById('readTime').value = blog.readTime.replace(' dk', '');
 
+    isSlugManual = true;
     previewImage(blog.image);
     document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Güncelle';
 
@@ -233,12 +277,21 @@ function editBlog(blogId) {
 
 function saveBlog() {
     console.log('💾 Saving blog...');
+
+    const blogTitle = document.getElementById('blogTitle').value;
+    const blogSlugInput = document.getElementById('blogSlug');
+    const slugValue = (blogSlugInput?.value || '').trim() || slugify(blogTitle);
+
+    if (blogSlugInput) {
+        blogSlugInput.value = slugValue;
+    }
     
     const blogId = document.getElementById('blogId').value;
     const formData = {
-        title: document.getElementById('blogTitle').value,
+        slug: slugValue,
+        title: blogTitle,
         excerpt: document.getElementById('blogExcerpt').value,
-        content: document.getElementById('blogContent').value,
+        content: getEditorContent(),
         image: document.getElementById('blogImage').value,
         category: document.getElementById('blogCategory').value,
         tags: document.getElementById('blogTags').value.split(',').map(t => t.trim()),
@@ -263,11 +316,11 @@ function saveBlog() {
 // API üzerinden blog oluştur
 function createBlogViaAPI(blogData) {
     console.log('📝 Creating blog via API...');
-    
+
     if (typeof window.showInfoToast !== 'undefined') {
         window.showInfoToast('Blog oluşturuluyor...');
     }
-    
+
     fetch('/api/blogsapi', {
         method: 'POST',
         headers: {
@@ -414,6 +467,8 @@ function resetBlogForm() {
     document.getElementById('blogId').value = '';
     document.getElementById('imagePreview').style.display = 'none';
     document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Kaydet';
+    clearEditorContent();
+    isSlugManual = false;
     currentEditBlogId = null;
 }
 
@@ -454,4 +509,49 @@ function formatDate(dateString) {
     const date = new Date(dateString);
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('tr-TR', options);
+}
+
+function getEditorContent() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        return $('#blogContent').summernote('code');
+    }
+
+    return document.getElementById('blogContent').value;
+}
+
+function setEditorContent(value) {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#blogContent').summernote('code', value || '');
+        return;
+    }
+
+    document.getElementById('blogContent').value = value || '';
+}
+
+function clearEditorContent() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#blogContent').summernote('code', '');
+        return;
+    }
+
+    document.getElementById('blogContent').value = '';
+}
+
+function slugify(text) {
+    if (!text) return '';
+
+    return text
+        .toString()
+        .toLowerCase()
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\s/g, '-')
+        .replace(/-+/g, '-');
 }

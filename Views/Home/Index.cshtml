@@ -1,5 +1,10 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
     ViewData["Title"] = "Ana Sayfa";
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+    var culturePrefix = currentCulture.StartsWith("en") ? "/en" : "";
 }
 
 <!-- Hero Section -->
@@ -7,48 +12,49 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6 hero-content">
+                <!-- Hero Section Badge -->
                 <div class="hero-badge" data-aos="fade-up">
                     <i class="fas fa-star"></i>
-                    <span>Sektörde Öncü</span>
+                    <span>@Localizer["HeroBadge"]</span>
                 </div>
                 
+                <!-- Hero Title -->
                 <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
-                    Hızlı, Güvenilir, Yenilikçi
-                    <span class="gradient-text">Fintech Yazılımı</span>
+                    @Localizer["HeroTitle1"]
+                    <span class="gradient-text">@Localizer["HeroTitle2"]</span>
                 </h1>
                 
+                <!-- Hero Description -->
                 <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
-                    Fintech Yazılım finans sektörüne danışmanlık ve yazılım geliştirme hizmetleri sunmaktadır. 
-                    Müşterilerimize sunduğumuz kaliteli hizmeti belirleyen en önemli faktör, piyasa alım-satım 
-                    işlemleri konusundaki tecrübemiz ve köklü sektör bilgimizdir.
+                    @Localizer["HeroDescription"]
                 </p>
                 
+                <!-- Buttons -->
                 <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
-
-                    <a href="@Url.Action("Products", "Home")" class="btn btn-secondary btn-lg hero-btn">
+                    <a href="@(culturePrefix)/Home/Products" class="btn btn-secondary btn-lg hero-btn">
                         <i class="fas fa-box"></i>
-                        Tüm Ürünlerimiz
+                        @Localizer["HeroButtonProducts"]
                     </a>
 
-                    <a href="@Url.Action("Contact", "Home")" class="btn btn-primary btn-lg hero-btn">
+                    <a href="@(culturePrefix)/Home/Contact" class="btn btn-primary btn-lg hero-btn">
                         <i class="fas fa-envelope"></i>
-                        İletişime Geçin
+                        @Localizer["HeroButtonContact"]
                     </a>
-                
                 </div>
                 
+                <!-- Stats -->
                 <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
                     <div class="stat-item">
-                        <h3>15+</h3>
-                        <p>Yıllık Tecrübe</p>
+                        <h3>@Localizer["HeroStatExperienceValue"]</h3>
+                        <p>@Localizer["HeroStatExperienceLabel"]</p>
                     </div>
                     <div class="stat-item">
-                        <h3>200+</h3>
-                        <p>Mutlu Müşteri</p>
+                        <h3>@Localizer["HeroStatCustomersValue"]</h3>
+                        <p>@Localizer["HeroStatCustomersLabel"]</p>
                     </div>
                     <div class="stat-item">
-                        <h3>99.9%</h3>
-                        <p>Uptime</p>
+                        <h3>@Localizer["HeroStatUptimeValue"]</h3>
+                        <p>@Localizer["HeroStatUptimeLabel"]</p>
                     </div>
                 </div>
             </div>
@@ -70,24 +76,24 @@
                             </div>
                             <div class="trading-info">
                                 <div class="price-display">
-                                    <span class="symbol">BTC/USDT - Binance</span>
-                                    <span class="price" title="Güncel Bitcoin Fiyatı">$45,234.56</span>
-                                    <span class="change positive" title="24 Saatlik Değişim">+2.45%</span>
+                                    <span class="symbol">@Localizer["TradingChartSymbol"]</span>
+                                    <span class="price" title="@Localizer["TradingChartPriceLabel"]">$45,234.56</span>
+                                    <span class="change positive" title="@Localizer["TradingChartChangeLabel"]">+2.45%</span>
                                 </div>
                                 <div class="trading-actions">
-                                    <button class="trade-btn buy" title="Satın Al">BUY</button>
-                                    <button class="trade-btn sell" title="Sat">SELL</button>
+                                    <button class="trade-btn buy" title="@Localizer["TradingBuyButtonTitle"]">@Localizer["TradingBuyButton"]</button>
+                                    <button class="trade-btn sell" title="@Localizer["TradingSellButtonTitle"]">@Localizer["TradingSellButton"]</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="floating-card card-1" data-aos="fade-up" data-aos-delay="600">
                         <i class="fas fa-shield-alt"></i>
-                        <span>Güvenli İşlem</span>
+                        <span>@Localizer["FloatingCardSecure"]</span>
                     </div>
                     <div class="floating-card card-2" data-aos="fade-up" data-aos-delay="700">
                         <i class="fas fa-bolt"></i>
-                        <span>Hızlı İşlem</span>
+                        <span>@Localizer["FloatingCardFast"]</span>
                     </div>
                 </div>
             </div>
@@ -178,8 +184,8 @@
 <section class="solutions-section" id="solutions">
     <div class="container">
         <div class="section-header text-center" data-aos="fade-up">
-            <h2 class="section-title">Çözümlerimiz</h2>
-            <p class="section-subtitle">Modern ve yenilikçi fintech çözümleri ile işinizi bir üst seviyeye taşıyın.</p>
+            <h2 class="section-title">@Localizer["SolutionsTitle"]</h2>
+            <p class="section-subtitle">@Localizer["SolutionsSubtitle"]</p>
         </div>
         
         <div class="solutions-slider-wrapper" data-aos="fade-up" data-aos-delay="200">
@@ -191,13 +197,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/highfrequency.png" alt="high-frequency" />
                             </div>
-                            <div class="solution-badge">HIGH FREQUENCY</div>
-                            <h3 class="solution-title">Yüksek Frekanslı Alım Satım</h3>
-                            <p class="solution-description">
-                                Yüksek frekanslı-düşük gecikme uygulamalarla mikro saniyeler içinde işlem 
-                                yapabilir ve kârlılığınızı maksimize eder. Tüm gecikmeleri ortadan kaldırır 
-                                ve değişime giden yolunuzu kısaltır.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionHighFrequencyBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionHighFrequency"]</h3>
+                            <p class="solution-description">@Localizer["SolutionHighFrequencyDesc"]</p>
                         </div>
                     </div>
                     
@@ -207,12 +209,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/reliability.png" alt="reliability" />
                             </div>
-                            <div class="solution-badge">RELIABILITY</div>
-                            <h3 class="solution-title">Yüksek Performans ve Güvenirlik</h3>
-                            <p class="solution-description">
-                                Tüm seviyelerde optimizasyonlarla en iyi performans veren (hardware, OS, software, 
-                                network) seçimi ve uyumuyla güçlendirilmiş çözümler.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionReliabilityBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionReliability"]</h3>
+                            <p class="solution-description">@Localizer["SolutionReliabilityDesc"]</p>
                         </div>
                     </div>
                     
@@ -222,12 +221,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/algorithm.png" alt="algorithm" />
                             </div>
-                            <div class="solution-badge">ALGORITHMIC</div>
-                            <h3 class="solution-title">Algoritmik Ticaret</h3>
-                            <p class="solution-description">
-                                Daha iyi kontrol ve kazanç için deneyiminizi yazılıma dönüştürün. Her stratejiyi 
-                                uygulanabilir ve optimize edilmiş hale getirin.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionAlgorithmicBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionAlgorithmic"]</h3>
+                            <p class="solution-description">@Localizer["SolutionAlgorithmicDesc"]</p>
                         </div>
                     </div>
                     
@@ -237,12 +233,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/ai-ml.png" alt="ai-ml" />
                             </div>
-                            <div class="solution-badge">AI & ML</div>
-                            <h3 class="solution-title">Yapay Zeka ve Makine Öğrenimi</h3>
-                            <p class="solution-description">
-                                Yapay zeka ve makine öğrenimi ile stratejilerinizi günden güne geliştirin. 
-                                Piyasa koşullarına daha iyi uyum sağlayın.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionAiMlBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionAiMl"]</h3>
+                            <p class="solution-description">@Localizer["SolutionAiMlDesc"]</p>
                         </div>
                     </div>
                     
@@ -252,13 +245,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/fast-safe.png" alt="fast-safe" />
                             </div>
-                            <div class="solution-badge">FAST & SAFE</div>
-                            <h3 class="solution-title">Web Trade</h3>
-                            <p class="solution-description">
-                                Tek Platform, Çok Seçenek! Bütünleşik, çok kanallı ve uçtan uca kurumsal yazılım 
-                                çözümümüz ile sermaye piyasalarında faaliyet gösteren aracı kurum ve bankaların 
-                                ihtiyaçlarına yönelik çözümler sunuyoruz.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionWebTradeBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionWebTrade"]</h3>
+                            <p class="solution-description">@Localizer["SolutionWebTradeDesc"]</p>
                         </div>
                     </div>
                     
@@ -268,12 +257,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/market-maker.png" alt="market-maker" />
                             </div>
-                            <div class="solution-badge">MARKET MAKER</div>
-                            <h3 class="solution-title">Piyasa Yapıcılığı Uygulaması</h3>
-                            <p class="solution-description">
-                                Piyasa yapıcılık ürünü ile borsanın vermiş olduğu kurallar çerçevesinde, kendi 
-                                formülünüz ile hesaplanan opsiyon sözleşmelerine emir girerek piyasa oluşturulması sağlanır.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionMarketMakerBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionMarketMaker"]</h3>
+                            <p class="solution-description">@Localizer["SolutionMarketMakerDesc"]</p>
                         </div>
                     </div>
 
@@ -283,11 +269,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/blockchain.png" alt="blockchain" />
                             </div>
-                            <div class="solution-badge">BLOCKCHAIN</div>
-                            <h3 class="solution-title">Blokzinciri (Blockchain) Teknolojisi</h3>
-                            <p class="solution-description">           
-                                Blockchain teknolojisi ile merkezi bir otoriteye bağlı olmaksızın Blokzincir ağları üzerinde yazılım çözümleri.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionBlockchainBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionBlockchain"]</h3>
+                            <p class="solution-description">@Localizer["SolutionBlockchainDesc"]</p>
                         </div>
                     </div>
 
@@ -297,11 +281,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/de-fi.png" alt="de-fi" />
                             </div>
-                            <div class="solution-badge">DE-FI</div>
-                            <h3 class="solution-title">De-Fi (Merkezi Olmayan Finans)</h3>
-                            <p class="solution-description">
-                                Merkezi Olmayan Finans uygulamaları geliştirme.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionDeFiBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionDeFi"]</h3>
+                            <p class="solution-description">@Localizer["SolutionDeFiDesc"]</p>
                         </div>
                     </div>
 
@@ -311,11 +293,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/contracts.png" alt="contracts" />
                             </div>
-                            <div class="solution-badge">CONTRACTS</div>
-                            <h3 class="solution-title">Akıllı Sözleşmeler</h3>
-                            <p class="solution-description">
-                                Süreçleri otomatikleştirerek hızlandırmak ve kusursuzlaştırmak amacıyla kodlanmış iş sözleşmelerinin tasarımını, geliştirilmesini ve optimizasyonunu sağlıyoruz.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionSmartContractsBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionSmartContracts"]</h3>
+                            <p class="solution-description">@Localizer["SolutionSmartContractsDesc"]</p>
                         </div>
                     </div>
 
@@ -325,11 +305,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/consulting.png" alt="consulting" />
                             </div>
-                            <div class="solution-badge">CONSULTING</div>
-                            <h3 class="solution-title">Blockchain Danışmanlığı</h3>
-                            <p class="solution-description">
-                                Bu teknoloji alanındaki deneyimimizle, iş ortaklarımızın blokzinciri (blockchain) teknolojisi için potansiyellerini ortaya çıkarıyoruz.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionBlockchainConsultingBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionBlockchainConsulting"]</h3>
+                            <p class="solution-description">@Localizer["SolutionBlockchainConsultingDesc"]</p>
                         </div>
                     </div>
 
@@ -339,11 +317,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/cryptocurrency-exchange.png" alt="cryptocurrency-exchange" />
                             </div>
-                            <div class="solution-badge">CRYPTOCURRENCY EXCHANGE</div>
-                            <h3 class="solution-title">Kripto Para Borsa Yazılımı</h3>
-                            <p class="solution-description">
-                                Uçtan uca kendi yazılım alt yapımız ile geliştirilmiş Kripto Borsa Yazılımı.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionCryptoExchangeBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionCryptoExchange"]</h3>
+                            <p class="solution-description">@Localizer["SolutionCryptoExchangeDesc"]</p>
                         </div>
                     </div>
 
@@ -353,11 +329,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/crypto-wallet.png" alt="crypto-wallet" />
                             </div>
-                            <div class="solution-badge">CRYPTO WALLET</div>
-                            <h3 class="solution-title">Kripto Para Cüzdanı</h3>
-                            <p class="solution-description">
-                                Blok zinciri (blockchain) teknolojisi tabanlı cüzdan ile kripto para birimlerinin gönderilmesi, alınması ve yönetilmesinde güvenli bir yol sunuyoruz.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionCryptoWalletBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionCryptoWallet"]</h3>
+                            <p class="solution-description">@Localizer["SolutionCryptoWalletDesc"]</p>
                         </div>
                     </div>
 
@@ -367,11 +341,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/hyperledger.png" alt="hyperledger" />
                             </div>
-                            <div class="solution-badge">HYPERLEDGER</div>
-                            <h3 class="solution-title">Hyperledger Platformu</h3>
-                            <p class="solution-description">
-                                HyperLedger ile finans, perakende, sağlık, üretim ve daha birçok alanda özel blokzinciri (blockchain) oluşturarak iş ortaklarımızın gelişimine yardımcı oluyoruz.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionHyperledgerBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionHyperledger"]</h3>
+                            <p class="solution-description">@Localizer["SolutionHyperledgerDesc"]</p>
                         </div>
                     </div>
 
@@ -381,11 +353,9 @@
                             <div class="solution-icon">
                                 <img src="/images/solutions/nft.png" alt="nft" />
                             </div>
-                            <div class="solution-badge">NFT</div>
-                            <h3 class="solution-title">NFT Platformları</h3>
-                            <p class="solution-description">
-                                Non-Fungible Token Pazaryeri ve Platformlarının geliştirilmesi.
-                            </p>
+                            <div class="solution-badge">@Localizer["SolutionNftBadge"]</div>
+                            <h3 class="solution-title">@Localizer["SolutionNft"]</h3>
+                            <p class="solution-description">@Localizer["SolutionNftDesc"]</p>
                         </div>
                     </div>
 
@@ -413,13 +383,16 @@
         <div class="solutions-cta-wrapper" data-aos="fade-up">
             <div class="solutions-cta-content">
                 <h2 class="solutions-cta-title">
-                    <span class="typewriter-text" id="typewriterText"></span><span class="cursor" id="cursor"></span>
+                    <span class="typewriter-text" id="typewriterText" data-text="@Localizer["TypewriterText"]"></span><span class="cursor" id="cursor"></span>
                 </h2>
-                <p class="solutions-cta-subtitle" id="subtitle"></p>
+                <p class="solutions-cta-subtitle"
+                   id="subtitle"
+                   data-text="@Localizer["SolutionCtaSubtitle"]">
+                </p>
             </div>
             <div class="solutions-cta-button" id="ctaButton">
-                <a href="@Url.Action("Contact", "Home")" class="btn-solutions-cta">
-                    <span>Detaylı Bilgi Almak İçin</span>
+                <a href="@(culturePrefix)/Home/Contact" class="btn-solutions-cta">
+                    <span>@Localizer["SolutionCtaButton"]</span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
             </div>

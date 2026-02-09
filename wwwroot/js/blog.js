@@ -40,9 +40,12 @@ function loadBlogPostsFromJSON() {
     if (stored) {
         try {
             const data = JSON.parse(stored);
-            blogPosts = data.blogs || [];
-            initializeContent();
-            return;
+            const storedBlogs = Array.isArray(data) ? data : data.blogs;
+            if (Array.isArray(storedBlogs) && storedBlogs.length > 0) {
+                blogPosts = storedBlogs;
+                initializeContent();
+                return;
+            }
         } catch (e) {
             console.log('Using API endpoint');
         }
@@ -187,20 +190,23 @@ function renderRecentPosts() {
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, 3);
     
-    recentPostsList.innerHTML = recentPosts.map(post => `
-        <a href="/Home/BlogDetail/${post.id}" class="recent-post-item">
-            <div class="recent-post-image">
-                <img src="${post.image}" alt="${post.title}">
-            </div>
-            <div class="recent-post-content">
-                <h5 class="recent-post-title">${post.title}</h5>
-                <div class="recent-post-date">
-                    <i class="fas fa-calendar"></i>
-                    ${formatDate(post.date)}
-                </div>
-            </div>
-        </a>
-    `).join('');
+    recentPostsList.innerHTML = recentPosts.map(post => {
+        const slug = encodeURIComponent(post.slug || post.id);
+        return (
+            '<a href="/BlogDetail/' + slug + '" class="recent-post-item">' +
+                '<div class="recent-post-image">' +
+                    '<img src="' + post.image + '" alt="' + post.title + '">' +
+                '</div>' +
+                '<div class="recent-post-content">' +
+                    '<h5 class="recent-post-title">' + post.title + '</h5>' +
+                    '<div class="recent-post-date">' +
+                        '<i class="fas fa-calendar"></i>' +
+                        formatDate(post.date) +
+                    '</div>' +
+                '</div>' +
+            '</a>'
+        );
+    }).join('');
 }
 
 // Filter by category
@@ -301,36 +307,40 @@ function renderBlogPosts() {
     const postsToShow = filteredPosts.slice(startIndex, endIndex);
     
     // Render posts (okunma sayısı kaldırıldı)
-    blogGrid.innerHTML = postsToShow.map(post => `
-        <article class="blog-card" data-aos="fade-up" onclick="window.location.href='/Home/BlogDetail/${post.id}'">
-            <div class="blog-card-image">
-                <img src="${post.image}" alt="${post.title}">
-                <span class="blog-card-category">${post.category}</span>
-            </div>
-            <div class="blog-card-content">
-                <div class="blog-card-meta">
-                    <span>
-                        <i class="fas fa-calendar"></i>
-                        ${formatDate(post.date)}
-                    </span>
-                    <span>
-                        <i class="fas fa-clock"></i>
-                        ${post.readTime}
-                    </span>
-                </div>
-                <h3 class="blog-card-title">${post.title}</h3>
-                <p class="blog-card-excerpt">${post.excerpt}</p>
-                <div class="blog-card-footer">
-                    <div class="blog-card-tags">
-                        ${post.tags.slice(0, 2).map(tag => `<span class="blog-tag">${tag}</span>`).join('')}
-                    </div>
-                    <a href="/Home/BlogDetail/${post.id}" class="blog-read-more">
-                        Devamı <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </article>
-    `).join('');
+    blogGrid.innerHTML = postsToShow.map(post => {
+        const slug = encodeURIComponent(post.slug || post.id);
+        const tagsHtml = (post.tags || []).slice(0, 2).map(tag => '<span class="blog-tag">' + tag + '</span>').join('');
+        return (
+            '<article class="blog-card" data-aos="fade-up" onclick="window.location.href=\'/BlogDetail/' + slug + '\'">' +
+                '<div class="blog-card-image">' +
+                    '<img src="' + post.image + '" alt="' + post.title + '">' +
+                    '<span class="blog-card-category">' + post.category + '</span>' +
+                '</div>' +
+                '<div class="blog-card-content">' +
+                    '<div class="blog-card-meta">' +
+                        '<span>' +
+                            '<i class="fas fa-calendar"></i>' +
+                            formatDate(post.date) +
+                        '</span>' +
+                        '<span>' +
+                            '<i class="fas fa-clock"></i>' +
+                            post.readTime +
+                        '</span>' +
+                    '</div>' +
+                    '<h3 class="blog-card-title">' + post.title + '</h3>' +
+                    '<p class="blog-card-excerpt">' + post.excerpt + '</p>' +
+                    '<div class="blog-card-footer">' +
+                        '<div class="blog-card-tags">' +
+                            tagsHtml +
+                        '</div>' +
+                        '<a href="/BlogDetail/' + slug + '" class="blog-read-more">' +
+                            'Devamı <i class="fas fa-arrow-right"></i>' +
+                        '</a>' +
+                    '</div>' +
+                '</div>' +
+            '</article>'
+        );
+    }).join('');
     
     // Re-initialize AOS for new elements
     if (typeof AOS !== 'undefined') {

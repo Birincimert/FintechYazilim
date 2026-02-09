@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="PageTitle" xml:space="preserve">
+		<value>About Us</value>
+	</data>
+	<data name="HeroBadge" xml:space="preserve">
+		<value>ABOUT US</value>
+	</data>
+	<data name="HeroTitle" xml:space="preserve">
+		<value>About Us</value>
+	</data>
+	<data name="HeroDescription1" xml:space="preserve">
+		<value>Fintech Yazılım provides consulting and software development services to the financial sector. The most important factor that determines the quality of service we provide to our customers is our experience in market trading transactions and our deep industry knowledge.</value>
+	</data>
+	<data name="HeroDescription2" xml:space="preserve">
+		<value>Our expertise is in financial software development. By providing customized software solutions to companies in the financial sector and offering our expertise in the Fintech field, we help our customers grow and gain competitive advantage.</value>
+	</data>
+	<data name="CompanyTitle" xml:space="preserve">
+		<value>FinTech Yazılım</value>
+	</data>
+	<data name="StatExperienceValue" xml:space="preserve">
+		<value>15+</value>
+	</data>
+	<data name="StatExperienceLabel" xml:space="preserve">
+		<value>Years of Experience</value>
+	</data>
+	<data name="StatSatisfactionValue" xml:space="preserve">
+		<value>99%</value>
+	</data>
+	<data name="StatSatisfactionLabel" xml:space="preserve">
+		<value>Customer Satisfaction</value>
+	</data>
+	<data name="StatCustomersValue" xml:space="preserve">
+		<value>200+</value>
+	</data>
+	<data name="StatCustomersLabel" xml:space="preserve">
+		<value>Happy Customers</value>
+	</data>
+	<data name="StatUptimeValue" xml:space="preserve">
+		<value>99.9%</value>
+	</data>
+	<data name="StatUptimeLabel" xml:space="preserve">
+		<value>Uptime Guarantee</value>
+	</data>
+	<data name="MissionTitle" xml:space="preserve">
+		<value>Our Mission</value>
+	</data>
+	<data name="MissionDescription" xml:space="preserve">
+		<value>To provide the highest quality software solutions to institutions operating in the financial sector, optimizing our customers' business processes and providing competitive advantage. By combining technology and our experience, we will continue to be a leader in the sector.</value>
+	</data>
+	<data name="VisionTitle" xml:space="preserve">
+		<value>Our Vision</value>
+	</data>
+	<data name="VisionDescription" xml:space="preserve">
+		<value>To be a recognized business partner in the Fintech field on a global scale, directing the industry with innovative solutions and a customer-focused approach. Shaping the future of financial technology through continuous improvement and innovation.</value>
+	</data>
+	<data name="ValuesBadge" xml:space="preserve">
+		<value>OUR VALUES</value>
+	</data>
+	<data name="ValuesTitle" xml:space="preserve">
+		<value>Our Values</value>
+	</data>
+	<data name="ValuesSubtitle" xml:space="preserve">
+		<value>The values that form the foundation of our success</value>
+	</data>
+	<data name="ValueReliabilityTitle" xml:space="preserve">
+		<value>Reliability</value>
+	</data>
+	<data name="ValueReliabilityDesc" xml:space="preserve">
+		<value>We provide reliable and stable solutions to our customers.</value>
+	</data>
+	<data name="ValueInnovationTitle" xml:space="preserve">
+		<value>Innovation</value>
+	</data>
+	<data name="ValueInnovationDesc" xml:space="preserve">
+		<value>We lead the industry with innovative technologies.</value>
+	</data>
+	<data name="ValueCustomerFocusTitle" xml:space="preserve">
+		<value>Customer Focus</value>
+	</data>
+	<data name="ValueCustomerFocusDesc" xml:space="preserve">
+		<value>Customer satisfaction is our top priority.</value>
+	</data>
+	<data name="ValueExcellenceTitle" xml:space="preserve">
+		<value>Excellence</value>
+	</data>
+	<data name="ValueExcellenceDesc" xml:space="preserve">
+		<value>We aim for the highest quality standards in every project.</value>
+	</data>
+</root>

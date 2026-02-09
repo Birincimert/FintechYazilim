@@ -1,0 +1,165 @@
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Category Management Page -->
+<div class="admin-category-container">
+    <!-- Header -->
+    <div class="admin-top-header">
+        <div class="header-title">
+            <h1>Kategori Yönetimi</h1>
+            <p class="header-subtitle">Ürün kategorilerini ekleyin, düzenleyin ve yönetin</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-primary" id="newCategoryBtn">
+                <i class="fas fa-plus"></i>
+                Yeni Kategori
+            </button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-category-content">
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="list">
+                <i class="fas fa-list"></i>
+                Kategoriler
+            </button>
+            <button class="tab-btn" data-tab="editor">
+                <i class="fas fa-edit"></i>
+                Kategori Ekle/Düzenle
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- List Tab -->
+            <div class="tab-pane active" id="list">
+                <div class="category-list-header">
+                    <input type="text" class="search-input" id="categorySearch" placeholder="Kategori ara...">
+                    <span class="result-count">Toplam: <span id="categoryCount">0</span> kategori</span>
+                </div>
+
+                <div class="category-list" id="categoryList">
+                    <!-- Categories will be loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyCategoryState" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Henüz kategori yok</p>
+                </div>
+            </div>
+
+            <!-- Editor Tab -->
+            <div class="tab-pane" id="editor">
+                <form id="categoryForm" class="category-form">
+                    <input type="hidden" id="categoryId" name="categoryId" value="">
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="categoryTitle">Kategori Başlığı *</label>
+                        <input type="text" class="form-control" id="categoryTitle" placeholder="Kategori başlığını giriniz" required>
+                    </div>
+
+                    <!-- Slug -->
+                    <div class="form-group">
+                        <label for="categorySlug">Slug *</label>
+                        <input type="text" class="form-control" id="categorySlug" placeholder="ornek-kategori" required>
+                        <small class="form-text">URL'de görünecek kategori adı (küçük harf, tire ile ayrılmış)</small>
+                    </div>
+
+                    <!-- Short Description -->
+                    <div class="form-group">
+                        <label for="categoryShortDescription">Kısa Açıklama *</label>
+                        <textarea class="form-control" id="categoryShortDescription" rows="2" placeholder="Kategori hakkında kısa bir açıklama" required></textarea>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="categoryDescription">Açıklama *</label>
+                        <textarea class="form-control" id="categoryDescription" rows="4" placeholder="Detaylı kategori açıklaması" required></textarea>
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="form-group">
+                        <label for="categoryIcon">İkon (Font Awesome Class) *</label>
+                        <input type="text" class="form-control" id="categoryIcon" placeholder="fas fa-chart-line" required>
+                        <small class="form-text">Örnek: fas fa-bolt, fas fa-shield-alt, fas fa-puzzle-piece</small>
+                    </div>
+
+                    <!-- Header Image -->
+                    <div class="form-group">
+                        <label for="categoryHeaderImage">Başlık Görseli URL</label>
+                        <input type="url" class="form-control" id="categoryHeaderImage" placeholder="https://example.com/image.jpg">
+                        <small class="form-text">Kategori sayfasında görünecek ana görsel</small>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="form-group">
+                        <label>Özellikler (Başlık ve Açıklama) *</label>
+                        <div id="featuresContainer">
+                            <!-- Features will be added dynamically here -->
+                        </div>
+                        <button type="button" class="btn btn-sm btn-success mt-2" id="addFeatureBtn">
+                            <i class="fas fa-plus"></i>
+                            Özellik Ekle
+                        </button>
+                    </div>
+
+                    <!-- Product IDs -->
+                    <div class="form-group">
+                        <label for="categoryProductIds">İlişkili Ürün ID'leri (virgülle ayırın)</label>
+                        <input type="text" class="form-control" id="categoryProductIds" placeholder="1, 2, 3, 4, 5">
+                        <small class="form-text">Bu kategoriye ait ürün ID'lerini virgülle ayırarak yazın</small>
+                    </div>
+
+                    <!-- Is Active -->
+                    <div class="form-group checkbox">
+                        <label>
+                            <input type="checkbox" id="categoryActive" checked>
+                            <span>Bu kategori aktiftir</span>
+                        </label>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitCategoryBtn">
+                            <i class="fas fa-save"></i>
+                            Kaydet
+                        </button>
+                        <button type="reset" class="btn-secondary" id="cancelCategoryBtn">
+                            <i class="fas fa-times"></i>
+                            İptal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Kategoriyi Sil</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Bu kategoriyi silmek istediğinizden emin misiniz?</p>
+                <p class="text-warning"><i class="fas fa-exclamation-triangle"></i> Bu işlem geri alınamaz.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-dismiss="modal">İptal</button>
+                <button type="button" class="btn-danger" id="confirmDeleteCategoryBtn">Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-category-management.js" asp-append-version="true"></script>
+}

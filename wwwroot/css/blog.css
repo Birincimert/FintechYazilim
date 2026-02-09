@@ -218,59 +218,59 @@
 }
 
 /* Hover durumu */
-.category-item:hover {
+.blog-sidebar .category-item:hover {
     background: var(--primary-color);
     transform: translateX(5px);
 }
 
-.category-item:hover .category-name,
-.category-item:hover .category-count {
+.blog-sidebar .category-item:hover .category-name,
+.blog-sidebar .category-item:hover .category-count {
     color: white !important;
 }
 
-.category-item:hover .category-count {
+.blog-sidebar .category-item:hover .category-count {
     background: rgba(255, 255, 255, 0.2);
 }
 
 /* Active durumu - MAVİ ARKA PLAN, BEYAZ TEXT */
-.category-item.active {
+.blog-sidebar .category-item.active {
     background: var(--primary-color) !important;
     border-color: var(--primary-color);
 }
 
-.category-item.active .category-name,
-.category-item.active .category-count {
+.blog-sidebar .category-item.active .category-name,
+.blog-sidebar .category-item.active .category-count {
     color: white !important;
 }
 
-.category-item.active .category-count {
+.blog-sidebar .category-item.active .category-count {
     background: rgba(255, 255, 255, 0.25) !important;
 }
 
 /* Light tema için açık renk düzenlemeleri */
-[data-theme="light"] .category-item .category-name {
+[data-theme="light"] .blog-sidebar .category-item .category-name {
     color: rgba(15, 23, 42, 0.9);
 }
 
-[data-theme="light"] .category-item .category-count {
+[data-theme="light"] .blog-sidebar .category-item .category-count {
     background: rgba(0, 0, 0, 0.08);
     color: rgba(15, 23, 42, 0.8);
 }
 
 /* Light temada hover ve active durumlarında beyaz text */
-[data-theme="light"] .category-item:hover .category-name,
-[data-theme="light"] .category-item:hover .category-count,
-[data-theme="light"] .category-item.active .category-name,
-[data-theme="light"] .category-item.active .category-count {
-    color: black !important ;
+[data-theme="light"] .blog-sidebar .category-item:hover .category-name,
+[data-theme="light"] .blog-sidebar .category-item:hover .category-count,
+[data-theme="light"] .blog-sidebar .category-item.active .category-name,
+[data-theme="light"] .blog-sidebar .category-item.active .category-count {
+    color: white !important ;
 }
 
 /* Dark tema için düzenlemeler */
-[data-theme="dark"] .category-item .category-name {
+[data-theme="dark"] .blog-sidebar .category-item .category-name {
     color: rgba(241, 245, 249, 0.9);
 }
 
-[data-theme="dark"] .category-item .category-count {
+[data-theme="dark"] .blog-sidebar .category-item .category-count {
     background: rgba(255, 255, 255, 0.1);
     color: rgba(241, 245, 249, 0.8);
 }
@@ -876,5 +876,9 @@
         height: 38px;
         padding: 0.5rem;
         font-size: 0.875rem;
+    }
+
+    .newsletter-section {
+        padding-top: 0rem;
     }
 }

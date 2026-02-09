@@ -1,5 +1,7 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
 @{
-    ViewData["Title"] = "Hakkımızda";
+    ViewData["Title"] = Localizer["PageTitle"];
 }
 @{
     Layout = "_Layout";
@@ -13,17 +15,13 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-10 text-center" data-aos="fade-up">
-                <span class="about-badge">ABOUT US</span>
-                <h1 class="about-hero-title">Hakkımızda</h1>
+                <span class="about-badge">@Localizer["HeroBadge"]</span>
+                <h1 class="about-hero-title">@Localizer["HeroTitle"]</h1>
                 <p class="about-hero-description">
-                    Fintech Yazılım finans sektörüne danışmanlık ve yazılım geliştirme hizmetleri sunmaktadır. 
-                    Müşterilerimize sunduğumuz kaliteli hizmeti belirleyen en önemli faktör, piyasa alım-satım 
-                    işlemleri konusundaki tecrübemiz ve köklü sektör bilgimizdir.
+                    @Localizer["HeroDescription1"]
                 </p>
                 <p class="about-hero-description">
-                    Uzmanlığımız finansal yazılım geliştirme alanındadır. Finans sektöründeki şirketlere 
-                    özelleştirilmiş yazılım çözümleri ve Fintech alanındaki uzmanlığımızı sağlayarak, 
-                    müşterilerimizin büyümelerine ve rekabet avantajı elde etmelerine yardımcı olmaktayız.
+                    @Localizer["HeroDescription2"]
                 </p>
             </div>
         </div>
@@ -36,30 +34,30 @@
         <div class="row align-items-center">
             <div class="col-lg-6" data-aos="fade-right">
                 <div class="about-content">
-                    <h2 class="about-title">FinTech Yazılım</h2>
+                    <h2 class="about-title">@Localizer["CompanyTitle"]</h2>
                     <div class="stats-grid">
                         <!-- Stat Card 1 -->
                         <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">Yıllık Tecrübe</div>
+                            <div class="stat-number">@Localizer["StatExperienceValue"]</div>
+                            <div class="stat-label">@Localizer["StatExperienceLabel"]</div>
                         </div>
                         
                         <!-- Stat Card 2 -->
                         <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
-                            <div class="stat-number">%99</div>
-                            <div class="stat-label">Müşteri Memnuniyeti</div>
+                            <div class="stat-number">@Localizer["StatSatisfactionValue"]</div>
+                            <div class="stat-label">@Localizer["StatSatisfactionLabel"]</div>
                         </div>
                         
                         <!-- Stat Card 3 -->
                         <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
-                            <div class="stat-number">200+</div>
-                            <div class="stat-label">Mutlu Müşteri</div>
+                            <div class="stat-number">@Localizer["StatCustomersValue"]</div>
+                            <div class="stat-label">@Localizer["StatCustomersLabel"]</div>
                         </div>
                         
                         <!-- Stat Card 4 -->
                         <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
-                            <div class="stat-number">%99.9</div>
-                            <div class="stat-label">Uptime Garantisi</div>
+                            <div class="stat-number">@Localizer["StatUptimeValue"]</div>
+                            <div class="stat-label">@Localizer["StatUptimeLabel"]</div>
                         </div>
                     </div>
                 </div>
@@ -84,11 +82,9 @@
                     <div class="mission-icon">
                         <i class="fas fa-bullseye"></i>
                     </div>
-                    <h3 class="mission-title">Misyonumuz</h3>
+                    <h3 class="mission-title">@Localizer["MissionTitle"]</h3>
                     <p class="mission-description">
-                        Finans sektöründe faaliyet gösteren kurumlara en yüksek kalitede yazılım çözümleri sunarak, 
-                        müşterilerimizin iş süreçlerini optimize etmek ve rekabet avantajı kazandırmak. 
-                        Teknoloji ve deneyimimizi birleştirerek, sektörde öncü olmaya devam etmek.
+                        @Localizer["MissionDescription"]
                     </p>
                 </div>
             </div>
@@ -98,11 +94,9 @@
                     <div class="vision-icon">
                         <i class="fas fa-eye"></i>
                     </div>
-                    <h3 class="vision-title">Vizyonumuz</h3>
+                    <h3 class="vision-title">@Localizer["VisionTitle"]</h3>
                     <p class="vision-description">
-                        Fintech alanında küresel ölçekte tanınan, yenilikçi çözümleriyle sektöre yön veren, 
-                        müşteri odaklı yaklaşımıyla güvenilir bir iş ortağı olmak. 
-                        Sürekli gelişim ve inovasyon ile finans teknolojisinin geleceğini şekillendirmek.
+                        @Localizer["VisionDescription"]
                     </p>
                 </div>
             </div>
@@ -114,10 +108,10 @@
 <section class="values-section">
     <div class="container">
         <div class="section-header text-center" data-aos="fade-up">
-            <span class="section-badge">VALUES</span>
-            <h2 class="section-title">Değerlerimiz</h2>
+            <span class="section-badge">@Localizer["ValuesBadge"]</span>
+            <h2 class="section-title">@Localizer["ValuesTitle"]</h2>
             <p class="section-subtitle">
-                Başarımızın temelini oluşturan değerler
+                @Localizer["ValuesSubtitle"]
             </p>
         </div>
         
@@ -127,9 +121,9 @@
                     <div class="value-icon">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h4 class="value-title">Güvenilirlik</h4>
+                    <h4 class="value-title">@Localizer["ValueReliabilityTitle"]</h4>
                     <p class="value-description">
-                        Müşterilerimize güvenilir ve istikrarlı çözümler sunuyoruz.
+                        @Localizer["ValueReliabilityDesc"]
                     </p>
                 </div>
             </div>
@@ -139,9 +133,9 @@
                     <div class="value-icon">
                         <i class="fas fa-lightbulb"></i>
                     </div>
-                    <h4 class="value-title">İnovasyon</h4>
+                    <h4 class="value-title">@Localizer["ValueInnovationTitle"]</h4>
                     <p class="value-description">
-                        Yenilikçi teknolojiler ile sektöre öncülük ediyoruz.
+                        @Localizer["ValueInnovationDesc"]
                     </p>
                 </div>
             </div>
@@ -151,9 +145,9 @@
                     <div class="value-icon">
                         <i class="fas fa-users"></i>
                     </div>
-                    <h4 class="value-title">Müşteri Odaklılık</h4>
+                    <h4 class="value-title">@Localizer["ValueCustomerFocusTitle"]</h4>
                     <p class="value-description">
-                        Müşteri memnuniyeti bizim için her şeyden önemlidir.
+                        @Localizer["ValueCustomerFocusDesc"]
                     </p>
                 </div>
             </div>
@@ -163,9 +157,9 @@
                     <div class="value-icon">
                         <i class="fas fa-trophy"></i>
                     </div>
-                    <h4 class="value-title">Mükemmellik</h4>
+                    <h4 class="value-title">@Localizer["ValueExcellenceTitle"]</h4>
                     <p class="value-description">
-                        Her projede en yüksek kalite standardını hedefliyoruz.
+                        @Localizer["ValueExcellenceDesc"]
                     </p>
                 </div>
             </div>

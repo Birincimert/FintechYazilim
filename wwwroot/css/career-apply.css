@@ -2,7 +2,7 @@
 
 /* Application Hero Section */
 .application-hero {
-  padding: 150px 0 60px;
+  padding: 200px 0 80px;
   background: var(--bg-color);
   position: relative;
   overflow: hidden;
@@ -24,6 +24,7 @@
   z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
+  overflow: hidden;
 }
 
 .back-link {
@@ -87,8 +88,9 @@
 
 /* Main Content Section */
 .application-content-section {
-  padding: 60px 0 100px;
+  padding: 80px 0 100px;
   background: var(--bg-color);
+  overflow: hidden;
 }
 
 /* Job Details Card */
@@ -98,6 +100,7 @@
   border-radius: 20px;
   padding: 2.5rem;
   height: 100%;
+  overflow: hidden;
 }
 
 .job-details-card::-webkit-scrollbar {
@@ -222,6 +225,7 @@
   border: 2px solid var(--border-color);
   border-radius: 20px;
   padding: 2.5rem;
+  overflow: hidden;
 }
 
 .form-header {
@@ -668,7 +672,8 @@ select.form-control:invalid {
 /* Responsive */
 @media (max-width: 991px) {
   .application-hero {
-    padding: 120px 0 50px;
+    padding: 150px 0 60px;
+    overflow: hidden;
   }
 
   .application-hero-title {
@@ -680,14 +685,16 @@ select.form-control:invalid {
   }
 
   .application-content-section {
-    padding: 50px 0 80px;
+    padding: 80px 0 100px;
+    overflow: hidden;
   }
 
   .job-details-card {
     position: relative;
     top: 0;
     max-height: none;
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
+    overflow: hidden;
   }
 
   .benefits-grid {
@@ -697,6 +704,7 @@ select.form-control:invalid {
 
   .application-form-card {
     padding: 2rem;
+    overflow: hidden;
   }
 
   .form-actions {
@@ -710,7 +718,8 @@ select.form-control:invalid {
 
 @media (max-width: 767px) {
   .application-hero {
-    padding: 100px 0 40px;
+    padding: 130px 0 50px;
+    overflow: hidden;
   }
 
   .application-hero-title {
@@ -727,11 +736,14 @@ select.form-control:invalid {
   }
 
   .application-content-section {
-    padding: 40px 0 60px;
+    padding: 60px 0 80px;
+    overflow: hidden;
   }
 
   .job-details-card {
     padding: 2rem;
+    margin-bottom: 3rem;
+    overflow: hidden;
   }
 
   .details-title {
@@ -760,6 +772,7 @@ select.form-control:invalid {
 
   .application-form-card {
     padding: 1.5rem;
+    overflow: hidden;
   }
 
   .form-title {
@@ -806,5 +819,132 @@ select.form-control:invalid {
 
   .btn-close-modal {
     width: 100%;
+  }
+
+  .container {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 575px) {
+  .application-hero {
+    padding: 150px 0 40px;
+    overflow: hidden;
+  }
+
+  .application-hero-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .job-meta-info {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .meta-item {
+    font-size: 0.875rem;
+  }
+
+  .application-content-section {
+    padding: 50px 0 60px;
+    overflow: hidden;
+  }
+
+  .job-details-card {
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+    margin-top: 0rem;
+    overflow: hidden;
+  }
+
+  .details-title {
+    font-size: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .benefit-item {
+    padding: 0.75rem;
+  }
+
+  .benefit-item i {
+    font-size: 1.25rem;
+  }
+
+  .benefit-item span {
+    font-size: 0.8125rem;
+  }
+
+  .application-form-card {
+    padding: 1.25rem;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .form-description {
+    font-size: 0.875rem;
+  }
+
+  .form-section-title {
+    font-size: 1rem;
+  }
+
+  .form-control {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .file-upload-label {
+    padding: 1.5rem 1rem;
+  }
+
+  .btn-submit {
+    padding: 0.875rem 2rem;
+    font-size: 0.9375rem;
+    min-width: 180px;
+    width: 100%;
+  }
+
+  .btn-close-modal {
+    padding: 0.875rem 2rem;
+    font-size: 0.9375rem;
+    width: 100%;
+  }
+
+  .success-modal-content {
+    padding: 1.5rem;
+  }
+
+  .success-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .success-icon i {
+    font-size: 2rem;
+  }
+
+  .success-title {
+    font-size: 1.25rem;
+  }
+
+  .success-message {
+    font-size: 0.9375rem;
+  }
+
+  .row {
+    overflow: hidden;
   }
 }

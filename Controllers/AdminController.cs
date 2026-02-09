@@ -63,8 +63,6 @@ public class AdminController : Controller
     /// Development-only endpoint for generating password hashes.
     /// Returns 404 in Production environment.
     /// </summary>
-    [HttpGet]
-    [Route("admin/generate-password-hash")]
     [AllowAnonymousAdmin]
     public IActionResult GeneratePasswordHash()
     {
@@ -78,10 +76,9 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    [Route("admin/generate-password-hash")]
     [ValidateAntiForgeryToken]
     [AllowAnonymousAdmin]
-    public IActionResult GeneratePasswordHash(string password)
+    public IActionResult GeneratePasswordHashPost(string password)
     {
         if (!_environment.IsDevelopment())
         {
@@ -94,7 +91,7 @@ public class AdminController : Controller
         if (!result.Success)
         {
             ViewBag.Error = result.ErrorMessage;
-            return View();
+            return View("GeneratePasswordHash");
         }
 
         ViewBag.Success = true;
@@ -102,14 +99,13 @@ public class AdminController : Controller
         ViewBag.Hash = result.Hash;
         ViewBag.IsValid = result.IsValid;
 
-        return View();
+        return View("GeneratePasswordHash");
     }
 
     #endregion
 
     #region Authentication
 
-    [HttpGet]
     [AllowAnonymousAdmin]
     public IActionResult Login()
     {
@@ -125,13 +121,13 @@ public class AdminController : Controller
     [ValidateAntiForgeryToken]
     [AllowAnonymousAdmin]
     [EnableRateLimiting("admin-login")]
-    public async Task<IActionResult> Login([FromForm] AuthModels.LoginRequest request)
+    public async Task<IActionResult> LoginPost([FromForm] AuthModels.LoginRequest request)
     {
         if (!ModelState.IsValid)
         {
             _logger.LogWarning("Invalid login model state");
             ViewBag.Error = "Geçersiz giriş bilgileri";
-            return View();
+            return View("Login");
         }
 
         var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "Unknown";
@@ -141,7 +137,7 @@ public class AdminController : Controller
         if (!result.Success)
         {
             ViewBag.Error = result.ErrorMessage;
-            return View();
+            return View("Login");
         }
 
         _logger.LogInformation("User {Username} logged in successfully from IP: {IpAddress}", 
@@ -183,7 +179,7 @@ public class AdminController : Controller
 
     [AdminAuthorize]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult CareerManagement()
+    public IActionResult CategoryManagement()
     {
         return View();
     }
@@ -195,11 +191,17 @@ public class AdminController : Controller
         return View();
     }
 
+    [AdminAuthorize]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult CareerManagement()
+    {
+        return View();
+    }
+
     #endregion
 
     #region Password Management
 
-    [HttpGet]
     [AdminAuthorize]
     public IActionResult ChangePassword()
     {
@@ -209,7 +211,7 @@ public class AdminController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [AdminAuthorize]
-    public async Task<IActionResult> ChangePassword([FromForm] AuthModels.PasswordChangeRequest request)
+    public async Task<IActionResult> ChangePasswordPost([FromForm] AuthModels.PasswordChangeRequest request)
     {
         var sessionInfo = _sessionService.GetAdminSession();
 
@@ -221,7 +223,7 @@ public class AdminController : Controller
         if (!ModelState.IsValid)
         {
             ViewBag.Error = "Geçersiz şifre bilgileri";
-            return View();
+            return View("ChangePassword");
         }
 
         request.UserId = sessionInfo.UserId;
@@ -231,38 +233,46 @@ public class AdminController : Controller
         if (!result.Success)
         {
             ViewBag.Error = result.ErrorMessage;
-            return View();
+            return View("ChangePassword");
         }
 
         _logger.LogInformation("User {Username} changed password successfully", sessionInfo.UserName);
         ViewBag.Success = "Şifreniz başarıyla değiştirildi.";
-        return View();
+        return View("ChangePassword");
     }
 
     #endregion
 
     #region Product Management API
 
-    [HttpGet]
     [AdminAuthorize]
-    [ResponseCache(Duration = 60, Location = ResponseCacheLocation.Any)]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public async Task<IActionResult> GetProducts()
     {
         try
         {
+            _logger.LogInformation("🔍 GetProducts API called");
             var products = await _productService.GetAllProductsAsync();
+            
+            _logger.LogInformation("✅ Products loaded: {Count}", products.Count);
+            
+            // Add cache-busting headers
+            Response.Headers.Append("Cache-Control", "no-cache, no-store, must-revalidate");
+            Response.Headers.Append("Pragma", "no-cache");
+            Response.Headers.Append("Expires", "0");
+            
             return Json(new { success = true, products });
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error getting products");
+            _logger.LogError(ex, "❌ Error getting products");
             return Json(new { success = false, error = "Ürünler yüklenirken bir hata oluştu" });
         }
     }
 
     [HttpPost]
     [AdminAuthorize]
-    [ValidateAntiForgeryToken]
+    [IgnoreAntiforgeryToken]
     public async Task<IActionResult> SaveProduct([FromBody] ProductDetailViewModel product)
     {
         try
@@ -294,7 +304,7 @@ public class AdminController : Controller
         }
     }
 
-    [HttpDelete]
+    [HttpPost]
     [AdminAuthorize]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteProduct(int id)
@@ -319,7 +329,7 @@ public class AdminController : Controller
 
     [HttpPost]
     [AdminAuthorize]
-    [ValidateAntiForgeryToken]
+    [IgnoreAntiforgeryToken]
     public async Task<IActionResult> ReorderProducts([FromBody] List<int> productIds)
     {
         try

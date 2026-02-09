@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = $"{Model.Title} Detay";
     var mainImage = Model.Images.Count > 0 ? Model.Images[0] : string.Empty;
+    var hasMultipleImages = Model.Images.Count > 1;
 }
 
 <section class="product-detail-hero">
@@ -20,26 +21,45 @@
 
 <section class="product-detail-content">
     <div class="container">
-        <div class="row g-5 align-items-start">
+        <div class="row g-5 product-detail-row">
             <div class="col-lg-7" data-aos="fade-right">
-                <div class="product-gallery">
-                    <div class="product-main-image">
-                        <img src="@mainImage" alt="@Model.Title">
-                    </div>
-                    @if (Model.Images.Count > 1)
+                <div class="product-gallery h-100">
+                    @if (hasMultipleImages)
                     {
-                        <div class="product-thumbnail-grid">
-                            @for (var index = 1; index < Model.Images.Count; index++)
-                            {
-                                <div class="product-thumbnail">
-                                    <img src="@Model.Images[index]" alt="@Model.Title görsel @index">
-                                </div>
-                            }
+                        <div id="productCarousel" class="carousel slide carousel-fade product-carousel" data-bs-interval="false" data-bs-touch="true">
+                            <div class="carousel-inner">
+                                @for (var index = 0; index < Model.Images.Count; index++)
+                                {
+                                    var isActive = index == 0 ? "active" : string.Empty;
+                                    var loadingAttr = index <= 1 ? "" : "lazy"; // İlk 2 resmi hemen yükle
+                                    <div class="carousel-item @isActive">
+                                        <div class="product-main-image">
+                                            <img src="@Model.Images[index]" alt="@Model.Title görsel @(index + 1)" loading="@loadingAttr">
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Önceki</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Sonraki</span>
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="product-carousel">
+                            <div class="product-main-image">
+                                <img src="@mainImage" alt="@Model.Title">
+                            </div>
                         </div>
                     }
                 </div>
             </div>
-            <div class="col-lg-5" data-aos="fade-left">
+            <div class="col-lg-5 d-flex align-items-center" data-aos="fade-left">
                 <div class="product-detail-card">
                     <h2 class="product-detail-heading">Ürün Hakkında</h2>
                     <p class="product-detail-description">@Model.Description</p>

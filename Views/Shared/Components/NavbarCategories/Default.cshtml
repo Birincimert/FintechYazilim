@@ -1,0 +1,61 @@
+@model List<FintechYazilim.Models.ProductCategoryViewModel>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+    var culturePrefix = currentCulture.StartsWith("en") ? "/en" : "";
+}
+
+<!-- Categories Section -->
+<div class="col-lg-4 categories-section">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var category in Model.OrderBy(c => c.SortOrder))
+        {
+            <a href="@(culturePrefix)/kategori/@category.Slug" class="category-item" data-category="@category.Slug">
+                <div class="category-icon">
+                    <i class="@category.Icon"></i>
+                </div>
+                <div class="category-content">
+                    <h6 class="category-title">@category.Title</h6>
+                    <p class="category-description">@category.ShortDescription</p>
+                </div>
+            </a>
+        }
+    }
+</div>
+
+<!-- Products Section -->
+<div class="col-lg-8 products-section">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var category in Model.OrderBy(c => c.SortOrder))
+        {
+            <div class="products-list" data-products="@category.Slug" @(category == Model.OrderBy(c => c.SortOrder).First() ? "" : "style=\"display: none;\"")>
+                @if (category.Products != null && category.Products.Any())
+                {
+                    @foreach (var product in category.Products.Take(5))
+                    {
+                        var heroImage = product.Images.Any() ? product.Images[0] : "/images/placeholder.jpg";
+                        <a href="@Url.RouteUrl("product-detail", new { slug = product.Slug })" class="product-item">
+                            <div class="product-image">
+                                <img src="@heroImage" alt="@product.Title" onerror="this.src='/images/placeholder.jpg'">
+                            </div>
+                            <div class="product-info">
+                                <h6 class="product-title">@product.Title</h6>
+                            </div>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="empty-products-state">
+                        <i class="fas fa-box-open"></i>
+                        <p>@Localizer["NoProducts"]</p>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="PageTitle" xml:space="preserve">
+		<value>İletişim</value>
+	</data>
+	<data name="HeroBadge" xml:space="preserve">
+		<value>İLETİŞİM</value>
+	</data>
+	<data name="HeroTitle" xml:space="preserve">
+		<value>İletişim ve Danışma</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>FinTech Yazılım ile özel finans çözümleri oluşturmakla ilgileniyorsanız, uzman ekibimiz size yardımcı olmak için burada. İhtiyaçlarınızı görüşmek ve FinTech Yazılım ile yenilikçi ve etkili çözümler oluşturmak için birlikte nasıl çalışabileceğimizi öğrenmek için bugün bir danışmanlık talebinde bulunun. Başlamak için hemen bizimle iletişime geçin!</value>
+	</data>
+	<data name="EmailTitle" xml:space="preserve">
+		<value>Email Adreslerimiz</value>
+	</data>
+	<data name="PhoneTitle" xml:space="preserve">
+		<value>Telefon</value>
+	</data>
+	<data name="LocationTitle" xml:space="preserve">
+		<value>Konum</value>
+	</data>
+	<data name="LocationAddress" xml:space="preserve">
+		<value>Sakarya Üniversitesi T. Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</value>
+	</data>
+	<data name="FormNameLabel" xml:space="preserve">
+		<value>İsim</value>
+	</data>
+	<data name="FormNamePlaceholder" xml:space="preserve">
+		<value>Adınız Soyadınız</value>
+	</data>
+	<data name="FormEmailLabel" xml:space="preserve">
+		<value>Email</value>
+	</data>
+	<data name="FormEmailPlaceholder" xml:space="preserve">
+		<value>ornek@email.com</value>
+	</data>
+	<data name="FormSubjectLabel" xml:space="preserve">
+		<value>Konu</value>
+	</data>
+	<data name="FormSubjectPlaceholder" xml:space="preserve">
+		<value>Mesajınızın konusu</value>
+	</data>
+	<data name="FormMessageLabel" xml:space="preserve">
+		<value>Mesaj</value>
+	</data>
+	<data name="FormMessagePlaceholder" xml:space="preserve">
+		<value>Mesajınızı buraya yazın...</value>
+	</data>
+	<data name="FormTermsLink" xml:space="preserve">
+		<value>Şartlar ve koşulları</value>
+	</data>
+	<data name="FormTermsText" xml:space="preserve">
+		<value>kabul ediyorum</value>
+	</data>
+	<data name="FormSubmitButton" xml:space="preserve">
+		<value>İletişime Geç</value>
+	</data>
+	<data name="FaqBadge" xml:space="preserve">
+		<value>SSS</value>
+	</data>
+	<data name="FaqTitle" xml:space="preserve">
+		<value>Sıkça Sorulan Sorular</value>
+	</data>
+	<data name="FaqDescription" xml:space="preserve">
+		<value>FinTech Yazılım hizmetleri ve ürünleri hakkında en çok merak edilen sorular ve cevapları.</value>
+	</data>
+	<data name="Faq1Question" xml:space="preserve">
+		<value>FinTech Yazılım hangi hizmetleri sunuyor?</value>
+	</data>
+	<data name="Faq1Answer" xml:space="preserve">
+		<value>FinTech Yazılım, finans sektörüne özel yazılım geliştirme, trading platformları, back office çözümleri, mobil uygulamalar, algoritmik ticaret sistemleri ve piyasa yapıcılığı uygulamaları sunmaktadır. 15+ yıllık tecrübemiz ile müşterilerimize en kaliteli hizmeti sağlıyoruz.</value>
+	</data>
+	<data name="Faq2Question" xml:space="preserve">
+		<value>Yazılım çözümleriniz hangi sektörlere uygun?</value>
+	</data>
+	<data name="Faq2Answer" xml:space="preserve">
+		<value>Çözümlerimiz başta aracı kurumlar ve bankalar olmak üzere, sermaye piyasalarında faaliyet gösteren tüm finansal kuruluşlar için uygundur. Forex, kripto para, hisse senedi ve türev piyasalarda işlem yapan firmalar için özelleştirilmiş çözümler sunuyoruz.</value>
+	</data>
+	<data name="Faq3Question" xml:space="preserve">
+		<value>Sistemlerinizin güvenilirliği nasıl?</value>
+	</data>
+	<data name="Faq3Answer" xml:space="preserve">
+		<value>Sistemlerimiz %99.9 uptime garantisi ile çalışmaktadır. Yüksek frekanslı-düşük gecikme uygulamalarımız mikro saniyeler içinde işlem yapabilir. Tüm seviyelerde (hardware, OS, software, network) optimizasyon yapılmış ve en iyi performans için tasarlanmıştır.</value>
+	</data>
+	<data name="Faq4Question" xml:space="preserve">
+		<value>Destek hizmetleri nasıl çalışıyor?</value>
+	</data>
+	<data name="Faq4Answer" xml:space="preserve">
+		<value>7/24 teknik destek hizmeti sunuyoruz. Uzman ekibimiz her türlü sorunuzda ve teknik problemde size yardımcı olmak için hazırdır. Email, telefon ve canlı destek kanalları üzerinden bizimle iletişime geçebilirsiniz.</value>
+	</data>
+	<data name="Faq5Question" xml:space="preserve">
+		<value>Özelleştirilmiş çözüm talep edebilir miyim?</value>
+	</data>
+	<data name="Faq5Answer" xml:space="preserve">
+		<value>Evet, her müşterimizin ihtiyaçları farklıdır ve biz özelleştirilmiş çözümler sunmada uzmanız. İhtiyaçlarınızı analiz ederek size özel yazılım çözümleri geliştirebiliriz. Detaylı bilgi için bizimle iletişime geçin.</value>
+	</data>
+</root>

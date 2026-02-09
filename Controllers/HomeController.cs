@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Globalization;
 using FintechYazilim.Models;
 using FintechYazilim.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace FintechYazilim.Controllers
 {
@@ -15,27 +17,47 @@ namespace FintechYazilim.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IProductService _productService;
+        private readonly IProductCategoryService _productCategoryService;
         private readonly IConfiguration _configuration;
+        private readonly IStringLocalizer<HomeController> _localizer;
 
         public HomeController(
             ILogger<HomeController> logger,
             IProductService productService,
-            IConfiguration configuration)
+            IProductCategoryService productCategoryService,
+            IConfiguration configuration,
+            IStringLocalizer<HomeController> localizer)
         {
             _logger = logger;
             _productService = productService;
+            _productCategoryService = productCategoryService;
             _configuration = configuration;
+            _localizer = localizer;
+        }
+
+        private void SetCulture(string culture)
+        {
+            if (!string.IsNullOrEmpty(culture) && (culture == "en-US" || culture == "tr-TR"))
+            {
+                var cultureInfo = new CultureInfo(culture);
+                CultureInfo.CurrentCulture = cultureInfo;
+                CultureInfo.CurrentUICulture = cultureInfo;
+                Thread.CurrentThread.CurrentCulture = cultureInfo;
+                Thread.CurrentThread.CurrentUICulture = cultureInfo;
+            }
         }
 
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any, VaryByHeader = "User-Agent")]
-        public IActionResult Index()
+        public IActionResult Index(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
-        [ResponseCache(Duration = 600, Location = ResponseCacheLocation.Any, VaryByHeader = "User-Agent")]
-        public async Task<IActionResult> Products()
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public async Task<IActionResult> Products(string culture = "tr-TR")
         {
+            SetCulture(culture);
             try
             {
                 var products = await _productService.GetActiveProductsAsync();
@@ -48,9 +70,10 @@ namespace FintechYazilim.Controllers
             }
         }
 
-        [ResponseCache(Duration = 600, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "slug" })]
-        public async Task<IActionResult> ProductDetail(string slug)
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public async Task<IActionResult> ProductDetail(string slug, string culture = "tr-TR")
         {
+            SetCulture(culture);
             if (string.IsNullOrWhiteSpace(slug))
             {
                 _logger.LogWarning("ProductDetail called with empty slug");
@@ -77,25 +100,29 @@ namespace FintechYazilim.Controllers
         }
 
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any)]
-        public IActionResult Contact()
+        public IActionResult Contact(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any)]
-        public IActionResult About()
+        public IActionResult About(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any)]
-        public IActionResult Career()
+        public IActionResult Career(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
-        public async Task<IActionResult> CareerApply(string position, int? jobId)
+        public async Task<IActionResult> CareerApply(string position, int? jobId, string culture = "tr-TR")
         {
+            SetCulture(culture);
             ViewBag.Position = position;
             ViewBag.JobId = jobId;
             
@@ -127,27 +154,30 @@ namespace FintechYazilim.Controllers
         }
 
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any)]
-        public IActionResult Blog()
+        public IActionResult Blog(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
-        [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "id" })]
-        public IActionResult BlogDetail(string id)
+        [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "slug" })]
+        public IActionResult BlogDetail(string slug, string culture = "tr-TR")
         {
-            if (string.IsNullOrWhiteSpace(id))
+            SetCulture(culture);
+            if (string.IsNullOrWhiteSpace(slug))
             {
-                _logger.LogWarning("BlogDetail called with empty id");
+                _logger.LogWarning("BlogDetail called with empty slug");
                 return NotFound();
             }
 
-            ViewBag.BlogId = id;
+            ViewBag.BlogSlug = slug;
             return View();
         }
 
         [ResponseCache(Duration = 86400, Location = ResponseCacheLocation.Any)]
-        public IActionResult Privacy()
+        public IActionResult Privacy(string culture = "tr-TR")
         {
+            SetCulture(culture);
             return View();
         }
 
@@ -184,6 +214,81 @@ namespace FintechYazilim.Controllers
             {
                 RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
             });
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public async Task<IActionResult> ProductCategory(string slug, string culture = "tr-TR")
+        {
+            SetCulture(culture);
+            
+            _logger.LogInformation("🌐 ProductCategory Action Called - Slug: '{Slug}', Culture: '{Culture}'", slug, culture);
+            
+            if (string.IsNullOrWhiteSpace(slug))
+            {
+                _logger.LogWarning("⚠️ ProductCategory called with empty slug");
+                return NotFound();
+            }
+
+            try
+            {
+                _logger.LogInformation("🔎 Looking for category with slug: '{Slug}'", slug);
+                var category = await _productCategoryService.GetCategoryBySlugAsync(slug);
+
+                if (category == null)
+                {
+                    _logger.LogWarning("❌ Category not found in database: '{Slug}'", slug);
+                    _logger.LogInformation("📚 Dumping all available categories for debugging...");
+                    var allCategories = await _productCategoryService.GetActiveCategoriesAsync();
+                    foreach (var cat in allCategories)
+                    {
+                        _logger.LogInformation("   - Category: Slug='{Slug}', Title='{Title}', IsActive={IsActive}", 
+                            cat.Slug, cat.Title, cat.IsActive);
+                    }
+                    return NotFound();
+                }
+
+                _logger.LogInformation("✅ Category found and returning view: '{Title}' (ID: {Id}, Slug: '{Slug}')", 
+                    category.Title, category.Id, category.Slug);
+                return View(category);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "💥 Error loading product category: {Slug}", slug);
+                return View("Error");
+            }
+        }
+
+        // Debug endpoint - Remove in production!
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        [Route("debug/categories")]
+        public async Task<IActionResult> DebugCategories()
+        {
+            try
+            {
+                var categories = await _productCategoryService.GetActiveCategoriesAsync();
+                
+                var debugInfo = new
+                {
+                    TotalCategories = categories.Count,
+                    Categories = categories.Select(c => new
+                    {
+                        c.Id,
+                        c.Slug,
+                        c.Title,
+                        c.IsActive,
+                        ProductCount = c.Products?.Count ?? 0,
+                        c.SortOrder
+                    }).ToList()
+                };
+
+                _logger.LogInformation("🔍 Debug Categories: {DebugInfo}", System.Text.Json.JsonSerializer.Serialize(debugInfo));
+                return Json(debugInfo);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error in DebugCategories");
+                return Json(new { error = ex.Message });
+            }
         }
     }
 }

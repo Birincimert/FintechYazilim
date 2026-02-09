@@ -103,6 +103,7 @@ public class BlogsApiController : ControllerBase
             
             blog.Id = data.Blogs.Any() ? data.Blogs.Max(b => b.Id) + 1 : 1;
             blog.Date = DateTime.Now.ToString("yyyy-MM-dd");
+            blog.Slug = EnsureUniqueSlug(string.IsNullOrWhiteSpace(blog.Slug) ? blog.Title : blog.Slug, data.Blogs, blog.Id);
 
             data.Blogs.Add(blog);
             await SaveDataAsync(data);
@@ -143,6 +144,7 @@ public class BlogsApiController : ControllerBase
             existingBlog.Author = blog.Author;
             existingBlog.ReadTime = blog.ReadTime;
             existingBlog.Image = blog.Image;
+            existingBlog.Slug = EnsureUniqueSlug(string.IsNullOrWhiteSpace(blog.Slug) ? blog.Title : blog.Slug, data.Blogs, id);
 
             await SaveDataAsync(data);
 
@@ -231,5 +233,41 @@ public class BlogsApiController : ControllerBase
             _logger.LogError(ex, "Blog verisi kaydedilirken hata oluştu");
             throw;
         }
+    }
+
+    private string EnsureUniqueSlug(string source, IEnumerable<Blog> blogs, int blogId)
+    {
+        var baseSlug = GenerateSlug(source);
+        if (string.IsNullOrWhiteSpace(baseSlug))
+        {
+            baseSlug = blogId.ToString();
+        }
+
+        var slug = baseSlug;
+        var suffix = 2;
+
+        while (blogs.Any(b => b.Id != blogId && string.Equals(b.Slug, slug, StringComparison.OrdinalIgnoreCase)))
+        {
+            slug = $"{baseSlug}-{suffix}";
+            suffix++;
+        }
+
+        return slug;
+    }
+
+    private static string GenerateSlug(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var normalized = value.ToLowerInvariant();
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, @"[^a-z0-9\u00C0-\u024F\u1E00-\u1EFF\s-]", "");
+        normalized = normalized.Replace("ı", "i").Replace("ğ", "g").Replace("ü", "u").Replace("ş", "s").Replace("ö", "o").Replace("ç", "c");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, @"\s+", " ").Trim();
+        normalized = normalized.Replace(" ", "-");
+        normalized = System.Text.RegularExpressions.Regex.Replace(normalized, @"-+", "-");
+        return normalized.Trim('-');
     }
 }

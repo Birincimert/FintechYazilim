@@ -408,7 +408,7 @@
 
 @media (max-width: 767px) {
   .contact-hero-section {
-    padding: 100px 0 60px;
+    padding: 160px 0 60px;
   }
 
   .contact-hero-title {
@@ -440,6 +440,16 @@
   .contact-form .form-control {
     padding: 0.875rem;
   }
+
+  .contact-form .form-check {
+    display: flex;
+    justify-content: center;
+ 
+  }
+
+    .contact-form .form-check-label {
+        padding-left: 0rem;
+    }
 
   .map-section {
     margin: 40px 0 60px;

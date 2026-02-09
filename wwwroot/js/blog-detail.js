@@ -11,9 +11,12 @@ function loadBlogsData() {
         if (stored) {
             try {
                 const data = JSON.parse(stored);
-                blogPosts = data.blogs || [];
-                resolve();
-                return;
+                const storedBlogs = Array.isArray(data) ? data : data.blogs;
+                if (Array.isArray(storedBlogs) && storedBlogs.length > 0) {
+                    blogPosts = storedBlogs;
+                    resolve();
+                    return;
+                }
             } catch (e) {
                 console.log('Using API endpoint');
             }
@@ -40,8 +43,16 @@ function loadBlogsData() {
 }
 
 // Get blog post by ID
-function getBlogPost(id) {
-    return blogPosts.find(post => post.id === parseInt(id));
+function getBlogPost(slugOrId) {
+    const normalized = (slugOrId || '').toLowerCase();
+
+    return blogPosts.find(post => {
+        if (post.slug && post.slug.toLowerCase() === normalized) {
+            return true;
+        }
+
+        return post.id === parseInt(slugOrId);
+    });
 }
 
 // Get related posts
@@ -56,10 +67,10 @@ document.addEventListener('DOMContentLoaded', function() {
     loadBlogsData().then(() => {
         // Get blog ID from URL
         const pathParts = window.location.pathname.split('/');
-        const blogId = pathParts[pathParts.length - 1];
+        const blogSlug = decodeURIComponent(pathParts[pathParts.length - 1]);
         
         // Load and render blog post
-        const post = getBlogPost(blogId);
+        const post = getBlogPost(blogSlug);
         
         if (post) {
             renderBlogPost(post);
@@ -95,40 +106,37 @@ function renderBlogPost(post) {
     // Header (okunma sayısı kaldırıldı)
     const blogHeader = document.getElementById('blogHeader');
     if (blogHeader) {
-        blogHeader.innerHTML = `
-            <span class="blog-detail-category">
-                <i class="fas fa-folder"></i>
-                ${post.category}
-            </span>
-            <h1 class="blog-detail-title">${post.title}</h1>
-            <div class="blog-detail-meta">
-                <div class="meta-author">
-                    <div class="author-avatar">
-                        <img src="${post.author.avatar}" alt="${post.author.name}">
-                    </div>
-                    <div class="author-info">
-                        <div class="author-name">${post.author.name}</div>
-                        <div class="author-role">${post.author.role}</div>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-calendar"></i>
-                    <span>${formatDate(post.date)}</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-clock"></i>
-                    <span>${post.readTime} okuma</span>
-                </div>
-            </div>
-        `;
+        blogHeader.innerHTML =
+            '<span class="blog-detail-category">' +
+                '<i class="fas fa-folder"></i>' +
+                post.category +
+            '</span>' +
+            '<h1 class="blog-detail-title">' + post.title + '</h1>' +
+            '<div class="blog-detail-meta">' +
+                '<div class="meta-author">' +
+                    '<div class="author-avatar">' +
+                        '<img src="' + post.author.avatar + '" alt="' + post.author.name + '">' +
+                    '</div>' +
+                    '<div class="author-info">' +
+                        '<div class="author-name">' + post.author.name + '</div>' +
+                        '<div class="author-role">' + post.author.role + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="meta-item">' +
+                    '<i class="fas fa-calendar"></i>' +
+                    '<span>' + formatDate(post.date) + '</span>' +
+                '</div>' +
+                '<div class="meta-item">' +
+                    '<i class="fas fa-clock"></i>' +
+                    '<span>' + post.readTime + ' okuma</span>' +
+                '</div>' +
+            '</div>';
     }
     
     // Featured image
     const featuredImage = document.getElementById('featuredImage');
     if (featuredImage) {
-        featuredImage.innerHTML = `
-            <img src="${post.image}" alt="${post.title}">
-        `;
+        featuredImage.innerHTML = '<img src="' + post.image + '" alt="' + post.title + '">';
     }
     
     // Content
@@ -140,41 +148,41 @@ function renderBlogPost(post) {
     // Tags
     const blogTags = document.getElementById('blogTags');
     if (blogTags) {
-        blogTags.innerHTML = `
-            <h4>
-                <i class="fas fa-tags"></i>
-                Etiketler
-            </h4>
-            <div class="blog-detail-tags">
-                ${post.tags.map(tag => `
-                    <a href="/Home/Blog?tag=${encodeURIComponent(tag)}" class="blog-detail-tag">
-                        <i class="fas fa-hashtag"></i>
-                        ${tag}
-                    </a>
-                `).join('')}
-            </div>
-        `;
+        const tagsHtml = (post.tags || []).map(tag => (
+            '<a href="/Home/Blog?tag=' + encodeURIComponent(tag) + '" class="blog-detail-tag">' +
+                '<i class="fas fa-hashtag"></i>' +
+                tag +
+            '</a>'
+        )).join('');
+
+        blogTags.innerHTML =
+            '<h4>' +
+                '<i class="fas fa-tags"></i>' +
+                'Etiketler' +
+            '</h4>' +
+            '<div class="blog-detail-tags">' +
+                tagsHtml +
+            '</div>';
     }
     
     // Author box
     const authorBox = document.getElementById('authorBox');
     if (authorBox) {
-        authorBox.innerHTML = `
-            <div class="author-box-header">
-                <div class="author-box-avatar">
-                    <img src="${post.author.avatar}" alt="${post.author.name}">
-                </div>
-                <div class="author-box-info">
-                    <h3 class="author-box-name">${post.author.name}</h3>
-                    <p class="author-box-role">${post.author.role}</p>
-                </div>
-            </div>
-            <p class="author-box-bio">${post.author.bio}</p>
-        `;
+        authorBox.innerHTML =
+            '<div class="author-box-header">' +
+                '<div class="author-box-avatar">' +
+                    '<img src="' + post.author.avatar + '" alt="' + post.author.name + '">' +
+                '</div>' +
+                '<div class="author-box-info">' +
+                    '<h3 class="author-box-name">' + post.author.name + '</h3>' +
+                    '<p class="author-box-role">' + post.author.role + '</p>' +
+                '</div>' +
+            '</div>' +
+            '<p class="author-box-bio">' + post.author.bio + '</p>';
     }
     
     // Update page title
-    document.title = `${post.title} - Fintech Blog`;
+    document.title = post.title + ' - Fintech Blog';
 }
 
 // Render related posts
@@ -189,30 +197,33 @@ function renderRelatedPosts(currentPostId, category) {
         return;
     }
     
-    relatedPostsContainer.innerHTML = relatedPosts.map(post => `
-        <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <a href="/Home/BlogDetail/${post.id}" class="related-post-card">
-                <div class="related-post-image">
-                    <img src="${post.image}" alt="${post.title}">
-                    <span class="related-post-category">${post.category}</span>
-                </div>
-                <div class="related-post-content">
-                    <div class="related-post-meta">
-                        <span>
-                            <i class="fas fa-calendar"></i>
-                            ${formatDate(post.date)}
-                        </span>
-                        <span>
-                            <i class="fas fa-clock"></i>
-                            ${post.readTime}
-                        </span>
-                    </div>
-                    <h3 class="related-post-title">${post.title}</h3>
-                    <p class="related-post-excerpt">${post.excerpt}</p>
-                </div>
-            </a>
-        </div>
-    `).join('');
+    relatedPostsContainer.innerHTML = relatedPosts.map(post => {
+        const slug = encodeURIComponent(post.slug || post.id);
+        return (
+            '<div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">' +
+                '<a href="/BlogDetail/' + slug + '" class="related-post-card">' +
+                    '<div class="related-post-image">' +
+                        '<img src="' + post.image + '" alt="' + post.title + '">' +
+                        '<span class="related-post-category">' + post.category + '</span>' +
+                    '</div>' +
+                    '<div class="related-post-content">' +
+                        '<div class="related-post-meta">' +
+                            '<span>' +
+                                '<i class="fas fa-calendar"></i>' +
+                                formatDate(post.date) +
+                            '</span>' +
+                            '<span>' +
+                                '<i class="fas fa-clock"></i>' +
+                                post.readTime +
+                            '</span>' +
+                        '</div>' +
+                        '<h3 class="related-post-title">' + post.title + '</h3>' +
+                        '<p class="related-post-excerpt">' + post.excerpt + '</p>' +
+                    '</div>' +
+                '</a>' +
+            '</div>'
+        );
+    }).join('');
 }
 
 // Social share functions

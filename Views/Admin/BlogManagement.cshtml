@@ -3,6 +3,10 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" />
+}
+
 <!-- Blog Management Page -->
 <div class="admin-blog-container">
     <!-- Header -->
@@ -63,6 +67,12 @@
                         <input type="text" class="form-control" id="blogTitle" placeholder="Blog başlığını giriniz" required>
                     </div>
 
+                    <!-- Slug -->
+                    <div class="form-group">
+                        <label for="blogSlug">Slug *</label>
+                        <input type="text" class="form-control" id="blogSlug" placeholder="ornek-blog-basligi" required>
+                    </div>
+
                     <!-- Excerpt -->
                     <div class="form-group">
                         <label for="blogExcerpt">Özet *</label>
@@ -73,7 +83,6 @@
                     <div class="form-group">
                         <label for="blogContent">İçerik *</label>
                         <textarea class="form-control" id="blogContent" rows="8" placeholder="Blog içeriğini yazınız" required></textarea>
-                        <small>HTML etiketleri destekleniyor</small>
                     </div>
 
                     <!-- Image -->
@@ -173,5 +182,6 @@
 </div>
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
     <script src="~/js/admin-blog-management.js" asp-append-version="true"></script>
 }

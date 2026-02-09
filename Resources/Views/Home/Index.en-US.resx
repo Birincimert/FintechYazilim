@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HeroBadge" xml:space="preserve">
+    <value>Industry Leader</value>
+  </data>
+  <data name="HeroTitle1" xml:space="preserve">
+    <value>Fast, Reliable, Innovative</value>
+  </data>
+  <data name="HeroTitle2" xml:space="preserve">
+    <value>Fintech Software</value>
+  </data>
+  <data name="HeroDescription" xml:space="preserve">
+    <value>FinTech Yazılım provides consulting and software development services to the financial sector. The most important factor determining the quality of service we provide to our customers is our experience in trading transactions and deep industry knowledge.</value>
+  </data>
+  <data name="HeroButtonProducts" xml:space="preserve">
+    <value>All Our Products</value>
+  </data>
+  <data name="HeroButtonContact" xml:space="preserve">
+    <value>Get In Touch</value>
+  </data>
+  <data name="HeroStatExperienceValue" xml:space="preserve">
+    <value>15+</value>
+  </data>
+  <data name="HeroStatExperienceLabel" xml:space="preserve">
+    <value>Years of Experience</value>
+  </data>
+  <data name="HeroStatCustomersValue" xml:space="preserve">
+    <value>200+</value>
+  </data>
+  <data name="HeroStatCustomersLabel" xml:space="preserve">
+    <value>Happy Customers</value>
+  </data>
+  <data name="HeroStatUptimeValue" xml:space="preserve">
+    <value>99.9%</value>
+  </data>
+  <data name="HeroStatUptimeLabel" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="TradingChartSymbol" xml:space="preserve">
+    <value>BTC/USDT - Binance</value>
+  </data>
+  <data name="TradingChartPrice" xml:space="preserve">
+    <value>$45,234.56</value>
+  </data>
+  <data name="TradingChartChange" xml:space="preserve">
+    <value>+2.45%</value>
+  </data>
+  <data name="TradingChartChangeLabel" xml:space="preserve">
+    <value>24 Hour Change</value>
+  </data>
+  <data name="TradingChartPriceLabel" xml:space="preserve">
+    <value>Current Bitcoin Price</value>
+  </data>
+  <data name="TradingBuyButton" xml:space="preserve">
+    <value>BUY</value>
+  </data>
+  <data name="TradingBuyButtonTitle" xml:space="preserve">
+    <value>Buy</value>
+  </data>
+  <data name="TradingSellButton" xml:space="preserve">
+    <value>SELL</value>
+  </data>
+  <data name="TradingSellButtonTitle" xml:space="preserve">
+    <value>Sell</value>
+  </data>
+  <data name="FloatingCardSecure" xml:space="preserve">
+    <value>Secure Trading</value>
+  </data>
+  <data name="FloatingCardFast" xml:space="preserve">
+    <value>Fast Trading</value>
+  </data>
+  <data name="SolutionsTitle" xml:space="preserve">
+    <value>Our Solutions</value>
+  </data>
+  <data name="SolutionsSubtitle" xml:space="preserve">
+    <value>Take your business to the next level with modern and innovative fintech solutions.</value>
+  </data>
+  <data name="SolutionHighFrequency" xml:space="preserve">
+    <value>High Frequency Trading</value>
+  </data>
+  <data name="SolutionHighFrequencyDesc" xml:space="preserve">
+    <value>With high-frequency, low-latency applications, trade within microseconds and maximize profitability. Eliminate all delays and shorten your path to change.</value>
+  </data>
+  <data name="SolutionHighFrequencyBadge" xml:space="preserve">
+    <value>HIGH FREQUENCY</value>
+  </data>
+  <data name="SolutionReliability" xml:space="preserve">
+    <value>High Performance and Reliability</value>
+  </data>
+  <data name="SolutionReliabilityDesc" xml:space="preserve">
+    <value>Solutions strengthened with optimizations at all levels and selection and compatibility of the best performing (hardware, OS, software, network).</value>
+  </data>
+  <data name="SolutionReliabilityBadge" xml:space="preserve">
+    <value>RELIABILITY</value>
+  </data>
+  <data name="SolutionAlgorithmic" xml:space="preserve">
+    <value>Algorithmic Trading</value>
+  </data>
+  <data name="SolutionAlgorithmicDesc" xml:space="preserve">
+    <value>Transform your experience into software for better control and profit. Make every strategy applicable and optimized.</value>
+  </data>
+  <data name="SolutionAlgorithmicBadge" xml:space="preserve">
+    <value>ALGORITHMIC</value>
+  </data>
+  <data name="SolutionAiMl" xml:space="preserve">
+    <value>Artificial Intelligence and Machine Learning</value>
+  </data>
+  <data name="SolutionAiMlDesc" xml:space="preserve">
+    <value>Improve your strategies day by day with artificial intelligence and machine learning. Better adapt to market conditions.</value>
+  </data>
+  <data name="SolutionAiMlBadge" xml:space="preserve">
+    <value>AI &amp; ML</value>
+  </data>
+  <data name="SolutionWebTrade" xml:space="preserve">
+    <value>Web Trade</value>
+  </data>
+  <data name="SolutionWebTradeDesc" xml:space="preserve">
+    <value>One Platform, Many Options! We provide solutions with our integrated, multi-channel and end-to-end enterprise software solution tailored to the needs of brokerage firms and banks operating in capital markets.</value>
+  </data>
+  <data name="SolutionWebTradeBadge" xml:space="preserve">
+    <value>FAST &amp; SAFE</value>
+  </data>
+  <data name="SolutionMarketMaker" xml:space="preserve">
+    <value>Market Making Application</value>
+  </data>
+  <data name="SolutionMarketMakerDesc" xml:space="preserve">
+    <value>With our market making product, within the rules set by the exchange, market creation is enabled by entering orders for option contracts calculated with your own formula.</value>
+  </data>
+  <data name="SolutionMarketMakerBadge" xml:space="preserve">
+    <value>MARKET MAKER</value>
+  </data>
+  <data name="SolutionBlockchain" xml:space="preserve">
+    <value>Blockchain Technology</value>
+  </data>
+  <data name="SolutionBlockchainDesc" xml:space="preserve">
+    <value>Software solutions on blockchain networks without being dependent on a central authority with blockchain technology.</value>
+  </data>
+  <data name="SolutionBlockchainBadge" xml:space="preserve">
+    <value>BLOCKCHAIN</value>
+  </data>
+  <data name="SolutionDeFi" xml:space="preserve">
+    <value>De-Fi (Decentralized Finance)</value>
+  </data>
+  <data name="SolutionDeFiDesc" xml:space="preserve">
+    <value>Decentralized Finance application development.</value>
+  </data>
+  <data name="SolutionDeFiBadge" xml:space="preserve">
+    <value>DE-FI</value>
+  </data>
+  <data name="SolutionSmartContracts" xml:space="preserve">
+    <value>Smart Contracts</value>
+  </data>
+  <data name="SolutionSmartContractsDesc" xml:space="preserve">
+    <value>We provide design, development and optimization of coded business contracts to automate and perfect processes.</value>
+  </data>
+  <data name="SolutionSmartContractsBadge" xml:space="preserve">
+    <value>CONTRACTS</value>
+  </data>
+  <data name="SolutionBlockchainConsulting" xml:space="preserve">
+    <value>Blockchain Consulting</value>
+  </data>
+  <data name="SolutionBlockchainConsultingDesc" xml:space="preserve">
+    <value>With our experience in this technology field, we reveal the potential of our business partners for blockchain technology.</value>
+  </data>
+  <data name="SolutionBlockchainConsultingBadge" xml:space="preserve">
+    <value>CONSULTING</value>
+  </data>
+  <data name="SolutionCryptoExchange" xml:space="preserve">
+    <value>Cryptocurrency Exchange Software</value>
+  </data>
+  <data name="SolutionCryptoExchangeDesc" xml:space="preserve">
+    <value>End-to-end Cryptocurrency Exchange Software developed with our own software infrastructure.</value>
+  </data>
+  <data name="SolutionCryptoExchangeBadge" xml:space="preserve">
+    <value>CRYPTOCURRENCY EXCHANGE</value>
+  </data>
+  <data name="SolutionCryptoWallet" xml:space="preserve">
+    <value>Cryptocurrency Wallet</value>
+  </data>
+  <data name="SolutionCryptoWalletDesc" xml:space="preserve">
+    <value>We provide a secure way to send, receive and manage cryptocurrencies with blockchain-based wallet technology.</value>
+  </data>
+  <data name="SolutionCryptoWalletBadge" xml:space="preserve">
+    <value>CRYPTO WALLET</value>
+  </data>
+  <data name="SolutionHyperledger" xml:space="preserve">
+    <value>Hyperledger Platform</value>
+  </data>
+  <data name="SolutionHyperledgerDesc" xml:space="preserve">
+    <value>With HyperLedger, we help our business partners develop by creating custom blockchains in finance, retail, health, manufacturing and many other fields.</value>
+  </data>
+  <data name="SolutionHyperledgerBadge" xml:space="preserve">
+    <value>HYPERLEDGER</value>
+  </data>
+  <data name="SolutionNft" xml:space="preserve">
+    <value>NFT Platforms</value>
+  </data>
+  <data name="SolutionNftDesc" xml:space="preserve">
+    <value>Development of Non-Fungible Token Marketplace and Platforms.</value>
+  </data>
+  <data name="SolutionNftBadge" xml:space="preserve">
+    <value>NFT</value>
+  </data>
+  <data name="SolutionCtaText" xml:space="preserve">
+    <value>You imagine it, we'll make it happen.</value>
+  </data>
+  <data name="SolutionCtaSubtitle" xml:space="preserve">
+    <value>Now it's much easier to bring your ideas to life!</value>
+  </data>
+  <data name="SolutionCtaButton" xml:space="preserve">
+    <value>Get More Information</value>
+  </data>
+  <data name="TypewriterText" xml:space="preserve">
+    <value>You imagine it, we'll make it happen.</value>
+  </data>
+</root>

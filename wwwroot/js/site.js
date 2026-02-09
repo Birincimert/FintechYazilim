@@ -57,17 +57,52 @@ if (languageToggle) {
     const flagIcon = languageToggle.querySelector('.flag-icon-img');
     const langCode = languageToggle.querySelector('.lang-code');
     
-    // Load saved language or default to TR
-    const currentLang = localStorage.getItem('selectedLanguage') || 'TR';
+    // Get current culture from URL path
+    const currentPath = window.location.pathname;
+    let currentLang = 'TR';
+    
+    // Check if URL contains /en/ or /tr/
+    if (currentPath.startsWith('/en/') || currentPath.startsWith('/en')) {
+        currentLang = 'EN';
+    } else if (currentPath.startsWith('/tr/') || currentPath.startsWith('/tr')) {
+        currentLang = 'TR';
+    } else {
+        // No language prefix - default TR
+        currentLang = 'TR';
+    }
+    
     updateLanguageDisplay(currentLang);
     
-    languageToggle.addEventListener('click', function() {
-        const newLang = langCode.textContent === 'TR' ? 'EN' : 'TR';
-        updateLanguageDisplay(newLang);
-        localStorage.setItem('selectedLanguage', newLang);
+    languageToggle.addEventListener('click', function(e) {
+        e.preventDefault();
         
-        // Here you can add actual language change logic
-        console.log('Language changed to: ' + newLang);
+        // Determine new language
+        const newLang = langCode.textContent === 'TR' ? 'en' : 'tr';
+        
+        // Remove existing language prefix from path
+        let cleanPath = currentPath;
+        if (cleanPath.startsWith('/tr/')) {
+            cleanPath = cleanPath.substring(3);
+        } else if (cleanPath.startsWith('/en/')) {
+            cleanPath = cleanPath.substring(3);
+        } else if (cleanPath.startsWith('/tr')) {
+            cleanPath = cleanPath.substring(3);
+        } else if (cleanPath.startsWith('/en')) {
+            cleanPath = cleanPath.substring(3);
+        }
+        
+        // Ensure clean path starts with /
+        if (!cleanPath.startsWith('/')) {
+            cleanPath = '/' + cleanPath;
+        }
+        
+        // If going to default (TR), don't add prefix
+        if (newLang === 'tr') {
+            window.location.href = cleanPath + window.location.search;
+        } else {
+            // Add EN prefix
+            window.location.href = '/' + newLang + cleanPath + window.location.search;
+        }
     });
     
     function updateLanguageDisplay(lang) {
@@ -83,6 +118,258 @@ if (languageToggle) {
             }
         }
     }
+}
+
+/* ========================================
+   MOBILE SIDEBAR FUNCTIONALITY
+   ======================================== */
+
+// Mobile Sidebar Toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileSidebar = document.getElementById('mobileSidebar');
+const mobileSidebarClose = document.getElementById('mobileSidebarClose');
+const body = document.body;
+let categoryClickCount = 0;
+let categoryClickTimeout;
+
+// Open sidebar
+if (mobileToggle) {
+    mobileToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        mobileSidebar.classList.add('open');
+        mobileToggle.classList.add('active');
+        body.classList.add('mobile-sidebar-open');
+    });
+}
+
+// Close sidebar
+if (mobileSidebarClose) {
+    mobileSidebarClose.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeMobileSidebar();
+    });
+}
+
+// Close sidebar when clicking overlay (::before pseudo element)
+mobileSidebar.addEventListener('click', function(e) {
+    if (e.target === mobileSidebar) {
+        closeMobileSidebar();
+    }
+});
+
+// Close sidebar function - FIX: Ensure body scroll is restored
+function closeMobileSidebar() {
+    // Remove classes
+    mobileSidebar.classList.remove('open');
+    if (mobileToggle) mobileToggle.classList.remove('active');
+    body.classList.remove('mobile-sidebar-open');
+    
+    // Extra safety: restore scroll and position immediately
+    body.style.overflow = 'auto';
+    body.style.position = 'static';
+    body.style.width = 'auto';
+    body.style.height = 'auto';
+    document.documentElement.style.overflow = 'auto';
+    document.documentElement.style.position = 'static';
+    
+    // Force scroll position sync
+    let scrollPosition = window.pageYOffset;
+    window.scrollTo(0, scrollPosition);
+}
+
+// Clean up sidebar state on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Remove any leftover sidebar-open class from previous navigation
+    body.classList.remove('mobile-sidebar-open');
+    
+    // Ensure scroll is restored
+    body.style.overflow = 'auto';
+    body.style.position = 'static';
+    body.style.width = 'auto';
+    body.style.height = 'auto';
+    document.documentElement.style.overflow = 'auto';
+    document.documentElement.style.position = 'static';
+});
+
+// Close sidebar when clicking a navigation link
+const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+mobileNavLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        // Check if it's an actual link (has href attribute and it's not empty)
+        const href = this.getAttribute('href');
+        if (href && href !== '#') {
+            e.preventDefault();
+            // Close sidebar immediately before navigation
+            closeMobileSidebar();
+            // Delay to ensure CSS is applied before navigation
+            setTimeout(() => {
+                window.location.href = href;
+            }, 150);
+        }
+    });
+});
+
+// Also close sidebar when clicking on product items
+document.addEventListener('click', function(e) {
+    // If clicking a mobile product item with href, close sidebar
+    if (e.target.closest('.mobile-product-item')) {
+        const productItem = e.target.closest('.mobile-product-item');
+        const href = productItem.getAttribute('href');
+        if (href && href !== '#') {
+            e.preventDefault();
+            closeMobileSidebar();
+            // Delay to ensure CSS is applied before navigation
+            setTimeout(() => {
+                window.location.href = href;
+            }, 150);
+        }
+    }
+}, true);
+
+/* ========================================
+   MOBILE PRODUCTS ACCORDION - LOAD FROM NAVBAR COMPONENT
+   ======================================== */
+
+// Initialize mobile products accordion when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    initMobileProductsAccordion();
+});
+
+function initMobileProductsAccordion() {
+    const desktopMenu = document.querySelector('.products-mega-menu');
+    const accordion = document.getElementById('mobileProductsAccordion');
+    
+    if (!desktopMenu || !accordion) return;
+    
+    // Get categories from desktop mega menu
+    const categories = desktopMenu.querySelectorAll('[data-category]');
+    
+    if (categories.length === 0) return;
+    
+    // Clear existing content
+    accordion.innerHTML = '';
+    
+    // Create accordion items for each category
+    categories.forEach(categoryEl => {
+        const categorySlug = categoryEl.getAttribute('data-category');
+        const categoryTitle = categoryEl.querySelector('.category-title')?.textContent || 'Products';
+        const categoryIcon = categoryEl.querySelector('.category-icon i')?.className || 'fas fa-box';
+        
+        // Find corresponding products list
+        const productsList = desktopMenu.querySelector(`[data-products="${categorySlug}"]`);
+        
+        if (!productsList) return;
+        
+        // Create accordion toggle button
+        const toggle = document.createElement('button');
+        toggle.className = 'mobile-category-toggle';
+        toggle.type = 'button';
+        toggle.innerHTML = `
+            <i class="${categoryIcon}"></i>
+            <span class="category-toggle-title">${categoryTitle}</span>
+            <span class="toggle-icon">
+                <i class="fas fa-chevron-down"></i>
+            </span>
+        `;
+        
+        // Create products list container
+        const productsContainer = document.createElement('div');
+        productsContainer.className = 'mobile-products-list';
+        
+        // Get products from desktop menu
+        const desktopProducts = productsList.querySelectorAll('.product-item');
+        
+        if (desktopProducts.length === 0) {
+            const emptyState = document.createElement('div');
+            emptyState.style.padding = '1rem';
+            emptyState.style.textAlign = 'center';
+            emptyState.style.opacity = '0.6';
+            emptyState.textContent = 'No products available';
+            productsContainer.appendChild(emptyState);
+        } else {
+            desktopProducts.forEach(productEl => {
+                const productHref = productEl.getAttribute('href');
+                const productTitle = productEl.querySelector('.product-title')?.textContent || 'Product';
+                const productImage = productEl.querySelector('.product-image img')?.src || '/images/placeholder.jpg';
+                
+                const productItem = document.createElement('a');
+                productItem.href = productHref;
+                productItem.className = 'mobile-product-item';
+                productItem.innerHTML = `
+                    <img src="${productImage}" alt="${productTitle}" onerror="this.src='/images/placeholder.jpg'">
+                    <span class="mobile-product-item-title">${productTitle}</span>
+                `;
+                
+                // Single click = navigate
+                // Double click = navigate to category detail
+                productItem.addEventListener('click', function(e) {
+                    // Normal click behavior - navigate to product
+                    // This is the default href action
+                });
+                
+                productsContainer.appendChild(productItem);
+            });
+        }
+        
+        // Create wrapper for accordion group
+        const group = document.createElement('div');
+        group.className = 'mobile-products-group';
+        group.appendChild(toggle);
+        group.appendChild(productsContainer);
+        
+        // Toggle functionality
+        toggle.addEventListener('click', function() {
+            const isActive = this.classList.contains('active');
+            
+            // Close all other accordions
+            document.querySelectorAll('.mobile-category-toggle').forEach(btn => {
+                if (btn !== this) {
+                    btn.classList.remove('active');
+                    btn.nextElementSibling?.classList.remove('active');
+                }
+            });
+            
+            // Toggle current
+            this.classList.toggle('active');
+            productsContainer.classList.toggle('active');
+        });
+        
+        // Add to accordion
+        accordion.appendChild(group);
+    });
+    
+    // Add category toggle functionality (double-click to navigate, single-click to browse products)
+    document.querySelectorAll('.mobile-category-toggle').forEach(toggle => {
+        toggle.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Get category slug from the toggle button
+            const categoryGroup = this.closest('.mobile-products-group');
+            const productsList = categoryGroup?.querySelector('.mobile-products-list');
+            
+            // Find the corresponding category element in desktop menu
+            const desktopMenu = document.querySelector('.products-mega-menu');
+            if (!desktopMenu || !productsList) return;
+            
+            // Get the first product's category by parsing the data
+            const categoryTitle = this.querySelector('.category-toggle-title').textContent;
+            const categories = desktopMenu.querySelectorAll('[data-category]');
+            
+            let categorySlug = null;
+            categories.forEach(cat => {
+                if (cat.querySelector('.category-title')?.textContent === categoryTitle) {
+                    categorySlug = cat.getAttribute('data-category');
+                }
+            });
+            
+            if (categorySlug) {
+                // Navigate to category detail page
+                const culturePrefix = window.location.pathname.startsWith('/en') ? '/en' : '';
+                window.location.href = `${culturePrefix}/kategori/${categorySlug}`;
+            }
+        });
+    });
 }
 
 // Products dropdown - NEW Category-based functionality
@@ -118,7 +405,26 @@ if (productsDropdown) {
     productsDropdown.addEventListener('mouseenter', function() {
         clearTimeout(hoverTimeout);
         productsDropdown.classList.add('show');
-        if (dropdownMenu) dropdownMenu.classList.add('show');
+        if (dropdownMenu) {
+            dropdownMenu.classList.add('show');
+            // Add overlay
+            if (!document.getElementById('dropdownOverlay')) {
+                const overlay = document.createElement('div');
+                overlay.id = 'dropdownOverlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.3);
+                    z-index: 998;
+                    cursor: default;
+                `;
+                overlay.addEventListener('click', closeDropdown);
+                document.body.appendChild(overlay);
+            }
+        }
 
         // activate first category if none
         if (categoryItems.length > 0 && !dropdownMenu.querySelector('.category-item.active')) {
@@ -126,11 +432,17 @@ if (productsDropdown) {
         }
     });
 
+    function closeDropdown() {
+        productsDropdown.classList.remove('show');
+        if (dropdownMenu) dropdownMenu.classList.remove('show');
+        const overlay = document.getElementById('dropdownOverlay');
+        if (overlay) overlay.remove();
+    }
+
     // Hide dropdown on mouse leave with delay
     productsDropdown.addEventListener('mouseleave', function() {
         hoverTimeout = setTimeout(() => {
-            productsDropdown.classList.remove('show');
-            if (dropdownMenu) dropdownMenu.classList.remove('show');
+            closeDropdown();
         }, 250);
     });
 
@@ -142,22 +454,28 @@ if (productsDropdown) {
 
         dropdownMenu.addEventListener('mouseleave', function() {
             hoverTimeout = setTimeout(() => {
-                productsDropdown.classList.remove('show');
-                dropdownMenu.classList.remove('show');
+                closeDropdown();
             }, 250);
         });
     }
 
     // Category hover/click functionality
     categoryItems.forEach(category => {
-        category.addEventListener('mouseenter', function() {
+        category.addEventListener('mouseenter', function(e) {
+            // Sadece hover ile ürün listesini göster, navigate etme
+            e.preventDefault();
             showCategory(this);
         });
 
-        // also allow click to activate
+        // Click olayında navigate et
         category.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href !== '#') {
+                // Allow default navigation
+                window.location.href = href;
+            }
+            // Prevent default for hover-only items
             e.preventDefault();
-            showCategory(this);
         });
     });
 
@@ -167,11 +485,10 @@ if (productsDropdown) {
             e.preventDefault();
             // toggle open on click for touch devices
             if (productsDropdown.classList.contains('show')) {
-                productsDropdown.classList.remove('show');
-                dropdownMenu.classList.remove('show');
+                closeDropdown();
             } else {
                 productsDropdown.classList.add('show');
-                dropdownMenu.classList.add('show');
+                if (dropdownMenu) dropdownMenu.classList.add('show');
                 if (categoryItems.length > 0) showCategory(categoryItems[0]);
             }
         });
@@ -787,8 +1104,9 @@ function initTypewriterEffect() {
     
     if (!typewriterElement) return;
     
-    const mainText = 'Siz hayal edin, biz gerçekleştirelim';
-    const subtitleText = 'Fikirlerinizi artık hayata geçirmek çok kolay!';
+    // Get localized typewriter text from data attribute
+    const localizedText = typewriterElement.getAttribute('data-text') 
+        || 'Siz hayal edin, biz gerçekleştirelim.';
     
     let charIndex = 0;
     const typingSpeed = 140;
@@ -818,8 +1136,8 @@ function initTypewriterEffect() {
     }
     
     function typeWriter() {
-        if (charIndex < mainText.length) {
-            const currentChar = mainText.charAt(charIndex);
+        if (charIndex < localizedText.length) {
+            const currentChar = localizedText.charAt(charIndex);
             typewriterElement.textContent += currentChar;
             charIndex++;
             
@@ -842,10 +1160,17 @@ function initTypewriterEffect() {
                 
                 setTimeout(() => {
                     if (subtitleElement) {
-                        subtitleElement.textContent = subtitleText;
+                        const subtitleText = subtitleElement.getAttribute('data-text');
+                        
+                        // Only set if we have valid text
+                        if (subtitleText && subtitleText.trim()) {
+                            subtitleElement.textContent = subtitleText;
+                        }
+                        
                         subtitleElement.style.opacity = '1';
                         subtitleElement.style.transform = 'translateY(0)';
                     }
+
                     
                     if (ctaButton) {
                         ctaButton.style.opacity = '1';
@@ -914,3 +1239,22 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// Close sidebar when clicking navbar brand (logo)
+const navbarBrand = document.querySelector('.navbar-brand');
+if (navbarBrand) {
+    navbarBrand.addEventListener('click', function(e) {
+        // Close sidebar if open
+        if (mobileSidebar && mobileSidebar.classList.contains('open')) {
+            e.preventDefault();
+            closeMobileSidebar();
+            // Delay before navigation
+            setTimeout(() => {
+                const href = this.getAttribute('href');
+                if (href) {
+                    window.location.href = href;
+                }
+            }, 150);
+        }
+    });
+}

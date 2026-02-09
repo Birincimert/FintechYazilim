@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="NavProducts" xml:space="preserve">
+		<value>Products</value>
+	</data>
+	<data name="NavAbout" xml:space="preserve">
+		<value>About Us</value>
+	</data>
+	<data name="NavBlog" xml:space="preserve">
+		<value>Blog</value>
+	</data>
+	<data name="NavContact" xml:space="preserve">
+		<value>Contact</value>
+	</data>
+	<data name="NavCareer" xml:space="preserve">
+		<value>Careers</value>
+	</data>
+	<data name="CategoryHftTitle" xml:space="preserve">
+		<value>HFT (High Frequency Financial Trading)</value>
+	</data>
+	<data name="CategoryHftDescription" xml:space="preserve">
+		<value>Stand out in the digital finance world with our innovative financial technology solutions!</value>
+	</data>
+	<data name="CategoryRegtechTitle" xml:space="preserve">
+		<value>Our Regtech Applications</value>
+	</data>
+	<data name="CategoryRegtechDescription" xml:space="preserve">
+		<value>Discover smart regulatory technologies that digitalize your compliance processes!</value>
+	</data>
+	<data name="CategoryOtherTitle" xml:space="preserve">
+		<value>Our Other Applications</value>
+	</data>
+	<data name="CategoryOtherDescription" xml:space="preserve">
+		<value>Discover our innovative software solutions tailored to different needs!</value>
+	</data>
+	<data name="ProductPiyasaYapicilik" xml:space="preserve">
+		<value>Market Making</value>
+	</data>
+	<data name="ProductArbitraj" xml:space="preserve">
+		<value>Arbitrage</value>
+	</data>
+	<data name="ProductBorsaYatirimFonu" xml:space="preserve">
+		<value>Exchange Traded Fund</value>
+	</data>
+	<data name="ProductGelistmisIslemAlgoritmalari" xml:space="preserve">
+		<value>Advanced Trading Algorithms</value>
+	</data>
+	<data name="ProductApiGateway" xml:space="preserve">
+		<value>API Gateway &amp; Connection Solutions</value>
+	</data>
+	<data name="ProductKyc" xml:space="preserve">
+		<value>KYC Application</value>
+	</data>
+	<data name="ProductRiskYonetim" xml:space="preserve">
+		<value>Risk Management System</value>
+	</data>
+	<data name="ProductUyumlulukIzleme" xml:space="preserve">
+		<value>Compliance Monitoring Platform</value>
+	</data>
+	<data name="ProductSgkTesvik" xml:space="preserve">
+		<value>SGK Incentive</value>
+	</data>
+	<data name="ProductGuvenlikCozumleri" xml:space="preserve">
+		<value>Security Solutions</value>
+	</data>
+	<data name="ProductOzelYazilim" xml:space="preserve">
+		<value>Custom Software Development</value>
+	</data>
+	<data name="FooterContactTitle" xml:space="preserve">
+		<value>Contact</value>
+	</data>
+	<data name="FooterAddress" xml:space="preserve">
+		<value>Sakarya Üniversitesi Teknoloji Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</value>
+	</data>
+	<data name="FooterProductsTitle" xml:space="preserve">
+		<value>Key Products</value>
+	</data>
+	<data name="FooterProductTradingPlatform" xml:space="preserve">
+		<value>Trading Platform</value>
+	</data>
+	<data name="FooterProductBackOffice" xml:space="preserve">
+		<value>Back Office Software</value>
+	</data>
+	<data name="FooterProductMobileTrading" xml:space="preserve">
+		<value>Mobile Trading App</value>
+	</data>
+	<data name="FooterProductAlgorithmicTrading" xml:space="preserve">
+		<value>Algorithmic Trading</value>
+	</data>
+	<data name="FooterProductMarketMaker" xml:space="preserve">
+		<value>Market Maker Solutions</value>
+	</data>
+	<data name="FooterSiteMapTitle" xml:space="preserve">
+		<value>Sitemap</value>
+	</data>
+	<data name="FooterHome" xml:space="preserve">
+		<value>Home</value>
+	</data>
+	<data name="FooterProducts" xml:space="preserve">
+		<value>Products</value>
+	</data>
+	<data name="FooterAbout" xml:space="preserve">
+		<value>About Us</value>
+	</data>
+	<data name="FooterBlog" xml:space="preserve">
+		<value>Blog</value>
+	</data>
+	<data name="FooterContact" xml:space="preserve">
+		<value>Contact</value>
+	</data>
+	<data name="FooterCareer" xml:space="preserve">
+		<value>Careers</value>
+	</data>
+	<data name="FooterCopyright" xml:space="preserve">
+		<value>&amp;copy; 2026 &lt;strong&gt;FinTech Yazılım&lt;/strong&gt;. All rights reserved.</value>
+	</data>
+	<data name="FooterPrivacyPolicy" xml:space="preserve">
+		<value>Privacy Policy</value>
+	</data>
+	<data name="FooterTerms" xml:space="preserve">
+		<value>Terms of Use</value>
+	</data>
+	<data name="FooterKvkk" xml:space="preserve">
+		<value>KVKK</value>
+	</data>
+</root>

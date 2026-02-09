@@ -17,6 +17,11 @@ function ensureToastFunctionsExist() {
     }
 }
 
+// Get CSRF token from the page
+function getAntiForgeryToken() {
+    return document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     console.log('📦 Product Management Script Loaded');
     
@@ -69,17 +74,54 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Load products from server
     function loadProducts() {
-        fetch('/Admin/GetProducts')
-            .then(response => response.json())
+        console.log('🔄 Loading products...');
+        const timestamp = new Date().getTime();
+        
+        fetch(`/Admin/GetProducts?_=${timestamp}`, {
+            method: 'GET',
+            headers: {
+                'Cache-Control': 'no-cache',
+                'Pragma': 'no-cache'
+            }
+        })
+            .then(response => {
+                console.log('📡 Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
             .then(data => {
+                console.log('📦 Products received:', data);
+                
+                if (!data.success) {
+                    throw new Error(data.error || 'Ürünler yüklenemedi');
+                }
+                
                 products = (data.products || []).sort((a, b) => a.sortOrder - b.sortOrder);
+                console.log('✅ Products loaded:', products.length);
+                
                 renderProducts();
                 updateStats();
                 initializeSortable();
             })
             .catch(error => {
-                console.error('Ürünler yüklenirken hata:', error);
-                showErrorToast('Ürünler yüklenirken bir hata oluştu');
+                console.error('❌ Error loading products:', error);
+                showErrorToast('Ürünler yüklenirken bir hata oluştu: ' + error.message);
+                
+                // Show empty state even on error
+                const grid = document.getElementById('productsGrid');
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Ürünler yüklenirken bir hata oluştu</p>
+                        <p style="font-size: 0.9rem; color: #888;">${error.message}</p>
+                        <button class="btn-primary" onclick="location.reload()">
+                            <i class="fas fa-sync"></i>
+                            Yeniden Dene
+                        </button>
+                    </div>
+                `;
             });
     }
 
@@ -323,8 +365,12 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(data => {
                 if (data.success) {
                     showSuccessToast(data.message || 'Ürün başarıyla kaydedildi');
-                    closeProductModal();
+                    
+                    // Reload products to update the display
                     loadProducts();
+                    
+                    // Close modal
+                    closeProductModal();
                 } else {
                     showErrorToast(data.error || 'Bir hata oluştu');
                 }
@@ -364,8 +410,14 @@ document.addEventListener('DOMContentLoaded', function () {
         confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Siliniyor...';
         confirmBtn.disabled = true;
 
-        fetch(`/Admin/DeleteProduct?id=${editingProductId}`, {
-            method: 'DELETE'
+        // Create form with CSRF token
+        const formData = new FormData();
+        formData.append('__RequestVerificationToken', getAntiForgeryToken());
+        formData.append('id', editingProductId);
+
+        fetch('/Admin/DeleteProduct', {
+            method: 'POST',
+            body: formData
         })
             .then(response => response.json())
             .then(data => {

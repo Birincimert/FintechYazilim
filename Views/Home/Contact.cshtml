@@ -1,10 +1,11 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
 @{
-    ViewData["Title"] = "Ýletiþim";
+    ViewData["Title"] = Localizer["PageTitle"];
 }
 @{
     Layout = "_Layout";
 }
-<!-- UTF-8 Encoding Fixed -->
 
 <!-- Contact Hero Section -->
 <section class="contact-hero-section">
@@ -12,12 +13,10 @@
         <div class="row">
             <div class="col-lg-6" data-aos="fade-up">
                 <div class="contact-hero-content">
-                    <span class="contact-badge">CONTACT</span>
-                    <h1 class="contact-hero-title">Ýletiþim ve Danýþma</h1>
+                    <span class="contact-badge">@Localizer["HeroBadge"]</span>
+                    <h1 class="contact-hero-title">@Localizer["HeroTitle"]</h1>
                     <p class="contact-hero-description">
-                        FinTech Yazýlým ile özel finans çözümleri oluþturmakla ilgileniyorsanýz, uzman ekibimiz size yardýmcý olmak için burada. 
-                        Ýhtiyaçlarýnýzý görüþmek ve FinTech Yazýlým ile yenilikçi ve etkili çözümler oluþturmak için birlikte nasýl çalýþabileceðimizi 
-                        öðrenmek için bugün bir danýþmanlýk talebinde bulunun. Baþlamak için hemen bizimle iletiþime geçin!
+                        @Localizer["HeroDescription"]
                     </p>
                     
                     <div class="contact-info-cards">
@@ -26,7 +25,7 @@
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div class="contact-details">
-                                <h4>Email Adreslerimiz</h4>
+                                <h4>@Localizer["EmailTitle"]</h4>
                                 <a href="mailto:info@fintechyazilim.com">info@fintechyazilim.com</a>
                                 <a href="mailto:hr@fintechyazilim.com">hr@fintechyazilim.com</a>
                             </div>
@@ -37,7 +36,7 @@
                                 <i class="fas fa-phone"></i>
                             </div>
                             <div class="contact-details">
-                                <h4>Telefon</h4>
+                                <h4>@Localizer["PhoneTitle"]</h4>
                                 <a href="tel:+905419045752">+90 541 904 57 52</a>
                             </div>
                         </div>
@@ -47,8 +46,8 @@
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
                             <div class="contact-details">
-                                <h4>Konum</h4>
-                                <p>Sakarya Üniversitesi T. Geliþtirme Bölgeleri Yönetici A.Þ. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</p>
+                                <h4>@Localizer["LocationTitle"]</h4>
+                                <p>@Localizer["LocationAddress"]</p>
                             </div>
                         </div>
                     </div>
@@ -59,35 +58,35 @@
                 <div class="contact-form-wrapper">
                     <form id="contactForm" class="contact-form">
                         <div class="form-group">
-                            <label for="name">Ýsim</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Adýnýz Soyadýnýz" required>
+                            <label for="name">@Localizer["FormNameLabel"]</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="@Localizer["FormNamePlaceholder"]" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="ornek@email.com" required>
+                            <label for="email">@Localizer["FormEmailLabel"]</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="@Localizer["FormEmailPlaceholder"]" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="subject">Konu</label>
-                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Mesajýnýzýn konusu" required>
+                            <label for="subject">@Localizer["FormSubjectLabel"]</label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="@Localizer["FormSubjectPlaceholder"]" required>
                         </div>
                         
                         <div class="form-group">
-                            <label for="message">Mesaj</label>
-                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Mesajýnýzý buraya yazýn..." required></textarea>
+                            <label for="message">@Localizer["FormMessageLabel"]</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="@Localizer["FormMessagePlaceholder"]" required></textarea>
                         </div>
                         
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="terms" required>
                             <label class="form-check-label" for="terms">
-                                <a href="#" class="terms-link">Þartlar ve koþullarý</a> kabul ediyorum
+                                <a href="#" class="terms-link">@Localizer["FormTermsLink"]</a> @Localizer["FormTermsText"]
                             </label>
                         </div>
                         
                         <button type="submit" class="btn btn-primary btn-contact">
                             <i class="fas fa-paper-plane"></i>
-                            Ýletiþime Geç
+                            @Localizer["FormSubmitButton"]
                         </button>
                     </form>
                 </div>
@@ -117,10 +116,10 @@
         <div class="row">
             <div class="col-lg-5" data-aos="fade-up">
                 <div class="faq-header">
-                    <span class="faq-badge">FAQ</span>
-                    <h2 class="faq-title">Sýkça Sorulan Sorular</h2>
+                    <span class="faq-badge">@Localizer["FaqBadge"]</span>
+                    <h2 class="faq-title">@Localizer["FaqTitle"]</h2>
                     <p class="faq-description">
-                        FinTech Yazýlým hizmetleri ve ürünleri hakkýnda en çok merak edilen sorular ve cevaplarý.
+                        @Localizer["FaqDescription"]
                     </p>
                 </div>
             </div>
@@ -131,14 +130,12 @@
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                FinTech Yazýlým hangi hizmetleri sunuyor?
+                                @Localizer["Faq1Question"]
                             </button>
                         </h3>
                         <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                FinTech Yazýlým, finans sektörüne özel yazýlým geliþtirme, trading platformlarý, back office çözümleri, 
-                                mobil uygulamalar, algoritmik ticaret sistemleri ve piyasa yapýcýlýðý uygulamalarý sunmaktadýr. 
-                                15+ yýllýk tecrübemiz ile müþterilerimize en kaliteli hizmeti saðlýyoruz.
+                                @Localizer["Faq1Answer"]
                             </div>
                         </div>
                     </div>
@@ -147,14 +144,12 @@
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                Yazýlým çözümleriniz hangi sektörlere uygun?
+                                @Localizer["Faq2Question"]
                             </button>
                         </h3>
                         <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Çözümlerimiz baþta aracý kurumlar ve bankalar olmak üzere, sermaye piyasalarýnda faaliyet gösteren 
-                                tüm finansal kuruluþlar için uygundur. Forex, kripto para, hisse senedi ve türev piyasalarda iþlem 
-                                yapan firmalar için özelleþtirilmiþ çözümler sunuyoruz.
+                                @Localizer["Faq2Answer"]
                             </div>
                         </div>
                     </div>
@@ -163,14 +158,12 @@
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                Sistemlerinizin güvenilirliði nasýl?
+                                @Localizer["Faq3Question"]
                             </button>
                         </h3>
                         <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Sistemlerimiz %99.9 uptime garantisi ile çalýþmaktadýr. Yüksek frekanslý-düþük gecikme uygulamalarýmýz 
-                                mikro saniyeler içinde iþlem yapabilir. Tüm seviyelerde (hardware, OS, software, network) optimizasyon 
-                                yapýlmýþ ve en iyi performans için tasarlanmýþtýr.
+                                @Localizer["Faq3Answer"]
                             </div>
                         </div>
                     </div>
@@ -179,14 +172,12 @@
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                Destek hizmetleri nasýl çalýþýyor?
+                                @Localizer["Faq4Question"]
                             </button>
                         </h3>
                         <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                7/24 teknik destek hizmeti sunuyoruz. Uzman ekibimiz her türlü sorunuzda ve teknik problemde 
-                                size yardýmcý olmak için hazýrdýr. Email, telefon ve canlý destek kanallarý üzerinden 
-                                bizimle iletiþime geçebilirsiniz.
+                                @Localizer["Faq4Answer"]
                             </div>
                         </div>
                     </div>
@@ -195,14 +186,12 @@
                     <div class="accordion-item">
                         <h3 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                                Özelleþtirilmiþ çözüm talep edebilir miyim?
+                                @Localizer["Faq5Question"]
                             </button>
                         </h3>
                         <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                             <div class="accordion-body">
-                                Evet, her müþterimizin ihtiyaçlarý farklýdýr ve biz özelleþtirilmiþ çözümler sunmada uzmanýz. 
-                                Ýhtiyaçlarýnýzý analiz ederek size özel yazýlým çözümleri geliþtirebiliriz. Detaylý bilgi için 
-                                bizimle iletiþime geçin.
+                                @Localizer["Faq5Answer"]
                             </div>
                         </div>
                     </div>

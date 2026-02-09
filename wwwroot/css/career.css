@@ -668,6 +668,7 @@
 @media (max-width: 991px) {
   .career-hero {
     padding: 120px 0 60px;
+    overflow: hidden;
   }
 
   .career-hero-title {
@@ -680,6 +681,7 @@
 
   .why-fintech-section {
     padding: 80px 0;
+    overflow: hidden;
   }
 
   .why-fintech-content {
@@ -692,8 +694,21 @@
     gap: 1.5rem;
   }
 
+  .why-fintech-image {
+    overflow: hidden;
+    border-radius: 20px;
+    max-width: 100%;
+  }
+
+  .why-fintech-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
   .job-listings-section {
     padding: 80px 0;
+    overflow: hidden;
   }
 
   .section-title {
@@ -721,7 +736,13 @@
 
 @media (max-width: 767px) {
   .career-hero {
-    padding: 100px 0 50px;
+    padding: 150px 0 50px;
+    overflow: hidden;
+  }
+
+  .career-hero-content {
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .career-hero-title {
@@ -734,6 +755,11 @@
 
   .why-fintech-section {
     padding: 60px 0;
+    overflow: hidden;
+  }
+
+  .why-fintech-content {
+    overflow: hidden;
   }
 
   .why-fintech-text p {
@@ -742,12 +768,18 @@
 
   .why-fintech-features {
     margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .feature-item {
+    gap: 1rem;
   }
 
   .feature-icon {
     width: 50px;
     height: 50px;
     font-size: 1.25rem;
+    flex-shrink: 0;
   }
 
   .feature-content h5 {
@@ -758,13 +790,31 @@
     font-size: 0.875rem;
   }
 
+  .why-fintech-image {
+    overflow: hidden;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .why-fintech-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: hidden;
+  }
+
   .overlay-stats {
     flex-direction: column;
     gap: 1rem;
   }
 
+  .stat-box h3 {
+    font-size: 1.75rem;
+  }
+
   .job-listings-section {
     padding: 60px 0;
+    overflow: hidden;
   }
 
   .section-title {
@@ -787,10 +837,12 @@
 
   .job-cards-container {
     gap: 1.5rem;
+    overflow: hidden;
   }
 
   .job-card {
     padding: 1.5rem;
+    overflow: hidden;
   }
 
   .job-icon {
@@ -837,10 +889,12 @@
 
   .career-cta-section {
     padding: 60px 0 80px;
+    overflow: hidden;
   }
 
   .career-cta-card {
     padding: 2rem;
+    overflow: hidden;
   }
 
   .cta-title {
@@ -849,5 +903,126 @@
 
   .cta-description {
     font-size: 1rem;
+  }
+
+  .cta-btn {
+    width: 100%;
+  }
+
+  .row {
+    overflow: hidden;
+  }
+
+  .container {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 575px) {
+  .career-hero {
+    padding: 150px 0 40px;
+    overflow: hidden;
+  }
+
+  .career-hero-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .career-hero-description {
+    font-size: 0.9375rem;
+  }
+
+  .why-fintech-section {
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .why-fintech-text p {
+    font-size: 0.9375rem;
+  }
+
+  .why-fintech-features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.125rem;
+  }
+
+  .feature-content h5 {
+    font-size: 0.9375rem;
+  }
+
+  .feature-content p {
+    font-size: 0.8125rem;
+  }
+
+  .job-listings-section {
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .filter-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .job-card {
+    padding: 1.25rem;
+  }
+
+  .job-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+  .job-title {
+    font-size: 1.125rem;
+  }
+
+  .job-description {
+    font-size: 0.8125rem;
+  }
+
+  .btn-apply {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+
+  .career-cta-section {
+    padding: 50px 0 60px;
+    overflow: hidden;
+  }
+
+  .career-cta-card {
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+
+  .cta-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta-description {
+    font-size: 0.9375rem;
+  }
+
+  .cta-btn {
+    padding: 0.75rem 2rem;
+    font-size: 0.875rem;
   }
 }

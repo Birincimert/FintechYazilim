@@ -7,6 +7,7 @@ using FintechYazilim.Middleware;
 using FintechYazilim.HealthChecks;
 using System.Threading.RateLimiting;
 using Serilog;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,20 @@ builder.Host.UseSerilog();
 
 // Add services
 builder.Services.AddControllersWithViews();
+
+// Configure routing options - CASE INSENSITIVE
+builder.Services.Configure<RouteOptions>(options =>
+{
+    options.LowercaseUrls = true;
+    options.LowercaseQueryStrings = false;
+    options.AppendTrailingSlash = false;
+});
+
+// Add Localization
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddMvc()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
 
 // Add HttpContextAccessor for session service
 builder.Services.AddHttpContextAccessor();
@@ -52,11 +67,13 @@ builder.Services.AddSingleton<IPasswordValidator, PasswordValidator>();
 builder.Services.AddScoped<IDataRepository<ProductsData>, JsonDataRepository<ProductsData>>();
 builder.Services.AddScoped<IDataRepository<BlogsData>, JsonDataRepository<BlogsData>>();
 builder.Services.AddScoped<IDataRepository<JobsData>, JsonDataRepository<JobsData>>();
+builder.Services.AddScoped<IDataRepository<ProductCategoriesData>, JsonDataRepository<ProductCategoriesData>>();
 
 // Register business services (Scoped - per request)
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IBlogService, BlogService>();
 builder.Services.AddScoped<IJobService, JobService>();
+builder.Services.AddScoped<IProductCategoryService, ProductCategoryService>();
 
 // Register admin services (Scoped - per request)
 builder.Services.AddScoped<IAdminAuthService, AdminAuthService>();
@@ -255,6 +272,20 @@ else
 // Custom 404 handler
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
+// Add request logging middleware
+app.Use(async (context, next) =>
+{
+    var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+    var path = context.Request.Path.ToString();
+    var method = context.Request.Method;
+    
+    logger.LogInformation("📨 Request: {Method} {Path}", method, path);
+    
+    await next();
+    
+    logger.LogInformation("📤 Response: {StatusCode} {Path}", context.Response.StatusCode, path);
+});
+
 app.UseHttpsRedirection();
 
 // Response Compression
@@ -273,6 +304,9 @@ app.UseCors("AllowedOrigins");
 
 // ⚠️ RATE LIMITER - ROUTING'DEN SONRA AMA ENDPOINTS'TEN ÖNCE!
 app.UseRateLimiter();
+
+// Localization Middleware
+// app.UseMiddleware<LocalizationMiddleware>();
 
 app.UseSession();
 app.UseAuthorization();
@@ -319,31 +353,93 @@ app.MapHealthChecks("/health");
 app.MapHealthChecks("/health/ready");
 app.MapHealthChecks("/health/live");
 
+// Configure Localization
+var supportedCultures = new[] { "tr-TR", "en-US" };
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture("tr-TR")
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+app.UseRequestLocalization(localizationOptions);
+
 // API Routes WITH Rate Limiting (API)
 app.MapControllers().RequireRateLimiting("api");
 
-// Routes WITH Rate Limiting
+// ===== ÖNCE SPESİFİK ROUTE'LAR (ÖNEM SIRASI!) =====
+
+// 1. Error route
 app.MapControllerRoute(
     name: "error",
     pattern: "Error/{statusCode}",
     defaults: new { controller = "Home", action = "ErrorWithStatusCode" });
 
+// 2. CATEGORY ROUTE - EN ÖNEMLİ! (Default'tan önce gelmeli)
+app.MapControllerRoute(
+    name: "product-category",
+    pattern: "kategori/{slug}",
+    defaults: new { controller = "Home", action = "ProductCategory" })
+    .RequireRateLimiting("fixed");
+
+// NEW: Culture prefix'li category route'lar (navbar language toggle /en ya da /tr prefix'i basıyor)
+app.MapControllerRoute(
+    name: "product-category-en",
+    pattern: "en/kategori/{slug}",
+    defaults: new { controller = "Home", action = "ProductCategory" })
+    .RequireRateLimiting("fixed");
+
+app.MapControllerRoute(
+    name: "product-category-tr",
+    pattern: "tr/kategori/{slug}",
+    defaults: new { controller = "Home", action = "ProductCategory" })
+    .RequireRateLimiting("fixed");
+
+// 3. Product detail route
 app.MapControllerRoute(
     name: "product-detail",
     pattern: "urunler/{slug}",
-    defaults: new { controller = "Home", action = "ProductDetail" })
+    defaults: new { controller = "Home", action = "ProductDetail", culture = "tr-TR" })
     .RequireRateLimiting("fixed");
 
+// 4. Blog detail route
 app.MapControllerRoute(
-    name: "admin",
-    pattern: "admin/{action=Dashboard}/{id?}",
-    defaults: new { controller = "Admin" })
+    name: "blog-detail",
+    pattern: "BlogDetail/{slug}",
+    defaults: new { controller = "Home", action = "BlogDetail", culture = "tr-TR" })
     .RequireRateLimiting("fixed");
 
+// 5. Admin routes
+app.MapControllerRoute(
+    name: "admin-area",
+    pattern: "admin/{action=Dashboard}",
+    defaults: new { controller = "Admin", culture = "tr-TR" })
+    .RequireRateLimiting("admin-login");
+
+// 6. Culture-based routes - EN route
+app.MapControllerRoute(
+    name: "default-en",
+    pattern: "en/{controller=Home}/{action=Index}/{id?}",
+    defaults: new { culture = "en-US" })
+    .RequireRateLimiting("fixed");
+
+// 7. Culture-based routes - TR route
+app.MapControllerRoute(
+    name: "default-tr",
+    pattern: "tr/{controller=Home}/{action=Index}/{id?}",
+    defaults: new { culture = "tr-TR" })
+    .RequireRateLimiting("fixed");
+
+// 8. DEFAULT ROUTE - EN SONDA! (Yoksa diğerlerini yakalıyor)
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}",
+    defaults: new { culture = "tr-TR" })
     .RequireRateLimiting("fixed");
+
+// app.MapControllerRoute(
+//     name: "default",
+//     pattern: "{controller=Home}/{action=Index}/{id?}",
+//     defaults: new { culture = "tr-TR" })
+//     .RequireRateLimiting("fixed");
 
 try
 {

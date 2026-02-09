@@ -7,6 +7,9 @@ public class Blog
     [JsonPropertyName("id")]
     public int Id { get; set; }
 
+    [JsonPropertyName("slug")]
+    public string Slug { get; set; } = string.Empty;
+
     [JsonPropertyName("title")]
     public string Title { get; set; } = string.Empty;
 

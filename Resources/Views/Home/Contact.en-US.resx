@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="PageTitle" xml:space="preserve">
+		<value>Contact</value>
+	</data>
+	<data name="HeroBadge" xml:space="preserve">
+		<value>CONTACT US</value>
+	</data>
+	<data name="HeroTitle" xml:space="preserve">
+		<value>Contact and Consultation</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>If you are interested in creating custom financial solutions with FinTech Yazılım, our expert team is here to help. Discuss your needs and learn how we can work together to create innovative and effective solutions with FinTech Yazılım. Request a consultation today to get started. Contact us now!</value>
+	</data>
+	<data name="EmailTitle" xml:space="preserve">
+		<value>Email Addresses</value>
+	</data>
+	<data name="PhoneTitle" xml:space="preserve">
+		<value>Phone</value>
+	</data>
+	<data name="LocationTitle" xml:space="preserve">
+		<value>Location</value>
+	</data>
+	<data name="LocationAddress" xml:space="preserve">
+		<value>Sakarya University T. Development Regions Manager Inc. Esentepe District, Akademiyolu Street, Building No:10 Block D Unit 105, Serdivan / Sakarya</value>
+	</data>
+	<data name="FormNameLabel" xml:space="preserve">
+		<value>Name</value>
+	</data>
+	<data name="FormNamePlaceholder" xml:space="preserve">
+		<value>Your Full Name</value>
+	</data>
+	<data name="FormEmailLabel" xml:space="preserve">
+		<value>Email</value>
+	</data>
+	<data name="FormEmailPlaceholder" xml:space="preserve">
+		<value>example@email.com</value>
+	</data>
+	<data name="FormSubjectLabel" xml:space="preserve">
+		<value>Subject</value>
+	</data>
+	<data name="FormSubjectPlaceholder" xml:space="preserve">
+		<value>Subject of your message</value>
+	</data>
+	<data name="FormMessageLabel" xml:space="preserve">
+		<value>Message</value>
+	</data>
+	<data name="FormMessagePlaceholder" xml:space="preserve">
+		<value>Write your message here...</value>
+	</data>
+	<data name="FormTermsLink" xml:space="preserve">
+		<value>Terms and Conditions</value>
+	</data>
+	<data name="FormTermsText" xml:space="preserve">
+		<value>I accept</value>
+	</data>
+	<data name="FormSubmitButton" xml:space="preserve">
+		<value>Contact Us</value>
+	</data>
+	<data name="FaqBadge" xml:space="preserve">
+		<value>FAQ</value>
+	</data>
+	<data name="FaqTitle" xml:space="preserve">
+		<value>Frequently Asked Questions</value>
+	</data>
+	<data name="FaqDescription" xml:space="preserve">
+		<value>Most common questions and answers about FinTech Yazılım services and products.</value>
+	</data>
+	<data name="Faq1Question" xml:space="preserve">
+		<value>What services does FinTech Yazılım provide?</value>
+	</data>
+	<data name="Faq1Answer" xml:space="preserve">
+		<value>FinTech Yazılım provides custom software development for the financial sector, trading platforms, back office solutions, mobile applications, algorithmic trading systems, and market-making applications. With 15+ years of experience, we provide the best service to our customers.</value>
+	</data>
+	<data name="Faq2Question" xml:space="preserve">
+		<value>What industries are your software solutions suitable for?</value>
+	</data>
+	<data name="Faq2Answer" xml:space="preserve">
+		<value>Our solutions are suitable for all financial institutions operating in the capital markets, primarily brokerage firms and banks. We provide customized solutions for firms trading in forex, cryptocurrencies, stocks, and derivatives markets.</value>
+	</data>
+	<data name="Faq3Question" xml:space="preserve">
+		<value>How reliable are your systems?</value>
+	</data>
+	<data name="Faq3Answer" xml:space="preserve">
+		<value>Our systems operate with 99.9% uptime guarantee. Our high-frequency, low-latency applications can execute transactions within microseconds. We have optimized at all levels (hardware, OS, software, network) and designed for best performance.</value>
+	</data>
+	<data name="Faq4Question" xml:space="preserve">
+		<value>How does support work?</value>
+	</data>
+	<data name="Faq4Answer" xml:space="preserve">
+		<value>We provide 24/7 technical support. Our expert team is ready to help with any questions or technical problems. You can contact us through email, phone, and live support channels.</value>
+	</data>
+	<data name="Faq5Question" xml:space="preserve">
+		<value>Can I request a customized solution?</value>
+	</data>
+	<data name="Faq5Answer" xml:space="preserve">
+		<value>Yes, each customer has different needs and we specialize in providing customized solutions. We can analyze your requirements and develop custom software solutions for you. Contact us for more details.</value>
+	</data>
+</root>
