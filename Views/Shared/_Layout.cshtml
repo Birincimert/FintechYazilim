@@ -10,7 +10,7 @@
 <html lang="@htmlLang" data-theme="light">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no" />
     <title>@ViewData["Title"] | FinTech</title>
     <link rel="apple-touch-icon" sizes="180x180" href="~/favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/favicon/favicon-32x32.png" />
@@ -335,5 +335,34 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    
+    <!-- Force viewport check after all scripts load -->
+    <script>
+        (function() {
+            // One final check after everything loads
+            window.addEventListener('load', function() {
+                const body = document.body;
+                const html = document.documentElement;
+                
+                // Remove any sidebar classes
+                if (body.classList.contains('mobile-sidebar-open')) {
+                    body.classList.remove('mobile-sidebar-open');
+                }
+                
+                // Force reset styles
+                body.style.cssText = '';
+                html.style.cssText = '';
+                
+                // Ensure viewport
+                const viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        })();
+    </script>
 </body>
 </html>

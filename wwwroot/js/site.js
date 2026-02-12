@@ -3,6 +3,168 @@
 
 // Write your JavaScript code.
 
+/* ========================================
+   IMMEDIATE VIEWPORT & BODY FIX (BEFORE ANYTHING ELSE)
+   ======================================== */
+
+// Run IMMEDIATELY - even before DOM loads
+(function() {
+    const body = document.body || document.querySelector('body');
+    const html = document.documentElement;
+    
+    if (body) {
+        body.className = body.className.replace(/mobile-sidebar-open/g, '').trim();
+        body.style.cssText = '';
+    }
+    
+    if (html) {
+        html.style.cssText = '';
+    }
+    
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+    }
+})();
+
+/* ========================================
+   GLOBAL LINK HANDLER - TÜM LINKLERE UYGULA
+   ======================================== */
+
+// Sayfa yüklendiğinde tüm linkleri yakala
+document.addEventListener('DOMContentLoaded', function() {
+    // Tüm <a> linklerini seç (sidebar hariç - onlar zaten ele alınıyor)
+    const allLinks = document.querySelectorAll('a[href]:not(.mobile-nav-link):not(.mobile-product-item):not(.mobile-category-toggle)');
+    
+    allLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        
+        // Anchor link veya external link değilse
+        if (href && href !== '#' && !href.startsWith('#') && !href.startsWith('http') && !href.startsWith('mailto') && !href.startsWith('tel')) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                
+                // Force immediate cleanup
+                const body = document.body;
+                const html = document.documentElement;
+                
+                // Remove sidebar classes
+                body.classList.remove('mobile-sidebar-open');
+                
+                // Force reset styles
+                body.style.cssText = '';
+                html.style.cssText = '';
+                
+                // Force viewport reset
+                const viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+                }
+                
+                // Navigate with replace
+                window.location.replace(href);
+            });
+        }
+    });
+});
+
+/* ========================================
+   VIEWPORT & BODY RESET ON PAGE LOAD/UNLOAD
+   ======================================== */
+
+// Store scroll position before sidebar opens
+let scrollPositionBeforeSidebar = 0;
+
+// Force reset body/html on every page load
+function resetViewportAndBody() {
+    const body = document.body;
+    const html = document.documentElement;
+    
+    // Remove any mobile sidebar classes
+    body.classList.remove('mobile-sidebar-open');
+    
+    // Force reset all position/overflow styles
+    body.style.cssText = '';
+    html.style.cssText = '';
+    
+    // Ensure sidebar is closed
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const mobileToggle = document.getElementById('mobileToggle');
+    
+    if (mobileSidebar) {
+        mobileSidebar.classList.remove('open');
+    }
+    
+    if (mobileToggle) {
+        mobileToggle.classList.remove('active');
+    }
+    
+    // Force viewport reset
+    let viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+    }
+    
+    // Clear stored scroll position
+    scrollPositionBeforeSidebar = 0;
+}
+
+// Run immediately when script loads
+resetViewportAndBody();
+
+// Run when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', resetViewportAndBody);
+} else {
+    resetViewportAndBody();
+}
+
+// Run before page unload (before navigation)
+window.addEventListener('beforeunload', function() {
+    resetViewportAndBody();
+});
+
+// Run when page becomes visible (tab switch, back button)
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        resetViewportAndBody();
+    }
+});
+
+// Run on page show (back/forward cache)
+window.addEventListener('pageshow', function(event) {
+    // Force reset on every page show
+    resetViewportAndBody();
+    
+    // Ensure body is scrollable
+    body.style.cssText = '';
+    document.documentElement.style.cssText = '';
+    
+    // If coming from cache, force scroll to top
+    if (event.persisted) {
+        window.scrollTo(0, 0);
+    }
+});
+
+// Also check on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Force reset on DOM load
+    resetViewportAndBody();
+    
+    // Ensure body is scrollable
+    body.style.cssText = '';
+    document.documentElement.style.cssText = '';
+    
+    // Scroll to top
+    window.scrollTo(0, 0);
+});
+
+/* ========================================
+   NAVBAR SCROLL BEHAVIOR
+   ======================================== */
+
 // Navbar scroll behavior
 let lastScrollTop = 0;
 const navbar = document.getElementById('mainNavbar');
@@ -75,6 +237,25 @@ if (languageToggle) {
     
     languageToggle.addEventListener('click', function(e) {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        
+        // Close sidebar if open before language change
+        if (mobileSidebar && mobileSidebar.classList.contains('open')) {
+            mobileSidebar.classList.remove('open');
+            if (mobileToggle) mobileToggle.classList.remove('active');
+            body.classList.remove('mobile-sidebar-open');
+        }
+        
+        // Force immediate cleanup
+        body.style.cssText = '';
+        document.documentElement.style.cssText = '';
+        
+        // Force viewport reset
+        const viewport = document.querySelector('meta[name="viewport"]');
+        if (viewport) {
+            viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+        }
         
         // Determine new language
         const newLang = langCode.textContent === 'TR' ? 'en' : 'tr';
@@ -96,12 +277,11 @@ if (languageToggle) {
             cleanPath = '/' + cleanPath;
         }
         
-        // If going to default (TR), don't add prefix
+        // Navigate immediately with replace
         if (newLang === 'tr') {
-            window.location.href = cleanPath + window.location.search;
+            window.location.replace(cleanPath + window.location.search);
         } else {
-            // Add EN prefix
-            window.location.href = '/' + newLang + cleanPath + window.location.search;
+            window.location.replace('/' + newLang + cleanPath + window.location.search);
         }
     });
     
@@ -136,9 +316,19 @@ let categoryClickTimeout;
 if (mobileToggle) {
     mobileToggle.addEventListener('click', function(e) {
         e.preventDefault();
+        
+        // Store current scroll position before opening sidebar
+        scrollPositionBeforeSidebar = window.pageYOffset || document.documentElement.scrollTop;
+        
         mobileSidebar.classList.add('open');
         mobileToggle.classList.add('active');
         body.classList.add('mobile-sidebar-open');
+        
+        // Apply fixed positioning with current scroll offset
+        body.style.top = `-${scrollPositionBeforeSidebar}px`;
+        body.style.position = 'fixed';
+        body.style.width = '100%';
+        body.style.overflow = 'hidden';
     });
 }
 
@@ -159,22 +349,26 @@ mobileSidebar.addEventListener('click', function(e) {
 
 // Close sidebar function - FIX: Ensure body scroll is restored
 function closeMobileSidebar() {
+    // Get the stored scroll position
+    const scrollY = scrollPositionBeforeSidebar;
+    
     // Remove classes
     mobileSidebar.classList.remove('open');
     if (mobileToggle) mobileToggle.classList.remove('active');
     body.classList.remove('mobile-sidebar-open');
     
-    // Extra safety: restore scroll and position immediately
-    body.style.overflow = 'auto';
-    body.style.position = 'static';
-    body.style.width = 'auto';
-    body.style.height = 'auto';
-    document.documentElement.style.overflow = 'auto';
-    document.documentElement.style.position = 'static';
+    // Force reset all inline styles
+    body.style.cssText = '';
+    document.documentElement.style.cssText = '';
     
-    // Force scroll position sync
-    let scrollPosition = window.pageYOffset;
-    window.scrollTo(0, scrollPosition);
+    // Restore scroll position immediately
+    window.scrollTo(0, scrollY);
+    
+    // Ensure viewport is correct
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+    }
 }
 
 // Clean up sidebar state on page load
@@ -182,13 +376,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Remove any leftover sidebar-open class from previous navigation
     body.classList.remove('mobile-sidebar-open');
     
-    // Ensure scroll is restored
-    body.style.overflow = 'auto';
-    body.style.position = 'static';
-    body.style.width = 'auto';
-    body.style.height = 'auto';
-    document.documentElement.style.overflow = 'auto';
-    document.documentElement.style.position = 'static';
+    // Ensure scroll is restored - use empty string to reset
+    body.style.cssText = '';
+    document.documentElement.style.cssText = '';
+    
+    // Reset viewport
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+    }
 });
 
 // Close sidebar when clicking a navigation link
@@ -199,12 +395,29 @@ mobileNavLinks.forEach(link => {
         const href = this.getAttribute('href');
         if (href && href !== '#') {
             e.preventDefault();
-            // Close sidebar immediately before navigation
-            closeMobileSidebar();
-            // Delay to ensure CSS is applied before navigation
-            setTimeout(() => {
-                window.location.href = href;
-            }, 150);
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            
+            // Force immediate cleanup
+            const scrollY = scrollPositionBeforeSidebar;
+            
+            // Remove sidebar classes immediately
+            mobileSidebar.classList.remove('open');
+            if (mobileToggle) mobileToggle.classList.remove('active');
+            body.classList.remove('mobile-sidebar-open');
+            
+            // Force reset all inline styles
+            body.style.cssText = '';
+            document.documentElement.style.cssText = '';
+            
+            // Force viewport reset
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (viewport) {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+            }
+            
+            // Navigate immediately - browser will handle the cleanup
+            window.location.replace(href);
         }
     });
 });
@@ -217,11 +430,29 @@ document.addEventListener('click', function(e) {
         const href = productItem.getAttribute('href');
         if (href && href !== '#') {
             e.preventDefault();
-            closeMobileSidebar();
-            // Delay to ensure CSS is applied before navigation
-            setTimeout(() => {
-                window.location.href = href;
-            }, 150);
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            
+            // Force immediate cleanup
+            const scrollY = scrollPositionBeforeSidebar;
+            
+            // Remove sidebar classes immediately
+            mobileSidebar.classList.remove('open');
+            if (mobileToggle) mobileToggle.classList.remove('active');
+            body.classList.remove('mobile-sidebar-open');
+            
+            // Force reset all inline styles
+            body.style.cssText = '';
+            document.documentElement.style.cssText = '';
+            
+            // Force viewport reset
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (viewport) {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+            }
+            
+            // Navigate immediately
+            window.location.replace(href);
         }
     }
 }, true);
@@ -265,7 +496,7 @@ function initMobileProductsAccordion() {
         toggle.className = 'mobile-category-toggle';
         toggle.type = 'button';
         toggle.innerHTML = `
-            <i class="${categoryIcon}"></i>
+
             <span class="category-toggle-title">${categoryTitle}</span>
             <span class="toggle-icon">
                 <i class="fas fa-chevron-down"></i>
@@ -1247,14 +1478,64 @@ if (navbarBrand) {
         // Close sidebar if open
         if (mobileSidebar && mobileSidebar.classList.contains('open')) {
             e.preventDefault();
-            closeMobileSidebar();
-            // Delay before navigation
-            setTimeout(() => {
-                const href = this.getAttribute('href');
-                if (href) {
-                    window.location.href = href;
-                }
-            }, 150);
+            e.stopPropagation();
+            
+            // Force immediate cleanup
+            mobileSidebar.classList.remove('open');
+            if (mobileToggle) mobileToggle.classList.remove('active');
+            body.classList.remove('mobile-sidebar-open');
+            
+            // Force reset all inline styles
+            body.style.cssText = '';
+            document.documentElement.style.cssText = '';
+            
+            // Force viewport reset
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (viewport) {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no');
+            }
+            
+            // Navigate immediately
+            const href = this.getAttribute('href');
+            if (href) {
+                window.location.replace(href);
+            }
         }
     });
 }
+
+// Add extra safety: Monitor viewport changes and fix if needed
+let viewportCheckInterval = null;
+
+function startViewportMonitoring() {
+    if (viewportCheckInterval) return;
+    
+    viewportCheckInterval = setInterval(() => {
+        const viewport = document.querySelector('meta[name="viewport"]');
+        const currentContent = viewport ? viewport.getAttribute('content') : '';
+        const expectedContent = 'width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no';
+        
+        // If viewport is wrong and sidebar is not open, fix it
+        if (currentContent !== expectedContent && !body.classList.contains('mobile-sidebar-open')) {
+            viewport.setAttribute('content', expectedContent);
+            
+            // Also ensure body is not stuck in fixed position
+            if (body.style.position === 'fixed' || body.style.overflow === 'hidden') {
+                resetViewportAndBody();
+            }
+        }
+    }, 1000);
+}
+
+// Start monitoring after page load
+window.addEventListener('load', () => {
+    setTimeout(startViewportMonitoring, 2000);
+});
+
+// Stop monitoring when page unloads
+window.addEventListener('beforeunload', () => {
+    if (viewportCheckInterval) {
+        clearInterval(viewportCheckInterval);
+        viewportCheckInterval = null;
+    }
+});

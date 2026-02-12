@@ -66,6 +66,10 @@
 html {
   font-size: 14px;
   scroll-behavior: smooth;
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  position: relative !important;
 }
 
 @media (min-width: 768px) {
@@ -79,7 +83,19 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  position: relative !important;
+}
+
+/* Force body reset when not in sidebar mode */
+body:not(.mobile-sidebar-open) {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
 }
 
 /* ========================================
