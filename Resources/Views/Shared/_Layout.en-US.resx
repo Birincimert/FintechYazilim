@@ -1,138 +1,243 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-	<resheader name="resmimetype">
-		<value>text/microsoft-resx</value>
-	</resheader>
-	<resheader name="version">
-		<value>2.0</value>
-	</resheader>
-	<resheader name="reader">
-		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-	</resheader>
-	<resheader name="writer">
-		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-	</resheader>
-	<data name="NavProducts" xml:space="preserve">
-		<value>Products</value>
-	</data>
-	<data name="NavAbout" xml:space="preserve">
-		<value>About Us</value>
-	</data>
-	<data name="NavBlog" xml:space="preserve">
-		<value>Blog</value>
-	</data>
-	<data name="NavContact" xml:space="preserve">
-		<value>Contact</value>
-	</data>
-	<data name="NavCareer" xml:space="preserve">
-		<value>Careers</value>
-	</data>
-	<data name="CategoryHftTitle" xml:space="preserve">
-		<value>HFT (High Frequency Financial Trading)</value>
-	</data>
-	<data name="CategoryHftDescription" xml:space="preserve">
-		<value>Stand out in the digital finance world with our innovative financial technology solutions!</value>
-	</data>
-	<data name="CategoryRegtechTitle" xml:space="preserve">
-		<value>Our Regtech Applications</value>
-	</data>
-	<data name="CategoryRegtechDescription" xml:space="preserve">
-		<value>Discover smart regulatory technologies that digitalize your compliance processes!</value>
-	</data>
-	<data name="CategoryOtherTitle" xml:space="preserve">
-		<value>Our Other Applications</value>
-	</data>
-	<data name="CategoryOtherDescription" xml:space="preserve">
-		<value>Discover our innovative software solutions tailored to different needs!</value>
-	</data>
-	<data name="ProductPiyasaYapicilik" xml:space="preserve">
-		<value>Market Making</value>
-	</data>
-	<data name="ProductArbitraj" xml:space="preserve">
-		<value>Arbitrage</value>
-	</data>
-	<data name="ProductBorsaYatirimFonu" xml:space="preserve">
-		<value>Exchange Traded Fund</value>
-	</data>
-	<data name="ProductGelistmisIslemAlgoritmalari" xml:space="preserve">
-		<value>Advanced Trading Algorithms</value>
-	</data>
-	<data name="ProductApiGateway" xml:space="preserve">
-		<value>API Gateway &amp; Connection Solutions</value>
-	</data>
-	<data name="ProductKyc" xml:space="preserve">
-		<value>KYC Application</value>
-	</data>
-	<data name="ProductRiskYonetim" xml:space="preserve">
-		<value>Risk Management System</value>
-	</data>
-	<data name="ProductUyumlulukIzleme" xml:space="preserve">
-		<value>Compliance Monitoring Platform</value>
-	</data>
-	<data name="ProductSgkTesvik" xml:space="preserve">
-		<value>SGK Incentive</value>
-	</data>
-	<data name="ProductGuvenlikCozumleri" xml:space="preserve">
-		<value>Security Solutions</value>
-	</data>
-	<data name="ProductOzelYazilim" xml:space="preserve">
-		<value>Custom Software Development</value>
-	</data>
-	<data name="FooterContactTitle" xml:space="preserve">
-		<value>Contact</value>
-	</data>
-	<data name="FooterAddress" xml:space="preserve">
-		<value>Sakarya Üniversitesi Teknoloji Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</value>
-	</data>
-	<data name="FooterProductsTitle" xml:space="preserve">
-		<value>Key Products</value>
-	</data>
-	<data name="FooterProductTradingPlatform" xml:space="preserve">
-		<value>Trading Platform</value>
-	</data>
-	<data name="FooterProductBackOffice" xml:space="preserve">
-		<value>Back Office Software</value>
-	</data>
-	<data name="FooterProductMobileTrading" xml:space="preserve">
-		<value>Mobile Trading App</value>
-	</data>
-	<data name="FooterProductAlgorithmicTrading" xml:space="preserve">
-		<value>Algorithmic Trading</value>
-	</data>
-	<data name="FooterProductMarketMaker" xml:space="preserve">
-		<value>Market Maker Solutions</value>
-	</data>
-	<data name="FooterSiteMapTitle" xml:space="preserve">
-		<value>Sitemap</value>
-	</data>
-	<data name="FooterHome" xml:space="preserve">
-		<value>Home</value>
-	</data>
-	<data name="FooterProducts" xml:space="preserve">
-		<value>Products</value>
-	</data>
-	<data name="FooterAbout" xml:space="preserve">
-		<value>About Us</value>
-	</data>
-	<data name="FooterBlog" xml:space="preserve">
-		<value>Blog</value>
-	</data>
-	<data name="FooterContact" xml:space="preserve">
-		<value>Contact</value>
-	</data>
-	<data name="FooterCareer" xml:space="preserve">
-		<value>Careers</value>
-	</data>
-	<data name="FooterCopyright" xml:space="preserve">
-		<value>&amp;copy; 2026 &lt;strong&gt;FinTech Yazılım&lt;/strong&gt;. All rights reserved.</value>
-	</data>
-	<data name="FooterPrivacyPolicy" xml:space="preserve">
-		<value>Privacy Policy</value>
-	</data>
-	<data name="FooterTerms" xml:space="preserve">
-		<value>Terms of Use</value>
-	</data>
-	<data name="FooterKvkk" xml:space="preserve">
-		<value>KVKK</value>
-	</data>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NavProducts" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="NavBlog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="NavCareer" xml:space="preserve">
+    <value>Careers</value>
+  </data>
+  <data name="CategoryHftTitle" xml:space="preserve">
+    <value>HFT (High Frequency Financial Trading)</value>
+  </data>
+  <data name="CategoryHftDescription" xml:space="preserve">
+    <value>Stand out in the digital finance world with our innovative financial technology solutions!</value>
+  </data>
+  <data name="CategoryRegtechTitle" xml:space="preserve">
+    <value>Our Regtech Applications</value>
+  </data>
+  <data name="CategoryRegtechDescription" xml:space="preserve">
+    <value>Discover smart regulatory technologies that digitalize your compliance processes!</value>
+  </data>
+  <data name="CategoryOtherTitle" xml:space="preserve">
+    <value>Our Other Applications</value>
+  </data>
+  <data name="CategoryOtherDescription" xml:space="preserve">
+    <value>Discover our innovative software solutions tailored to different needs!</value>
+  </data>
+  <data name="ProductPiyasaYapicilik" xml:space="preserve">
+    <value>Market Making</value>
+  </data>
+  <data name="ProductArbitraj" xml:space="preserve">
+    <value>Arbitrage</value>
+  </data>
+  <data name="ProductBorsaYatirimFonu" xml:space="preserve">
+    <value>Exchange Traded Fund</value>
+  </data>
+  <data name="ProductGelistmisIslemAlgoritmalari" xml:space="preserve">
+    <value>Advanced Trading Algorithms</value>
+  </data>
+  <data name="ProductApiGateway" xml:space="preserve">
+    <value>API Gateway &amp; Connection Solutions</value>
+  </data>
+  <data name="ProductKyc" xml:space="preserve">
+    <value>KYC Application</value>
+  </data>
+  <data name="ProductRiskYonetim" xml:space="preserve">
+    <value>Risk Management System</value>
+  </data>
+  <data name="ProductUyumlulukIzleme" xml:space="preserve">
+    <value>Compliance Monitoring Platform</value>
+  </data>
+  <data name="ProductSgkTesvik" xml:space="preserve">
+    <value>SGK Incentive</value>
+  </data>
+  <data name="ProductGuvenlikCozumleri" xml:space="preserve">
+    <value>Security Solutions</value>
+  </data>
+  <data name="ProductOzelYazilim" xml:space="preserve">
+    <value>Custom Software Development</value>
+  </data>
+  <data name="FooterContactTitle" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="FooterAddress" xml:space="preserve">
+    <value>Sakarya Üniversitesi Teknoloji Geliştirme Bölgeleri Yönetici A.Ş. Esentepe Mah. Akademiyolu Sok. Bina No:10 D Blok 105, Serdivan / Sakarya</value>
+  </data>
+  <data name="FooterProductsTitle" xml:space="preserve">
+    <value>Key Products</value>
+  </data>
+  <data name="FooterProductTradingPlatform" xml:space="preserve">
+    <value>Trading Platform</value>
+  </data>
+  <data name="FooterProductBackOffice" xml:space="preserve">
+    <value>Back Office Software</value>
+  </data>
+  <data name="FooterProductMobileTrading" xml:space="preserve">
+    <value>Mobile Trading App</value>
+  </data>
+  <data name="FooterProductAlgorithmicTrading" xml:space="preserve">
+    <value>Algorithmic Trading</value>
+  </data>
+  <data name="FooterProductMarketMaker" xml:space="preserve">
+    <value>Market Maker Solutions</value>
+  </data>
+  <data name="FooterSiteMapTitle" xml:space="preserve">
+    <value>Sitemap</value>
+  </data>
+  <data name="FooterHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="FooterProducts" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="FooterAbout" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="FooterBlog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="FooterContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="FooterCareer" xml:space="preserve">
+    <value>Careers</value>
+  </data>
+  <data name="FooterCopyright" xml:space="preserve">
+    <value>{0} &lt;strong&gt;FinTech Software&lt;/strong&gt;. All rights reserved.</value>
+  </data>
+  <data name="FooterPrivacyPolicy" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="FooterTerms" xml:space="preserve">
+    <value>Terms of Use</value>
+  </data>
+  <data name="FooterKvkk" xml:space="preserve">
+    <value>KVKK</value>
+  </data>
 </root>

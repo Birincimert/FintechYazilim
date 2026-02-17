@@ -307,8 +307,8 @@
             <div class="footer-bottom">
                 <div class="row align-items-center">
                     <div class="col-md-6 text-center text-md-start">
-                        <p class="copyright-text" data-copyright="@Localizer["FooterCopyright"]">
-                            @Html.Raw(Localizer["FooterCopyright"])
+                        <p class="copyright-text">
+                            @Html.Raw(string.Format(Localizer["FooterCopyright"].Value, DateTime.Now.Year))
                         </p>
                     </div>
                     <div class="col-md-6 text-center text-md-end">

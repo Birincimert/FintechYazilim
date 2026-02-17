@@ -35,7 +35,7 @@
             <div class="products-list" data-products="@category.Slug" @(category == Model.OrderBy(c => c.SortOrder).First() ? "" : "style=\"display: none;\"")>
                 @if (category.Products != null && category.Products.Any())
                 {
-                    @foreach (var product in category.Products.Take(5))
+                    @foreach (var product in category.Products.Take(10))
                     {
                         var heroImage = product.Images.Any() ? product.Images[0] : "/images/placeholder.jpg";
                         <a href="@Url.RouteUrl("product-detail", new { slug = product.Slug })" class="product-item">
