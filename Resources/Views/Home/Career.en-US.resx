@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<!-- Hero Section -->
+	<data name="HeroTitle" xml:space="preserve">
+		<value>Career Opportunities</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>Let's shape the future of financial technologies together</value>
+	</data>
+	<!-- Why FinTech Section -->
+	<data name="WhyFintechTitle" xml:space="preserve">
+		<value>Why FinTech?</value>
+	</data>
+	<data name="WhyFintechPara1" xml:space="preserve">
+		<value>As FinTech Software, we are a leading company in the field of financial technologies, developing innovative solutions. Our team consists of passionate professionals who are constantly evolving and learning.</value>
+	</data>
+	<data name="WhyFintechPara2" xml:space="preserve">
+		<value>We offer our employees the opportunity to work with the best technologies, value their personal and professional development, and provide a creative and free working environment. Together with you, we want to lead the digital transformation of the financial sector.</value>
+	</data>
+	<!-- Feature Items -->
+	<data name="FeatureInnovativeTitle" xml:space="preserve">
+		<value>Innovative Projects</value>
+	</data>
+	<data name="FeatureInnovativeDescription" xml:space="preserve">
+		<value>Work with the latest technologies</value>
+	</data>
+	<data name="FeatureTeamTitle" xml:space="preserve">
+		<value>Strong Team</value>
+	</data>
+	<data name="FeatureTeamDescription" xml:space="preserve">
+		<value>Grow with expert colleagues</value>
+	</data>
+	<data name="FeatureCareerTitle" xml:space="preserve">
+		<value>Career Development</value>
+	</data>
+	<data name="FeatureCareerDescription" xml:space="preserve">
+		<value>Continuous learning and growth opportunities</value>
+	</data>
+	<data name="FeatureBalanceTitle" xml:space="preserve">
+		<value>Work-Life Balance</value>
+	</data>
+	<data name="FeatureBalanceDescription" xml:space="preserve">
+		<value>Flexible working hours and hybrid model</value>
+	</data>
+	<!-- Job Listings Section -->
+	<data name="JobListingsTitle" xml:space="preserve">
+		<value>Job Openings</value>
+	</data>
+	<data name="JobListingsSubtitle" xml:space="preserve">
+		<value>Explore our open positions to join our team</value>
+	</data>
+	<!-- Filter Tabs -->
+	<data name="FilterAll" xml:space="preserve">
+		<value>All</value>
+	</data>
+	<data name="FilterBackend" xml:space="preserve">
+		<value>Backend Developer</value>
+	</data>
+	<data name="FilterFrontend" xml:space="preserve">
+		<value>Frontend Developer</value>
+	</data>
+	<!-- Job Badges -->
+	<data name="JobBadgeFullTime" xml:space="preserve">
+		<value>Full-Time</value>
+	</data>
+	<!-- CTA Section -->
+	<data name="CtaTitle" xml:space="preserve">
+		<value>Didn't Find the Position You're Looking For?</value>
+	</data>
+	<data name="CtaDescription" xml:space="preserve">
+		<value>Even if you don't see an open position, we are always looking for talented people. Contact us and we'll reach out to you when an opportunity arises.</value>
+	</data>
+	<data name="CtaButton" xml:space="preserve">
+		<value>Contact Us</value>
+	</data>
+	<!-- Job Meta -->
+	<data name="JobLocation" xml:space="preserve">
+		<value>Turkey, Sakarya</value>
+	</data>
+	<data name="JobType" xml:space="preserve">
+		<value>Full-Time</value>
+	</data>
+</root>

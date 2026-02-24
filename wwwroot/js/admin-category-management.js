@@ -3,9 +3,59 @@
 let categories = [];
 let currentCategoryId = null;
 let deleteTargetId = null;
+let categorySortable = null; // Sortable instance for drag-and-drop ordering
+
+// Initialize Summernote editor for category description
+function initializeCategoryDescriptionEditor() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#categoryDescription').summernote({
+            height: 320,
+            placeholder: 'Detaylı kategori açıklaması yazın...',
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'clear', 'strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture']],
+                ['view', ['codeview', 'help']]
+            ]
+        });
+        console.log('✅ Summernote initialized for category description');
+    } else {
+        console.warn('⚠️ Summernote not available, using regular textarea');
+    }
+}
+
+// Get category description content from editor
+function getCategoryDescriptionContent() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        return $('#categoryDescription').summernote('code');
+    }
+    return document.getElementById('categoryDescription').value;
+}
+
+// Set category description content in editor
+function setCategoryDescriptionContent(value) {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#categoryDescription').summernote('code', value || '');
+    } else {
+        document.getElementById('categoryDescription').value = value || '';
+    }
+}
+
+// Clear category description editor
+function clearCategoryDescriptionEditor() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#categoryDescription').summernote('code', '');
+    } else {
+        document.getElementById('categoryDescription').value = '';
+    }
+}
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
+    initializeCategoryDescriptionEditor();
     initializeCategoryManagement();
 });
 
@@ -56,8 +106,51 @@ function setupEventListeners() {
         }
     });
 
+    // Icon selector change event
+    const iconSelector = document.getElementById('categoryNavbarIcon');
+    if (iconSelector) {
+        iconSelector.addEventListener('change', function(e) {
+            console.log('Category icon selected:', e.target.value);
+            updateCategoryIconPreview(e.target.value);
+        });
+    }
+
     // Add feature button
     document.getElementById('addFeatureBtn')?.addEventListener('click', addFeatureField);
+}
+
+// Update category icon preview
+function updateCategoryIconPreview(iconName) {
+    const preview = document.getElementById('categoryIconPreview');
+    if (!preview) {
+        console.warn('Category icon preview element not found');
+        return;
+    }
+
+    const previewIcon = preview.querySelector('.preview-icon');
+
+    if (!iconName) {
+        previewIcon.innerHTML = '<p>Seçim yapın</p>';
+        previewIcon.classList.remove('active');
+        return;
+    }
+
+    const iconSvgPath = `/icons/phosphor/${iconName}.svg`;
+
+    fetch(iconSvgPath)
+        .then(response => {
+            if (!response.ok) throw new Error('Icon not found');
+            return response.text();
+        })
+        .then(svg => {
+            previewIcon.innerHTML = svg;
+            previewIcon.classList.add('active');
+            console.log('✅ Category icon preview updated:', iconName);
+        })
+        .catch(error => {
+            previewIcon.innerHTML = `<p>❌ Hata</p>`;
+            console.error('❌ Category icon load error:', iconName, error);
+        });
 }
 
 // Add feature field dynamically
@@ -147,7 +240,9 @@ function renderCategories(filteredCategories = null) {
     container.innerHTML = categoriesToRender.map(category => `
         <div class="category-item" data-id="${category.id}">
             <div class="category-icon-badge">
-                <i class="${category.icon}"></i>
+                ${category.navbarIconName
+                    ? `<img src="/icons/phosphor/${category.navbarIconName}.svg" alt="${category.title} icon" class="category-icon-image">`
+                    : `<i class="${category.icon || 'fas fa-folder'}"></i>`}
             </div>
             <div class="category-info">
                 <h3 class="category-title">${category.title}</h3>
@@ -180,6 +275,75 @@ function renderCategories(filteredCategories = null) {
             </div>
         </div>
     `).join('');
+
+    // Only enable drag-and-drop reordering when not filtered
+    if (!filteredCategories) {
+        initializeCategorySortable();
+    } else if (categorySortable) {
+        categorySortable.destroy();
+        categorySortable = null;
+    }
+}
+
+// Initialize SortableJS for category list
+function initializeCategorySortable() {
+    const container = document.getElementById('categoryList');
+
+    if (!container || typeof Sortable === 'undefined') {
+        return;
+    }
+
+    if (categorySortable) {
+        categorySortable.destroy();
+    }
+
+    categorySortable = new Sortable(container, {
+        animation: 150,
+        handle: '.category-icon-badge',
+        ghostClass: 'category-item-ghost',
+        dragClass: 'category-item-dragging',
+        onEnd: function () {
+            const categoryIds = Array.from(container.children)
+                .filter(el => el.classList.contains('category-item'))
+                .map(el => parseInt(el.dataset.id));
+
+            updateCategoryOrder(categoryIds);
+        }
+    });
+}
+
+// Update category order on server
+async function updateCategoryOrder(categoryIds) {
+    if (!categoryIds || categoryIds.length === 0) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/ProductCategoriesApi/reorder', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(categoryIds)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Sıralama güncellenemedi');
+        }
+
+        showAlert(result.message || 'Kategori sıralaması güncellendi', 'success');
+
+        // Update local categories array to reflect new order
+        categories.sort((a, b) => categoryIds.indexOf(a.id) - categoryIds.indexOf(b.id));
+    } catch (error) {
+        console.error('❌ Error reordering categories:', error);
+        showAlert('Sıralama güncellenirken bir hata oluştu', 'danger');
+
+        // Reload categories to keep UI in sync
+        await loadCategories();
+    }
 }
 
 // Filter categories
@@ -214,7 +378,7 @@ async function handleCategorySubmit(e) {
     document.querySelectorAll('.feature-field').forEach(field => {
         const title = field.querySelector('.feature-title').value.trim();
         const description = field.querySelector('.feature-description').value.trim();
-        
+
         if (title && description) {
             features.push({ title, description });
         }
@@ -225,8 +389,8 @@ async function handleCategorySubmit(e) {
         title: document.getElementById('categoryTitle').value.trim(),
         slug: document.getElementById('categorySlug').value.trim(),
         shortDescription: document.getElementById('categoryShortDescription').value.trim(),
-        description: document.getElementById('categoryDescription').value.trim(),
-        icon: document.getElementById('categoryIcon').value.trim(),
+        description: getCategoryDescriptionContent().trim(),
+        navbarIconName: document.getElementById('categoryNavbarIcon').value.trim() || '',
         headerImage: document.getElementById('categoryHeaderImage').value.trim() || '',
         features: features,
         productIds: document.getElementById('categoryProductIds').value
@@ -293,16 +457,19 @@ function editCategory(id) {
     document.getElementById('categoryTitle').value = category.title;
     document.getElementById('categorySlug').value = category.slug;
     document.getElementById('categoryShortDescription').value = category.shortDescription;
-    document.getElementById('categoryDescription').value = category.description;
-    document.getElementById('categoryIcon').value = category.icon;
+    setCategoryDescriptionContent(category.description);
+    document.getElementById('categoryNavbarIcon').value = category.navbarIconName || '';
     document.getElementById('categoryHeaderImage').value = category.headerImage || '';
     document.getElementById('categoryProductIds').value = category.productIds?.join(', ') || '';
     document.getElementById('categoryActive').checked = category.isActive;
 
+    // Update icon preview
+    updateCategoryIconPreview(category.navbarIconName || '');
+
     // Populate features
     const featuresContainer = document.getElementById('featuresContainer');
     featuresContainer.innerHTML = '';
-    
+
     if (category.features && category.features.length > 0) {
         category.features.forEach(feature => {
             const featureDiv = document.createElement('div');
@@ -383,7 +550,9 @@ function resetForm() {
     currentCategoryId = null;
     document.getElementById('categoryForm').reset();
     document.getElementById('categoryId').value = '';
-    
+    clearCategoryDescriptionEditor();
+    updateCategoryIconPreview('');
+
     // Clear features and add one empty field
     const featuresContainer = document.getElementById('featuresContainer');
     featuresContainer.innerHTML = '';

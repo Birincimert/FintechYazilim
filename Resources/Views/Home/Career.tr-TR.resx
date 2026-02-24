@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<!-- Hero Section -->
+	<data name="HeroTitle" xml:space="preserve">
+		<value>Kariyer Fırsatları</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>Finans teknolojilerinin geleceğini birlikte şekillendirelim</value>
+	</data>
+	<!-- Why FinTech Section -->
+	<data name="WhyFintechTitle" xml:space="preserve">
+		<value>Neden FinTech?</value>
+	</data>
+	<data name="WhyFintechPara1" xml:space="preserve">
+		<value>FinTech Yazılım olarak, finans teknolojileri alanında öncü bir şirket olarak yenilikçi çözümler geliştiriyoruz. Ekibimiz, sürekli gelişen ve öğrenen, tutkulu profesyonellerden oluşmaktadır.</value>
+	</data>
+	<data name="WhyFintechPara2" xml:space="preserve">
+		<value>Çalışanlarımıza en iyi teknolojilerle çalışma fırsatı sunuyor, kişisel ve profesyonel gelişimlerine önem veriyor, yaratıcı ve özgür bir çalışma ortamı sağlıyoruz. Sizinle birlikte finans sektörünün dijital dönüşümüne öncülük etmek istiyoruz.</value>
+	</data>
+	<!-- Feature Items -->
+	<data name="FeatureInnovativeTitle" xml:space="preserve">
+		<value>Yenilikçi Projeler</value>
+	</data>
+	<data name="FeatureInnovativeDescription" xml:space="preserve">
+		<value>En son teknolojilerle çalışın</value>
+	</data>
+	<data name="FeatureTeamTitle" xml:space="preserve">
+		<value>Güçlü Ekip</value>
+	</data>
+	<data name="FeatureTeamDescription" xml:space="preserve">
+		<value>Uzman meslektaşlarınızla gelişin</value>
+	</data>
+	<data name="FeatureCareerTitle" xml:space="preserve">
+		<value>Kariyer Gelişimi</value>
+	</data>
+	<data name="FeatureCareerDescription" xml:space="preserve">
+		<value>Sürekli öğrenme ve gelişme imkanı</value>
+	</data>
+	<data name="FeatureBalanceTitle" xml:space="preserve">
+		<value>İş-Yaşam Dengesi</value>
+	</data>
+	<data name="FeatureBalanceDescription" xml:space="preserve">
+		<value>Esnek çalışma saatleri ve hibrit model</value>
+	</data>
+	<!-- Job Listings Section -->
+	<data name="JobListingsTitle" xml:space="preserve">
+		<value>İş İlanları</value>
+	</data>
+	<data name="JobListingsSubtitle" xml:space="preserve">
+		<value>Ekibimize katılmak için açık pozisyonlarımıza göz atın</value>
+	</data>
+	<!-- Filter Tabs -->
+	<data name="FilterAll" xml:space="preserve">
+		<value>Tümü</value>
+	</data>
+	<data name="FilterBackend" xml:space="preserve">
+		<value>Arka Uç Geliştiricisi</value>
+	</data>
+	<data name="FilterFrontend" xml:space="preserve">
+		<value>Ön Uç Geliştiricisi</value>
+	</data>
+	<!-- Job Badges -->
+	<data name="JobBadgeFullTime" xml:space="preserve">
+		<value>Tam Zamanlı</value>
+	</data>
+	<!-- CTA Section -->
+	<data name="CtaTitle" xml:space="preserve">
+		<value>Aradığınız Pozisyonu Bulamadınız mı?</value>
+	</data>
+	<data name="CtaDescription" xml:space="preserve">
+		<value>Açık bir pozisyon görmüyor olsanız bile, yetenekli kişileri her zaman aramaktayız. Bizimle iletişime geçin, uygun bir fırsat olduğunda size ulaşalım.</value>
+	</data>
+	<data name="CtaButton" xml:space="preserve">
+		<value>İletişime Geç</value>
+	</data>
+	<!-- Job Meta -->
+	<data name="JobLocation" xml:space="preserve">
+		<value>Türkiye, Sakarya</value>
+	</data>
+	<data name="JobType" xml:space="preserve">
+		<value>Tam Zamanlı</value>
+	</data>
+</root>

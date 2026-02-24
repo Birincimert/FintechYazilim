@@ -1,3 +1,6 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
     ViewData["Title"] = "Blog Detail";
     var blogId = ViewBag.BlogId;
@@ -13,7 +16,7 @@
                     <!-- Back Link -->
                     <a href="/Home/Blog" class="back-link" data-aos="fade-right">
                         <i class="fas fa-arrow-left"></i>
-                        <span>Bloga Dön</span>
+                        <span>@Localizer["BackLink"]</span>
                     </a>
 
                     <!-- Blog Header -->
@@ -55,28 +58,28 @@
                     <div class="social-share-box" data-aos="fade-up">
                         <h4 class="share-title">
                             <i class="fas fa-share-alt"></i>
-                            Bu Yazıyı Paylaş
+                            @Localizer["ShareTitle"]
                         </h4>
                         <div class="share-buttons">
                             <button class="share-btn twitter" onclick="shareOnTwitter()">
                                 <i class="fab fa-twitter"></i>
-                                <span>Twitter</span>
+                                <span>@Localizer["ShareButtonTwitter"]</span>
                             </button>
                             <button class="share-btn facebook" onclick="shareOnFacebook()">
                                 <i class="fab fa-facebook-f"></i>
-                                <span>Facebook</span>
+                                <span>@Localizer["ShareButtonFacebook"]</span>
                             </button>
                             <button class="share-btn linkedin" onclick="shareOnLinkedIn()">
                                 <i class="fab fa-linkedin-in"></i>
-                                <span>LinkedIn</span>
+                                <span>@Localizer["ShareButtonLinkedIn"]</span>
                             </button>
                             <button class="share-btn whatsapp" onclick="shareOnWhatsApp()">
                                 <i class="fab fa-whatsapp"></i>
-                                <span>WhatsApp</span>
+                                <span>@Localizer["ShareButtonWhatsApp"]</span>
                             </button>
                             <button class="share-btn copy" onclick="copyLink()">
                                 <i class="fas fa-link"></i>
-                                <span>Linki Kopyala</span>
+                                <span>@Localizer["ShareButtonCopyLink"]</span>
                             </button>
                         </div>
                     </div>
@@ -92,7 +95,7 @@
                 <div class="col-12">
                     <h2 class="section-title">
                         <i class="fas fa-book-open"></i>
-                        İlgili Yazılar
+                        @Localizer["RelatedPostsTitle"]
                     </h2>
                 </div>
             </div>
@@ -110,8 +113,8 @@
                     <div class="col-lg-6 mb-4 mb-lg-0">
                         <div class="newsletter-content">
                             <i class="fas fa-envelope-open-text newsletter-icon"></i>
-                            <h2 class="newsletter-title">Blog Güncellemelerini Kaçırmayın</h2>
-                            <p class="newsletter-description">En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</p>
+                            <h2 class="newsletter-title">@Localizer["NewsletterTitle"]</h2>
+                            <p class="newsletter-description">@Localizer["NewsletterDescription"]</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -119,13 +122,13 @@
                             <div class="form-group">
                                 <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" required>
                                 <button type="submit" class="newsletter-btn">
-                                    <span>Abone Ol</span>
+                                    <span>@Localizer["NewsletterButton"]</span>
                                     <i class="fas fa-arrow-right"></i>
                                 </button>
                             </div>
                             <p class="newsletter-privacy">
                                 <i class="fas fa-lock"></i>
-                                Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.
+                                @Localizer["NewsletterPrivacy"]
                             </p>
                         </form>
                     </div>
@@ -138,7 +141,7 @@
 <!-- Link Copied Toast -->
 <div class="toast-notification" id="linkCopiedToast">
     <i class="fas fa-check-circle"></i>
-    <span>Link panoya kopyalandı!</span>
+    <span>@Localizer["LinkCopiedMessage"]</span>
 </div>
 
 @section Scripts {

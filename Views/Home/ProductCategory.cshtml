@@ -1,6 +1,8 @@
 @model FintechYazilim.Models.ProductCategoryViewModel
 @{
     ViewData["Title"] = Model.Title;
+    var culture = ViewContext.RouteData.Values["culture"]?.ToString() ?? System.Globalization.CultureInfo.CurrentCulture.Name;
+    var culturePrefix = culture.StartsWith("en") ? "/en" : "";
 }
 
 <!-- Category Hero Section -->
@@ -58,7 +60,7 @@
                 <h2 class="section-title">Kategori Hakkında</h2>
                 <p class="section-subtitle">@Model.Title çözümlerimiz hakkında detaylı bilgi</p>
                 <div class="category-description-content">
-                    <p>@Model.Description</p>
+                    @Html.Raw(Model.Description)
                 </div>
             </div>
         </div>
@@ -80,12 +82,10 @@
                 {
                     var feature = Model.Features[i];
                     var delay = 100 + (i * 100);
-                    var icons = new[] { "fa-star", "fa-bolt", "fa-shield-alt", "fa-check-circle", "fa-chart-line", "fa-lock" };
-                    var icon = icons[i % icons.Length];
                     
                     <div class="feature-card" data-aos="fade-up" data-aos-delay="@delay">
                         <div class="feature-icon">
-                            <i class="fas @icon"></i>
+                            <i class="fas fa-star"></i>
                         </div>
                         <h3 class="feature-title">@feature.Title</h3>
                         <p class="feature-description">
@@ -114,7 +114,7 @@
                     var heroImage = product.Images.Any() ? product.Images[0] : "/images/placeholder.jpg";
                     var detailUrl = Url.RouteUrl("product-detail", new { slug = product.Slug });
                     
-                    <article class="product-card" data-aos="fade-up" onclick="window.location.href='@detailUrl'">
+                    <article class="product-card" data-aos="fade-up" onclick="window.location.href='@(culturePrefix)@detailUrl'">
                         <div class="product-card-image">
                             <img src="@heroImage" alt="@product.Title" onerror="this.src='/images/placeholder.jpg'">
                         </div>
@@ -122,7 +122,7 @@
                             <h3 class="product-card-title">@product.Title</h3>
                             <p class="product-card-description">@product.ShortDescription</p>
                             <div class="product-card-footer">
-                                <a href="@detailUrl" class="product-learn-more">
+                                <a href="@(culturePrefix)@detailUrl" class="product-learn-more">
                                     Detaylı Bilgi <i class="fas fa-arrow-right"></i>
                                 </a>
                             </div>
@@ -152,7 +152,7 @@
                     Profesyonel ekibimiz size en uygun çözümü sunmak için hazır. 
                     Detaylı bilgi almak ve demo talebinde bulunmak için bizimle iletişime geçin.
                 </p>
-                <a href="@Url.Action("Contact", "Home")" class="category-cta-button">
+                <a href="@(culture.StartsWith("en") ? Url.RouteUrl("default-en", new { controller = "Home", action = "Contact" }) : Url.RouteUrl("default", new { controller = "Home", action = "Contact" }))" class="category-cta-button">
                     <i class="fas fa-phone"></i>
                     <span>Hemen İletişime Geçin</span>
                     <i class="fas fa-arrow-right"></i>

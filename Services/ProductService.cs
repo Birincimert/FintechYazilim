@@ -151,6 +151,8 @@ public class ProductService : IProductService
                 existingProduct.Description = product.Description;
                 existingProduct.Images = product.Images;
                 existingProduct.KeyFeatures = product.KeyFeatures;
+                // Ensure navbar icon selection is persisted when updating
+                existingProduct.NavbarIconName = product.NavbarIconName;
                 existingProduct.IsActive = product.IsActive;
                 existingProduct.UpdatedDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 

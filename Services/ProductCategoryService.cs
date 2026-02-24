@@ -268,9 +268,11 @@ public class ProductCategoryService : IProductCategoryService
 
             foreach (var category in categories)
             {
+                // Order products by the sequence of ProductIds so admin-defined order is reflected in UI
                 category.Products = allProducts
                     .Where(p => category.ProductIds.Contains(p.Id))
-                    .OrderBy(p => p.SortOrder)
+                    .OrderBy(p => category.ProductIds.IndexOf(p.Id))
+                    .ThenBy(p => p.SortOrder)
                     .ToList();
             }
         }

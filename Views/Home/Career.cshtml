@@ -1,3 +1,6 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
     ViewData["Title"] = "Kariyer";
 }
@@ -6,9 +9,9 @@
 <section class="career-hero">
     <div class="container">
         <div class="career-hero-content text-center" data-aos="fade-up">
-            <h1 class="career-hero-title">Kariyer Fırsatları</h1>
+            <h1 class="career-hero-title">@Localizer["HeroTitle"]</h1>
             <p class="career-hero-description">
-                Finans teknolojilerinin geleceğini birlikte şekillendirelim
+                @Localizer["HeroDescription"]
             </p>
         </div>
     </div>
@@ -20,18 +23,13 @@
         <div class="row align-items-center">
             <div class="col-lg-6" data-aos="fade-right">
                 <div class="why-fintech-content">
-                    <h2 class="section-title">Neden FinTech?</h2>
+                    <h2 class="section-title">@Localizer["WhyFintechTitle"]</h2>
                     <div class="why-fintech-text">
                         <p>
-                            FinTech Yazılım olarak, finans teknolojileri alanında öncü bir şirket olarak 
-                            yenilikçi çözümler geliştiriyoruz. Ekibimiz, sürekli gelişen ve öğrenen, 
-                            tutkulu profesyonellerden oluşmaktadır.
+                            @Localizer["WhyFintechPara1"]
                         </p>
                         <p>
-                            Çalışanlarımıza en iyi teknolojilerle çalışma fırsatı sunuyor, kişisel ve 
-                            profesyonel gelişimlerine önem veriyor, yaratıcı ve özgür bir çalışma ortamı 
-                            sağlıyoruz. Sizinle birlikte finans sektörünün dijital dönüşümüne öncülük etmek 
-                            istiyoruz.
+                            @Localizer["WhyFintechPara2"]
                         </p>
                         <div class="why-fintech-features">
                             <div class="feature-item">
@@ -39,8 +37,8 @@
                                     <i class="fas fa-rocket"></i>
                                 </div>
                                 <div class="feature-content">
-                                    <h5>Yenilikçi Projeler</h5>
-                                    <p>En son teknolojilerle çalışın</p>
+                                    <h5>@Localizer["FeatureInnovativeTitle"]</h5>
+                                    <p>@Localizer["FeatureInnovativeDescription"]</p>
                                 </div>
                             </div>
                             <div class="feature-item">
@@ -48,8 +46,8 @@
                                     <i class="fas fa-users"></i>
                                 </div>
                                 <div class="feature-content">
-                                    <h5>Güçlü Ekip</h5>
-                                    <p>Uzman meslektaşlarınızla gelişin</p>
+                                    <h5>@Localizer["FeatureTeamTitle"]</h5>
+                                    <p>@Localizer["FeatureTeamDescription"]</p>
                                 </div>
                             </div>
                             <div class="feature-item">
@@ -57,8 +55,8 @@
                                     <i class="fas fa-chart-line"></i>
                                 </div>
                                 <div class="feature-content">
-                                    <h5>Kariyer Gelişimi</h5>
-                                    <p>Sürekli öğrenme ve gelişme imkanı</p>
+                                    <h5>@Localizer["FeatureCareerTitle"]</h5>
+                                    <p>@Localizer["FeatureCareerDescription"]</p>
                                 </div>
                             </div>
                             <div class="feature-item">
@@ -66,8 +64,8 @@
                                     <i class="fas fa-balance-scale"></i>
                                 </div>
                                 <div class="feature-content">
-                                    <h5>İş-Yaşam Dengesi</h5>
-                                    <p>Esnek çalışma saatleri ve hibrit model</p>
+                                    <h5>@Localizer["FeatureBalanceTitle"]</h5>
+                                    <p>@Localizer["FeatureBalanceDescription"]</p>
                                 </div>
                             </div>
                         </div>
@@ -103,23 +101,23 @@
 <section class="job-listings-section">
     <div class="container">
         <div class="section-header text-center" data-aos="fade-up">
-            <h2 class="section-title">İş İlanları</h2>
-            <p class="section-subtitle">Ekibimize katılmak için açık pozisyonlarımıza göz atın</p>
+            <h2 class="section-title">@Localizer["JobListingsTitle"]</h2>
+            <p class="section-subtitle">@Localizer["JobListingsSubtitle"]</p>
         </div>
 
         <!-- Filter Tabs -->
         <div class="job-filters" data-aos="fade-up" data-aos-delay="100">
             <button class="filter-btn active" data-filter="all">
                 <i class="fas fa-briefcase"></i>
-                Tümü
+                @Localizer["FilterAll"]
             </button>
             <button class="filter-btn" data-filter="backend">
                 <i class="fas fa-server"></i>
-                Arka Uç Geliştiricisi
+                @Localizer["FilterBackend"]
             </button>
             <button class="filter-btn" data-filter="frontend">
                 <i class="fas fa-code"></i>
-                Ön Uç Geliştiricisi
+                @Localizer["FilterFrontend"]
             </button>
         </div>
 
@@ -131,7 +129,7 @@
                     <div class="job-icon">
                         <i class="fas fa-server"></i>
                     </div>
-                    <div class="job-badge">Tam Zamanlı</div>
+                    <div class="job-badge">@Localizer["JobBadgeFullTime"]</div>
                 </div>
                 <div class="job-card-body">
                     <h3 class="job-title">C# Yazılım Geliştiricisi</h3>
@@ -143,11 +141,11 @@
                     <div class="job-meta">
                         <span class="job-location">
                             <i class="fas fa-map-marker-alt"></i>
-                            Türkiye, Sakarya
+                            @Localizer["JobLocation"]
                         </span>
                         <span class="job-type">
                             <i class="far fa-clock"></i>
-                            Tam Zamanlı
+                            @Localizer["JobType"]
                         </span>
                     </div>
                     <div class="job-requirements">
@@ -174,7 +172,7 @@
                     <div class="job-icon">
                         <i class="fas fa-code"></i>
                     </div>
-                    <div class="job-badge">Tam Zamanlı</div>
+                    <div class="job-badge">@Localizer["JobBadgeFullTime"]</div>
                 </div>
                 <div class="job-card-body">
                     <h3 class="job-title">Vue.js, React.js Ön Uç Geliştiricisi</h3>
@@ -186,11 +184,11 @@
                     <div class="job-meta">
                         <span class="job-location">
                             <i class="fas fa-map-marker-alt"></i>
-                            Türkiye, Sakarya
+                            @Localizer["JobLocation"]
                         </span>
                         <span class="job-type">
                             <i class="far fa-clock"></i>
-                            Tam Zamanlı
+                            @Localizer["JobType"]
                         </span>
                     </div>
                     <div class="job-requirements">
@@ -221,16 +219,15 @@
         <div class="career-cta-card" data-aos="fade-up">
             <div class="row align-items-center">
                 <div class="col-lg-8">
-                    <h2 class="cta-title">Aradığınız Pozisyonu Bulamadınız mı?</h2>
+                    <h2 class="cta-title">@Localizer["CtaTitle"]</h2>
                     <p class="cta-description">
-                        Açık bir pozisyon görmüyor olsanız bile, yetenekli kişileri her zaman aramaktayız. 
-                        Bizimle iletişime geçin, uygun bir fırsat olduğunda size ulaşalım.
+                        @Localizer["CtaDescription"]
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="@Url.Action("Contact", "Home")" class="btn btn-primary btn-lg cta-btn">
                         <i class="fas fa-paper-plane"></i>
-                        İletişime Geç
+                        @Localizer["CtaButton"]
                     </a>
                 </div>
             </div>

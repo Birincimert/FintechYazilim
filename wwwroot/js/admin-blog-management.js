@@ -3,6 +3,8 @@
 let allBlogs = [];
 let currentEditBlogId = null;
 let isSlugManual = false;
+let defaultBlogCategories = [];
+let customBlogCategories = [];
 
 // ===================================
 // SAFETY CHECK: Ensure toast functions exist
@@ -28,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ensureToastFunctionsExist();
 
     initializeEditor();
+    initializeBlogCategoryDefaults();
     loadBlogs();
     setupEventListeners();
 });
@@ -103,6 +106,22 @@ function setupEventListeners() {
         });
     }
 
+    // Add category button
+    const addCategoryBtn = document.getElementById('addCategoryBtn');
+    if (addCategoryBtn) {
+        addCategoryBtn.addEventListener('click', function() {
+            openAddCategoryModal();
+        });
+    }
+
+    // Save category button in modal
+    const saveCategoryBtn = document.getElementById('saveCategoryBtn');
+    if (saveCategoryBtn) {
+        saveCategoryBtn.addEventListener('click', function() {
+            saveNewBlogCategory();
+        });
+    }
+
     // Delete confirmation
     document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
         const blogId = parseInt(this.dataset.blogId);
@@ -151,6 +170,32 @@ function loadBlogsFromJson() {
         });
 }
 
+// Capture the categories that are already defined in the select element
+function initializeBlogCategoryDefaults() {
+    const select = document.getElementById('blogCategory');
+    if (!select) return;
+
+    // Read existing non-empty option values once so we can merge with dynamic values
+    defaultBlogCategories = Array.from(select.options)
+        .map(option => option.value)
+        .filter(value => value && typeof value === 'string');
+
+    // Load custom categories from localStorage (if any)
+    try {
+        const stored = localStorage.getItem('fintech_blog_custom_categories');
+        if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed)) {
+                customBlogCategories = parsed
+                    .map(value => (value || '').toString().trim())
+                    .filter(value => value.length > 0);
+            }
+        }
+    } catch (error) {
+        console.error('Error loading custom blog categories from localStorage:', error);
+    }
+}
+
 function renderBlogsList() {
     const blogList = document.getElementById('blogList');
     const emptyState = document.getElementById('emptyBlogState');
@@ -194,6 +239,143 @@ function renderBlogsList() {
             </div>
         </div>
     `).join('');
+
+    // Keep blog category list in sync with existing categories
+    populateBlogCategorySelect();
+}
+
+// Build a unique, sorted category list from both defaults and current blogs
+function getAllBlogCategories() {
+    const fromBlogs = Array.from(new Set(
+        (allBlogs || [])
+            .map(blog => (blog.category || '').toString().trim())
+            .filter(category => category.length > 0)
+    ));
+
+    // Start with defaults and custom categories
+    const merged = [...defaultBlogCategories];
+
+    customBlogCategories.forEach(category => {
+        if (!merged.includes(category)) {
+            merged.push(category);
+        }
+    });
+
+    fromBlogs.forEach(category => {
+        if (!merged.includes(category)) {
+            merged.push(category);
+        }
+    });
+
+    // Keep ordering consistent and user-friendly
+    return merged.sort((a, b) => a.localeCompare(b, 'tr-TR'));
+}
+
+// Refresh the category dropdown options based on current data
+function populateBlogCategorySelect() {
+    const select = document.getElementById('blogCategory');
+    if (!select) return;
+
+    const currentValue = select.value;
+
+    // Preserve placeholder option if it exists
+    const placeholderOption = Array.from(select.options).find(o => !o.value);
+
+    // Reset options
+    select.innerHTML = '';
+
+    if (placeholderOption) {
+        select.appendChild(placeholderOption);
+    } else {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Kategori seçiniz';
+        select.appendChild(opt);
+    }
+
+    const categories = getAllBlogCategories();
+
+    categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        select.appendChild(option);
+    });
+
+    // When editing a blog, make sure its category stays selected,
+    // even if it is a new category that was not in the defaults.
+    if (currentValue) {
+        if (!categories.includes(currentValue)) {
+            const extra = document.createElement('option');
+            extra.value = currentValue;
+            extra.textContent = currentValue;
+            select.appendChild(extra);
+        }
+        select.value = currentValue;
+    }
+}
+
+// Persist custom categories in localStorage
+function saveCustomBlogCategories() {
+    try {
+        localStorage.setItem('fintech_blog_custom_categories', JSON.stringify(customBlogCategories));
+    } catch (error) {
+        console.error('Error saving custom blog categories to localStorage:', error);
+    }
+}
+
+// Open the "Add Category" modal and prepare the input
+function openAddCategoryModal() {
+    const input = document.getElementById('newCategoryName');
+    if (input) {
+        input.value = '';
+    }
+
+    $('#addCategoryModal').modal('show');
+
+    // Focus after modal is shown
+    setTimeout(function() {
+        if (input) {
+            input.focus();
+        }
+    }, 200);
+}
+
+// Save a new category from the modal, select it in the dropdown and persist it
+function saveNewBlogCategory() {
+    const input = document.getElementById('newCategoryName');
+    const select = document.getElementById('blogCategory');
+
+    if (!input || !select) return;
+
+    const rawName = (input.value || '').trim();
+    if (!rawName) {
+        if (typeof window.showWarningToast !== 'undefined') {
+            window.showWarningToast('Lütfen kategori adını girin');
+        }
+        return;
+    }
+
+    const normalized = rawName;
+
+    // Check if category already exists (case-insensitive)
+    const existingCategories = getAllBlogCategories();
+    const alreadyExists = existingCategories.some(c => c.toLowerCase() === normalized.toLowerCase());
+
+    if (!alreadyExists) {
+        customBlogCategories.push(normalized);
+        saveCustomBlogCategories();
+        populateBlogCategorySelect();
+    }
+
+    // Ensure the new (or existing) category is selected
+    select.value = normalized;
+
+    $('#addCategoryModal').modal('hide');
+
+    if (typeof window.showSuccessToast !== 'undefined') {
+        window.showSuccessToast('Kategori eklendi');
+    }
 }
 
 function filterBlogs(query) {

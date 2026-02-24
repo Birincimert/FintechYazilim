@@ -312,75 +312,7 @@
   margin-right: 0.5rem;
 }
 
-/* Language flag safety - Navbar için özel düzeltme */
-.btn-language-toggle {
-  background-color: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-color);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-weight: 500;
-  display: flex !important;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  min-width: 80px;
-  justify-content: center;
-}
-
-.btn-language-toggle:hover {
-  background-color: var(--hover-bg);
-  border-color: var(--primary-color);
-  transform: scale(1.05);
-}
-
-.btn-language-toggle .flag-icon-img {
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  min-height: 24px !important;
-  object-fit: cover !important;
-  display: block !important;
-  flex-shrink: 0;
-}
-
-.btn-language-toggle .lang-code {
-  font-size: 0.875rem !important;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  display: inline-block !important;
-  color: var(--text-color) !important;
-}
-
-/* Navbar Actions düzenleme */
-.navbar-actions {
-  display: flex !important;
-  align-items: center;
-  gap: 1rem;
-  margin-left: 1rem;
-}
-
-/* Theme Toggle Switch düzeltme */
-.theme-toggle {
-  position: relative;
-  display: flex !important;
-  align-items: center;
-}
-
-.theme-switch-label {
-  display: block !important;
-  width: 60px;
-  height: 32px;
-  background-color: var(--border-color);
-  border-radius: 50px;
-  position: relative;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: 2px solid var(--border-color);
-}
-
-/* Mega Menu Products Section - Ürün resimlerini düzeltme */
+/* Mega Menu Products Section - Ürün resimlerini düzeltme (yalnızca Products sayfasında kullanılacak eski yapı için bırakıldı) */
 .products-mega-menu .product-image {
   width: 48px !important;
   height: 48px !important;
@@ -419,6 +351,7 @@
 @media (max-width: 991px) {
   .products-hero {
     padding: 120px 0 80px;
+    margin-top: 70px; /* Extra offset so hero is fully visible below fixed navbar on tablets/mobiles */
   }
 
   .products-hero-title {
@@ -455,6 +388,7 @@
 @media (max-width: 767px) {
   .products-hero {
     padding: 100px 0 60px;
+    margin-top: 70px; /* Keep consistent top offset for smaller mobile sizes */
   }
 
   .products-hero-title {

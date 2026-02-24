@@ -3,12 +3,14 @@
     ViewData["Title"] = $"{Model.Title} Detay";
     var mainImage = Model.Images.Count > 0 ? Model.Images[0] : string.Empty;
     var hasMultipleImages = Model.Images.Count > 1;
+    var culture = ViewContext.RouteData.Values["culture"]?.ToString() ?? System.Globalization.CultureInfo.CurrentCulture.Name;
+    var culturePrefix = culture.StartsWith("en") ? "/en" : "";
 }
 
 <section class="product-detail-hero">
     <div class="container">
         <div class="product-detail-header" data-aos="fade-up">
-            <a class="product-back-link" href="@Url.Action("Products", "Home")">
+            <a class="product-back-link" href="@(culture.StartsWith("en") ? Url.RouteUrl("default-en", new { controller = "Home", action = "Products" }) : Url.RouteUrl("default", new { controller = "Home", action = "Products" }))">
                 <i class="fas fa-arrow-left"></i>
                 Ürünlerimize Dön
             </a>
@@ -22,7 +24,8 @@
 <section class="product-detail-content">
     <div class="container">
         <div class="row g-5 product-detail-row">
-            <div class="col-lg-7" data-aos="fade-right">
+
+            <div class="col-lg-12" data-aos="fade-right">
                 <div class="product-gallery h-100">
                     @if (hasMultipleImages)
                     {
@@ -32,11 +35,11 @@
                                 {
                                     var isActive = index == 0 ? "active" : string.Empty;
                                     var loadingAttr = index <= 1 ? "" : "lazy"; // İlk 2 resmi hemen yükle
-                                    <div class="carousel-item @isActive">
-                                        <div class="product-main-image">
-                                            <img src="@Model.Images[index]" alt="@Model.Title görsel @(index + 1)" loading="@loadingAttr">
-                                        </div>
-                                    </div>
+                                                                                <div class="carousel-item @isActive">
+                                                                                    <div class="product-main-image">
+                                                                                        <img src="@Model.Images[index]" alt="@Model.Title görsel @(index + 1)" loading="@loadingAttr">
+                                                                                    </div>
+                                                                                </div>
                                 }
                             </div>
                             <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
@@ -59,10 +62,12 @@
                     }
                 </div>
             </div>
-            <div class="col-lg-5 d-flex align-items-center" data-aos="fade-left">
+
+
+            <div class="col-lg-12 d-flex align-items-center" data-aos="fade-left">
                 <div class="product-detail-card">
                     <h2 class="product-detail-heading">Ürün Hakkında</h2>
-                    <p class="product-detail-description">@Model.Description</p>
+                    <div class="product-detail-description">@Html.Raw(Model.Description)</div>
                     <div class="product-detail-highlights">
                         <div class="highlight-item">
                             <i class="fas fa-shield-alt"></i>
@@ -77,12 +82,13 @@
                             <span>Veri odaklı yönetim ve raporlama altyapısı</span>
                         </div>
                     </div>
-                    <a class="product-detail-cta" href="@Url.Action("Contact", "Home")">
+                    <a class="product-detail-cta" href="@(culture.StartsWith("en") ? Url.RouteUrl("default-en", new { controller = "Home", action = "Contact" }) : Url.RouteUrl("default", new { controller = "Home", action = "Contact" }))">
                         Teklif Alın
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
             </div>
+           
         </div>
     </div>
 </section>

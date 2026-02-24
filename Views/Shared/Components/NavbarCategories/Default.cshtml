@@ -1,5 +1,6 @@
 @model List<FintechYazilim.Models.ProductCategoryViewModel>
 @using Microsoft.AspNetCore.Mvc.Localization
+@using FintechYazilim.Views.Shared.Components.NavbarCategories
 @inject IViewLocalizer Localizer
 
 @{
@@ -14,9 +15,14 @@
         @foreach (var category in Model.OrderBy(c => c.SortOrder))
         {
             <a href="@(culturePrefix)/kategori/@category.Slug" class="category-item" data-category="@category.Slug">
-                <div class="category-icon">
-                    <i class="@category.Icon"></i>
-                </div>
+                <div class="category-icon">@if (!string.IsNullOrEmpty(category.NavbarIconName))
+                    {
+                        @PhosphorIconHelper.GetPhosphorIcon(category.NavbarIconName)
+                    }
+                    else
+                    {
+                        <i class="@category.Icon"></i>
+                    }</div>
                 <div class="category-content">
                     <h6 class="category-title">@category.Title</h6>
                     <p class="category-description">@category.ShortDescription</p>
@@ -37,11 +43,8 @@
                 {
                     @foreach (var product in category.Products.Take(10))
                     {
-                        var heroImage = product.Images.Any() ? product.Images[0] : "/images/placeholder.jpg";
-                        <a href="@Url.RouteUrl("product-detail", new { slug = product.Slug })" class="product-item">
-                            <div class="product-image">
-                                <img src="@heroImage" alt="@product.Title" onerror="this.src='/images/placeholder.jpg'">
-                            </div>
+                        <a href="@Url.RouteUrl("product-detail", new { slug = product.Slug })" class="product-item" title="@product.Title">
+                            <div class="navbar-product-icon">@PhosphorIconHelper.GetPhosphorIcon(product.NavbarIconName)</div>
                             <div class="product-info">
                                 <h6 class="product-title">@product.Title</h6>
                             </div>

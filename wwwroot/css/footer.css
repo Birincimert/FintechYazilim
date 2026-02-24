@@ -55,6 +55,40 @@
   transform: scale(1.05);
 }
 
+.logo-svg {
+  display: block;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+.footer-logo .logo-svg {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.footer-logo .logo-svg:hover {
+  transform: scale(1.05);
+}
+
+.footer-logo .logo-svg path {
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .footer-logo .logo-svg path[fill="#2F404C"] {
+  fill: #e2e8f0;
+  filter: drop-shadow(0 0 2px rgba(148, 163, 184, 0.3));
+}
+
+[data-theme="dark"] .footer-logo .logo-svg path[fill="#2084D1"] {
+  fill: #60a5fa;
+}
+
+[data-theme="dark"] .footer-logo .logo-svg path[fill="#2F404C"][fill-opacity="0.5"] {
+  fill: #cbd5e1;
+  fill-opacity: 0.3;
+}
+
 .footer-social {
   display: flex;
   gap: 1rem;

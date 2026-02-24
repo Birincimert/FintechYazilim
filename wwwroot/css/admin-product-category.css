@@ -39,6 +39,14 @@
     flex-shrink: 0;
 }
 
+/* Ensure SVG/icon image inside badge is centered and sized nicely */
+.category-icon-badge img,
+.category-icon-badge svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
 .category-info {
     flex: 1;
 }

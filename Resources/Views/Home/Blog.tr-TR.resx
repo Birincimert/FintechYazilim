@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<!-- Hero Section -->
+	<data name="HeroBadge" xml:space="preserve">
+		<value>Blog &amp; Haberler</value>
+	</data>
+	<data name="HeroTitle1" xml:space="preserve">
+		<value>Fintech Dünyasından</value>
+	</data>
+	<data name="HeroTitle2" xml:space="preserve">
+		<value>Haberler ve İçerikler</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>Kripto para, blockchain teknolojisi ve dijital finans dünyasındaki en güncel haberler, analizler ve eğitici içerikler.</value>
+	</data>
+	<!-- Search Box -->
+	<data name="SearchPlaceholder" xml:space="preserve">
+		<value>Blog ara...</value>
+	</data>
+	<!-- Sidebar Widgets -->
+	<data name="CategoriesTitle" xml:space="preserve">
+		<value>Kategoriler</value>
+	</data>
+	<data name="CategoriesAllLabel" xml:space="preserve">
+		<value>Tümü</value>
+	</data>
+	<data name="RecentPostsTitle" xml:space="preserve">
+		<value>Son Yazılar</value>
+	</data>
+	<data name="TagsTitle" xml:space="preserve">
+		<value>Etiketler</value>
+	</data>
+	<!-- Filter Bar -->
+	<data name="ResultsCountSuffix" xml:space="preserve">
+		<value>yazı bulundu</value>
+	</data>
+	<data name="SortNewest" xml:space="preserve">
+		<value>En Yeni</value>
+	</data>
+	<data name="SortOldest" xml:space="preserve">
+		<value>En Eski</value>
+	</data>
+	<!-- No Results -->
+	<data name="NoResultsTitle" xml:space="preserve">
+		<value>Sonuç Bulunamadı</value>
+	</data>
+	<data name="NoResultsDescription" xml:space="preserve">
+		<value>Arama kriterlerinize uygun blog yazısı bulunamadı. Lütfen farklı bir arama deneyin.</value>
+	</data>
+	<!-- Newsletter Section -->
+	<data name="NewsletterTitle" xml:space="preserve">
+		<value>Blog Güncellemelerini Kaçırmayın</value>
+	</data>
+	<data name="NewsletterDescription" xml:space="preserve">
+		<value>En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</value>
+	</data>
+	<data name="NewsletterButton" xml:space="preserve">
+		<value>Abone Ol</value>
+	</data>
+	<data name="NewsletterPrivacy" xml:space="preserve">
+		<value>Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.</value>
+	</data>
+</root>

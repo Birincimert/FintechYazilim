@@ -160,9 +160,23 @@ namespace FintechYazilim.Controllers
             return View();
         }
 
+        [Route("BlogDetail/{slug}")]
+        [Route("en/BlogDetail/{slug}")]
+        [Route("tr/BlogDetail/{slug}")]
         [ResponseCache(Duration = 300, Location = ResponseCacheLocation.Any, VaryByQueryKeys = new[] { "slug" })]
         public IActionResult BlogDetail(string slug, string culture = "tr-TR")
         {
+            // Override culture based on route
+            var path = HttpContext.Request.Path.Value ?? "";
+            if (path.StartsWith("/en/", StringComparison.OrdinalIgnoreCase))
+            {
+                culture = "en-US";
+            }
+            else if (path.StartsWith("/tr/", StringComparison.OrdinalIgnoreCase))
+            {
+                culture = "tr-TR";
+            }
+
             SetCulture(culture);
             if (string.IsNullOrWhiteSpace(slug))
             {

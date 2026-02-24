@@ -12,6 +12,7 @@ public class ProductCategoryViewModel
     public string ShortDescription { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Icon { get; set; } = string.Empty;
+    public string NavbarIconName { get; set; } = string.Empty;
     public string HeaderImage { get; set; } = string.Empty;
     public List<Feature> Features { get; set; } = new();
     public List<int> ProductIds { get; set; } = new();

@@ -140,11 +140,15 @@
 
 /* Category Description Section */
 .category-description-section {
+    margin-top: -5rem;
     padding: 80px 0;
     background: var(--card-bg);
 }
 
 .section-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 2.5rem;
     font-weight: 800;
     margin-bottom: 1rem;
@@ -163,6 +167,139 @@
     line-height: 1.8;
     color: var(--text-color);
     opacity: 0.9;
+}
+
+/* Summernote HTML content styling */
+.category-description-content p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.category-description-content ul,
+.category-description-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.category-description-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.8;
+}
+
+.category-description-content strong,
+.category-description-content b {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.category-description-content em,
+.category-description-content i {
+    font-style: italic;
+}
+
+.category-description-content u {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.category-description-content a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.category-description-content a:hover {
+    border-bottom-color: var(--primary-color);
+    opacity: 0.8;
+}
+
+.category-description-content h1,
+.category-description-content h2,
+.category-description-content h3,
+.category-description-content h4,
+.category-description-content h5,
+.category-description-content h6 {
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.category-description-content h1 {
+    font-size: 1.75rem;
+}
+
+.category-description-content h2 {
+    font-size: 1.5rem;
+}
+
+.category-description-content h3 {
+    font-size: 1.25rem;
+}
+
+.category-description-content blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.category-description-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 1rem 0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+/* Summernote table styling - light/dark theme friendly */
+.category-description-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.category-description-content thead {
+    background: rgba(37, 99, 235, 0.08);
+}
+
+.category-description-content th,
+.category-description-content td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.category-description-content th {
+    font-weight: 600;
+}
+
+.category-description-content tbody tr:nth-child(even) {
+    background-color: rgba(15, 23, 42, 0.02);
+}
+
+/* Dark theme overrides for inline-styled CRM tables */
+[data-theme="dark"] .category-description-content table {
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(148, 163, 184, 0.4) !important;
+}
+
+[data-theme="dark"] .category-description-content table,
+[data-theme="dark"] .category-description-content th,
+[data-theme="dark"] .category-description-content td {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .category-description-content th,
+[data-theme="dark"] .category-description-content td {
+    border-color: rgba(148, 163, 184, 0.3) !important;
 }
 
 /* Features Section */
@@ -241,7 +378,7 @@
 }
 
 .feature-card:hover .feature-icon {
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.1);
 }
 
 .feature-title {

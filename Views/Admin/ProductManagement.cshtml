@@ -3,6 +3,10 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" />
+}
+
 @Html.AntiForgeryToken()
 
 <!-- Admin Product Management -->
@@ -111,7 +115,7 @@
                         <i class="fas fa-file-alt"></i>
                         <span>Detaylı Açıklama</span>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="productDescription">
                             <i class="fas fa-paragraph"></i>
@@ -119,7 +123,6 @@
                         </label>
                         <textarea id="productDescription" class="form-control" rows="5" required 
                                   placeholder="Ürün hakkında detaylı açıklama yazın..."></textarea>
-                        <small class="char-counter"><span id="descCounter">0</span> karakter</small>
                     </div>
                 </div>
 
@@ -147,7 +150,7 @@
                         <i class="fas fa-star"></i>
                         <span>Anahtar Özellikler</span>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="productKeyFeatures">
                             <i class="fas fa-list-ul"></i>
@@ -159,13 +162,60 @@
                     </div>
                 </div>
 
+                <!-- Navbar Icon Section -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <i class="fas fa-icons"></i>
+                        <span>Navbar İkonu</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productNavbarIcon">
+                            <i class="fas fa-icons"></i>
+                            İkon Seçin
+                        </label>
+                        <div class="icon-selector-wrapper">
+                            <select id="productNavbarIcon" class="form-control">
+                                <option value="">-- İkon Seçin --</option>
+                                <!-- Only list icons that actually exist under wwwroot/icons/phosphor -->
+                                <option value="projector-screen-chart">📊 Piyasa Yapıcılık (Projector Screen Chart)</option>
+                                <option value="trending-up">📈 Arbitraj / Trend (Trending Up)</option>
+                                <option value="database">🗄️ Borsa Yatırım Fonu / Veri (Database)</option>
+                                <option value="strategy">⭐ Gelişmiş İşlem Algoritmaları (Strategy)</option>
+                                <option value="robot">🤖 API Gateway & Otomasyon (Robot)</option>
+                                <option value="number-circle-one">1️⃣ İlk EMİR (Number Circle One)</option>
+                                <option value="hand-coins">💰 Grid Trading (Hand Coins)</option>
+                                <option value="speedometer">🚀 Hızlı İşlem (Speedometer)</option>
+                                <option value="swap">🔄 Takas / Swap (Swap)</option>
+                                <option value="wallet">💼 Cüzdan (Wallet)</option>
+                                <option value="lightning">⚡ Yüksek Hız (Lightning)</option>
+                                <option value="shield-check">🛡️ Güvenlik (Shield Check)</option>
+                                <option value="gift">🎁 Promosyon (Gift)</option>
+                                <option value="currency">💱 Para Birimleri (Currency)</option>
+                                <option value="safe">🔐 Kasalama (Safe)</option>
+                                <option value="puzzle">🧩 Entegrasyon (Puzzle)</option>
+                                <option value="funnel-simple">🔍 Filtreleme (Funnel Simple)</option>
+                                <option value="laptop">💻 Masaüstü / CRM (Laptop)</option>
+                                <option value="crm-product">📦 CRM Ürünleri (CRM Product)</option>
+                                <option value="crm-security">🛡️ CRM Güvenlik (CRM Security)</option>
+                            </select>
+                            <div id="iconPreview" class="icon-preview">
+                                <div class="preview-icon">
+                                    <p>Seçim yapın</p>
+                                </div>
+                            </div>
+                        </div>
+                        <small>Navbar'da görüntülenecek ikonu seçin</small>
+                    </div>
+                </div>
+
                 <!-- Status Section -->
                 <div class="form-section">
                     <div class="form-section-header">
                         <i class="fas fa-toggle-on"></i>
                         <span>Durum</span>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="checkbox-label">
                             <input type="checkbox" id="productIsActive" checked>
@@ -223,5 +273,6 @@
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
     <script src="~/js/admin-product-management.js" asp-append-version="true"></script>
 }

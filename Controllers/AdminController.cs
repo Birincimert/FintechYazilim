@@ -277,37 +277,68 @@ public class AdminController : Controller
     {
         try
         {
+            // Validate plain text length of description (before ModelState validation)
+            if (!string.IsNullOrEmpty(product.Description))
+            {
+                var plainText = System.Text.RegularExpressions.Regex.Replace(
+                    product.Description, 
+                    "<[^>]+>", 
+                    string.Empty
+                ).Trim();
+
+                // Validate plain text length instead of HTML content length
+                if (plainText.Length < 20)
+                {
+                    return Json(new { 
+                        success = false, 
+                        error = $"Açıklama metni en az 20 karakter olmalıdır (şu anda: {plainText.Length} karakter)" 
+                    });
+                }
+
+                if (plainText.Length > 5000)
+                {
+                    return Json(new { 
+                        success = false, 
+                        error = $"Açıklama metni en fazla 5000 karakter olmalıdır (şu anda: {plainText.Length} karakter)" 
+                    });
+                }
+            }
+            else
+            {
+                return Json(new { success = false, error = "Açıklama gereklidir" });
+            }
+
             if (!ModelState.IsValid)
             {
                 var errors = ModelState.Values
                     .SelectMany(v => v.Errors)
                     .Select(e => e.ErrorMessage)
                     .ToList();
-                
+
                 _logger.LogWarning("Invalid product model: {Errors}", string.Join(", ", errors));
                 return Json(new { success = false, error = "Geçersiz ürün verisi: " + string.Join(", ", errors) });
             }
 
             var result = await _productService.SaveProductAsync(product);
-            
+
             if (result.Success)
             {
                 _logger.LogInformation("Product saved: {Title}", product.Title);
             }
-            
-            return Json(new { success = result.Success, message = result.Message, error = result.Success ? null : result.Message });
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error saving product: {Title}", product.Title);
-            return Json(new { success = false, error = "Ürün kaydedilirken bir hata oluştu" });
-        }
-    }
 
-    [HttpPost]
-    [AdminAuthorize]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteProduct(int id)
+            return Json(new { success = result.Success, message = result.Message, error = result.Success ? null : result.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error saving product: {Title}", product.Title);
+                return Json(new { success = false, error = "Ürün kaydedilirken bir hata oluştu" });
+            }
+        }
+
+        [HttpPost]
+        [AdminAuthorize]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteProduct(int id)
     {
         try
         {

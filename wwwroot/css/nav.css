@@ -58,14 +58,25 @@
   transition: all 0.3s ease;
 }
 
-.navbar-logo {
-  height: 40px;
-  width: auto;
+.logo-svg {
+  display: block;
+  height: auto;
   transition: all 0.3s ease;
 }
 
-.navbar-brand:hover .navbar-logo {
+.navbar-brand .logo-svg {
+  width: auto;
+  max-width: 200px;
+  height: 60px;
+}
+
+.navbar-brand:hover .logo-svg {
   transform: scale(1.05);
+}
+
+/* Dark theme - Fin letters to white */
+[data-theme="dark"] .navbar-brand .logo-svg path:first-of-type {
+  fill: white;
 }
 
 /* ========================================
@@ -292,32 +303,200 @@
   color: inherit;
 }
 
-.category-item:hover,
-.category-item.active {
+[data-theme="light"] .category-item:hover,
+[data-theme="light"] .category-item.active {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(2,6,23,0.08);
-  background: var(--card-bg);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(37, 99, 235, 0.01) 100%);
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-theme="dark"] .category-item:hover,
+[data-theme="dark"] .category-item.active {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.25);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
   color: inherit;
   text-decoration: none;
 }
 
 .category-icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(37,99,235,0.12);
-  color: var(--primary-color);
-  border-radius: 8px;
-  font-size: 1.25rem;
+  border-radius: 10px;
+  font-size: 1.5rem;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
 }
 
+/* Light theme - Category Icon */
+[data-theme="light"] .category-icon {
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.08) 0%, 
+    rgba(37, 99, 235, 0.04) 100%);
+  color: #1e40af;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+/* Dark theme - Category Icon */
+[data-theme="dark"] .category-icon {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.25) 0%, 
+    rgba(37, 99, 235, 0.15) 100%);
+  color: #60a5fa;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.category-item:hover .category-icon {
+  /* Hover effect for category */
+}
+
+[data-theme="light"] .category-item:hover .category-icon {
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.15) 0%, 
+    rgba(37, 99, 235, 0.08) 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .category-item:hover .category-icon {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.35) 0%, 
+    rgba(37, 99, 235, 0.25) 100%);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+
 .category-item.active .category-icon {
-  background: var(--primary-color);
-  color: white;
+	/* Base active state: only enhance shadow; background handled per theme */
+	box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+}
+
+/* Light theme - keep soft gradient even when category is active */
+[data-theme="light"] .category-item.active .category-icon {
+	background: linear-gradient(135deg,
+	  rgba(37, 99, 235, 0.08) 0%,
+	  rgba(37, 99, 235, 0.04) 100%);
+	color: #1e40af;
+}
+
+.category-item.active .category-icon svg {
+}
+
+/* Navbar Product Item */
+.product-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+}
+
+.product-item:hover {
+  background: rgba(37,99,235,0.08);
+}
+
+/* Navbar Product Icons - SVG based with shadow */
+.navbar-product-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  border-radius: 8px;
+}
+
+/* Light theme - Subtle background */
+[data-theme="light"] .navbar-product-icon {
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.08) 0%, 
+    rgba(37, 99, 235, 0.04) 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+/* Dark theme - Richer, more vibrant */
+[data-theme="dark"] .navbar-product-icon {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.25) 0%, 
+    rgba(37, 99, 235, 0.15) 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Phosphor SVG icon sizing, animation and theme-aware colors */
+.category-icon svg,
+.navbar-product-icon svg {
+	width: 28px;
+	height: 28px;
+	display: block;
+	transition: transform 0.18s ease;
+	transform-origin: center;
+}
+
+/* Light theme – darker blue icons */
+[data-theme="light"] .category-icon svg path,
+[data-theme="light"] .navbar-product-icon svg path {
+  fill: #1e40af !important;
+}
+
+/* Dark theme – lighter blue icons so they stay visible */
+[data-theme="dark"] .category-icon svg path,
+[data-theme="dark"] .navbar-product-icon svg path {
+  fill: #60a5fa !important;
+}
+
+/* Hover effect - Product Icon */
+.product-item:hover .navbar-product-icon {
+  /* Light theme hover */
+}
+
+[data-theme="light"] .product-item:hover .navbar-product-icon {
+  background: linear-gradient(135deg, 
+    rgba(37, 99, 235, 0.15) 0%, 
+    rgba(37, 99, 235, 0.08) 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .product-item:hover .navbar-product-icon {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.35) 0%, 
+    rgba(37, 99, 235, 0.25) 100%);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.product-item:hover .navbar-product-icon svg {
+	transform: scale(1.12);
+}
+
+/* Product Info */
+.product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
 }
 
 .category-content {
@@ -353,7 +532,7 @@
 .products-section {
   padding: 1rem 1.25rem;
   flex: 1;
-  max-height: 420px;
+  max-height: 580px;
   overflow-y: auto;
   background: transparent;
   position: relative;
@@ -507,6 +686,18 @@
   color: rgba(255,255,255,0.9);
 }
 
+/* Dark theme – tone down blue-filled icon boxes on hover/active */
+[data-theme="dark"] .category-item .category-icon {
+  background: rgba(255,255,255,0.04);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .category-item:hover .category-icon,
+[data-theme="dark"] .category-item.active .category-icon {
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 1px rgba(59,130,246,0.7);
+}
+
 [data-theme="dark"] .category-item.active {
   background: linear-gradient(180deg, rgba(37,99,235,0.25), rgba(37,99,235,0.1));
 }
@@ -528,12 +719,14 @@
     gap: 0.75rem;
   }
 
-  .navbar-logo {
-    height: 32px;
-  }
-
   .navbar-brand {
     margin-right: 0;
+  }
+
+  /* Mobile logo - make Fintech icon less dominant */
+  .navbar-brand .logo-svg {
+    height: 40px;
+    max-width: 160px;
   }
 
   /* Hide desktop navigation on mobile */
@@ -590,6 +783,14 @@
 
   .theme-switch-input:checked + .theme-switch-label .theme-switch-slider {
     transform: translateX(22px);
+  }
+}
+
+/* Extra tweak for very small mobile widths - shrink logo a bit more */
+@media (max-width: 575.98px) {
+  .navbar-brand .logo-svg {
+    height: 32px;
+    max-width: 130px;
   }
 }
 
@@ -895,6 +1096,17 @@ html, body {
   flex-shrink: 0;
 }
 
+/* Reuse navbar SVG product icons inside mobile sidebar items */
+.mobile-product-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.mobile-product-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
 .mobile-product-item-title {
   flex: 1;
   white-space: nowrap;
@@ -1002,13 +1214,18 @@ html, body {
     gap: 0.7rem;
   }
 
-  .navbar-logo {
-    height: 24px;
-  }
+    .navbar-logo {
+        height: 24px;
+    }
 
   .mobile-sidebar-logo {
     height: 20px;
   }
+
+    .navbar-brand .logo-svg {
+        height: 28px;
+        max-width: 100px;
+    }
 }
 
 /* Dark theme adjustments */

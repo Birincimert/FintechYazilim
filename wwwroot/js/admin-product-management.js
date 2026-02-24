@@ -22,12 +22,63 @@ function getAntiForgeryToken() {
     return document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 }
 
+// Initialize Summernote editor for product description
+function initializeProductDescriptionEditor() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#productDescription').summernote({
+            height: 320,
+            placeholder: 'Ürün hakkında detaylı açıklama yazın...',
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'clear', 'strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture']],
+                ['view', ['codeview', 'help']]
+            ]
+        });
+        console.log('✅ Summernote initialized for product description');
+    } else {
+        console.warn('⚠️ Summernote not available, using regular textarea');
+    }
+}
+
+// Get product description content from editor
+function getProductDescriptionContent() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        return $('#productDescription').summernote('code');
+    }
+    return document.getElementById('productDescription').value;
+}
+
+// Set product description content in editor
+function setProductDescriptionContent(value) {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#productDescription').summernote('code', value || '');
+    } else {
+        document.getElementById('productDescription').value = value || '';
+    }
+}
+
+// Clear product description editor
+function clearProductDescriptionEditor() {
+    if (window.jQuery && typeof jQuery.fn.summernote === 'function') {
+        $('#productDescription').summernote('code', '');
+    } else {
+        document.getElementById('productDescription').value = '';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     console.log('📦 Product Management Script Loaded');
-    
+
     // Check if toast functions exist
     ensureToastFunctionsExist();
-    
+
+    // Initialize Summernote for product description
+    initializeProductDescriptionEditor();
+
     let products = [];
     let editingProductId = null;
     let sortable = null;
@@ -274,8 +325,53 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('productId').value = '0';
         document.getElementById('productIsActive').checked = true;
         document.getElementById('shortDescCounter').textContent = '0';
-        document.getElementById('descCounter').textContent = '0';
+        document.getElementById('productNavbarIcon').value = '';
+        clearProductDescriptionEditor();
+        updateIconPreview('');
         productModal.classList.add('active');
+    }
+
+    // Update icon preview
+    function updateIconPreview(iconName) {
+        const preview = document.getElementById('iconPreview');
+        if (!preview) {
+            console.warn('Icon preview element not found');
+            return;
+        }
+
+        const previewIcon = preview.querySelector('.preview-icon');
+
+        if (!iconName) {
+            previewIcon.innerHTML = '<p>Seçim yapın</p>';
+            previewIcon.classList.remove('active');
+            return;
+        }
+
+        const iconSvgPath = `/icons/phosphor/${iconName}.svg`;
+
+        fetch(iconSvgPath)
+            .then(response => {
+                if (!response.ok) throw new Error('Icon not found');
+                return response.text();
+            })
+            .then(svg => {
+                previewIcon.innerHTML = svg;
+                previewIcon.classList.add('active');
+                console.log('✅ Icon preview updated:', iconName);
+            })
+            .catch(error => {
+                previewIcon.innerHTML = `<p>❌ Hata</p>`;
+                console.error('❌ Icon load error:', iconName, error);
+            });
+    }
+
+    // Icon selector change event - ADD THIS AFTER EVENT LISTENERS
+    const iconSelector = document.getElementById('productNavbarIcon');
+    if (iconSelector) {
+        iconSelector.addEventListener('change', function(e) {
+            console.log('Icon selected:', e.target.value);
+            updateIconPreview(e.target.value);
+        });
     }
 
     // Open edit product modal
@@ -291,14 +387,17 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('productTitle').value = product.title;
         document.getElementById('productSlug').value = product.slug;
         document.getElementById('productShortDescription').value = product.shortDescription;
-        document.getElementById('productDescription').value = product.description;
+        setProductDescriptionContent(product.description);
         document.getElementById('productImages').value = (product.images || []).join('\n');
         document.getElementById('productKeyFeatures').value = (product.keyFeatures || []).join('\n');
+        document.getElementById('productNavbarIcon').value = product.navbarIconName || '';
         document.getElementById('productIsActive').checked = product.isActive;
 
         // Update character counters
         document.getElementById('shortDescCounter').textContent = product.shortDescription.length;
-        document.getElementById('descCounter').textContent = product.description.length;
+
+        // Update icon preview
+        updateIconPreview(product.navbarIconName || '');
 
         productModal.classList.add('active');
     };
@@ -314,12 +413,22 @@ document.addEventListener('DOMContentLoaded', function () {
     function handleFormSubmit(e) {
         e.preventDefault();
 
+        // Strip HTML tags to get plain text length for validation
+        function stripHtmlTags(html) {
+            const div = document.createElement('div');
+            div.innerHTML = html || '';
+            return div.textContent || div.innerText || '';
+        }
+
+        const descriptionContent = getProductDescriptionContent().trim();
+        const plainTextDescription = stripHtmlTags(descriptionContent);
+
         const productData = {
             id: parseInt(document.getElementById('productId').value) || 0,
             title: document.getElementById('productTitle').value.trim(),
             slug: document.getElementById('productSlug').value.trim(),
             shortDescription: document.getElementById('productShortDescription').value.trim(),
-            description: document.getElementById('productDescription').value.trim(),
+            description: descriptionContent,
             images: document.getElementById('productImages').value
                 .split('\n')
                 .map(img => img.trim())
@@ -328,6 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 .split('\n')
                 .map(feature => feature.trim())
                 .filter(feature => feature.length > 0),
+            navbarIconName: document.getElementById('productNavbarIcon').value.trim(),
             isActive: document.getElementById('productIsActive').checked
         };
 
@@ -336,6 +446,17 @@ document.addEventListener('DOMContentLoaded', function () {
             !productData.description || productData.images.length === 0 || 
             productData.keyFeatures.length === 0) {
             showErrorToast('Lütfen tüm zorunlu alanları doldurun');
+            return;
+        }
+
+        // Validate description plain text length (without HTML tags)
+        if (plainTextDescription.length < 20) {
+            showErrorToast('Açıklama metni en az 20 karakter olmalıdır (şu anda: ' + plainTextDescription.length + ' karakter)');
+            return;
+        }
+
+        if (plainTextDescription.length > 5000) {
+            showErrorToast('Açıklama metni en fazla 5000 karakter olmalıdır (şu anda: ' + plainTextDescription.length + ' karakter)');
             return;
         }
 

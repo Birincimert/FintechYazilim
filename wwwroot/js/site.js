@@ -521,13 +521,17 @@ function initMobileProductsAccordion() {
             desktopProducts.forEach(productEl => {
                 const productHref = productEl.getAttribute('href');
                 const productTitle = productEl.querySelector('.product-title')?.textContent || 'Product';
-                const productImage = productEl.querySelector('.product-image img')?.src || '/images/placeholder.jpg';
+                // Use the same SVG icon as the desktop mega menu instead of fallback placeholder images
+                const productIconWrapper = productEl.querySelector('.navbar-product-icon');
+                const productIconHtml = productIconWrapper ? productIconWrapper.innerHTML : '';
                 
                 const productItem = document.createElement('a');
                 productItem.href = productHref;
                 productItem.className = 'mobile-product-item';
                 productItem.innerHTML = `
-                    <img src="${productImage}" alt="${productTitle}" onerror="this.src='/images/placeholder.jpg'">
+                    <span class="navbar-product-icon mobile-product-icon">
+                        ${productIconHtml}
+                    </span>
                     <span class="mobile-product-item-title">${productTitle}</span>
                 `;
                 

@@ -1,3 +1,6 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
     ViewData["Title"] = "Blog";
 }
@@ -11,10 +14,10 @@
                 <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
                     <div class="hero-badge">
                         <i class="fas fa-newspaper"></i>
-                        <span>Blog & Haberler</span>
+                        <span>@Localizer["HeroBadge"]</span>
                     </div>
-                    <h1 class="hero-title">Fintech Dünyasından<br><span class="gradient-text">Haberler ve İçerikler</span></h1>
-                    <p class="hero-description">Kripto para, blockchain teknolojisi ve dijital finans dünyasındaki en güncel haberler, analizler ve eğitici içerikler.</p>
+                    <h1 class="hero-title">@Localizer["HeroTitle1"]<br><span class="gradient-text">@Localizer["HeroTitle2"]</span></h1>
+                    <p class="hero-description">@Localizer["HeroDescription"]</p>
                 </div>
             </div>
         </div>
@@ -37,7 +40,7 @@
                         <!-- Search Box -->
                         <div class="sidebar-widget search-widget">
                             <div class="search-box">
-                                <input type="text" class="search-input" placeholder="Blog ara..." id="blogSearch">
+                                <input type="text" class="search-input" placeholder="@Localizer["SearchPlaceholder"]" id="blogSearch">
                                 <button class="search-btn">
                                     <i class="fas fa-search"></i>
                                 </button>
@@ -48,11 +51,11 @@
                         <div class="sidebar-widget categories-widget">
                             <h3 class="widget-title">
                                 <i class="fas fa-folder"></i>
-                                Kategoriler
+                                @Localizer["CategoriesTitle"]
                             </h3>
                             <ul class="category-list" id="categoryList">
                                 <li class="category-item active" data-category="all">
-                                    <span class="category-name">Tümü</span>
+                                    <span class="category-name">@Localizer["CategoriesAllLabel"]</span>
                                     <span class="category-count" id="countAll">0</span>
                                 </li>
                             </ul>
@@ -62,7 +65,7 @@
                         <div class="sidebar-widget recent-posts-widget">
                             <h3 class="widget-title">
                                 <i class="fas fa-clock"></i>
-                                Son Yazılar
+                                @Localizer["RecentPostsTitle"]
                             </h3>
                             <div class="recent-posts-list" id="recentPostsList">
                                 <!-- Populated by JavaScript -->
@@ -73,7 +76,7 @@
                         <div class="sidebar-widget tags-widget">
                             <h3 class="widget-title">
                                 <i class="fas fa-tags"></i>
-                                Etiketler
+                                @Localizer["TagsTitle"]
                             </h3>
                             <div class="tags-container" id="tagsList">
                                 <!-- Populated by JavaScript -->
@@ -88,13 +91,13 @@
                     <div class="blog-filter-bar" data-aos="fade-up">
                         <div class="filter-left">
                             <span class="results-count">
-                                <strong id="resultsCount">0</strong> yazı bulundu
+                                <strong id="resultsCount">0</strong> @Localizer["ResultsCountSuffix"]
                             </span>
                         </div>
                         <div class="filter-right">
                             <select class="filter-select" id="sortSelect">
-                                <option value="newest">En Yeni</option>
-                                <option value="oldest">En Eski</option>
+                                <option value="newest">@Localizer["SortNewest"]</option>
+                                <option value="oldest">@Localizer["SortOldest"]</option>
                             </select>
                         </div>
                     </div>
@@ -112,8 +115,8 @@
                     <!-- No Results -->
                     <div class="no-results" id="noResults" style="display: none;">
                         <i class="fas fa-search"></i>
-                        <h3>Sonuç Bulunamadı</h3>
-                        <p>Arama kriterlerinize uygun blog yazısı bulunamadı. Lütfen farklı bir arama deneyin.</p>
+                        <h3>@Localizer["NoResultsTitle"]</h3>
+                        <p>@Localizer["NoResultsDescription"]</p>
                     </div>
                 </div>
             </div>
@@ -128,8 +131,8 @@
                     <div class="col-lg-6 mb-4 mb-lg-0">
                         <div class="newsletter-content">
                             <i class="fas fa-envelope-open-text newsletter-icon"></i>
-                            <h2 class="newsletter-title">Blog Güncellemelerini Kaçırmayın</h2>
-                            <p class="newsletter-description">En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</p>
+                            <h2 class="newsletter-title">@Localizer["NewsletterTitle"]</h2>
+                            <p class="newsletter-description">@Localizer["NewsletterDescription"]</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -137,13 +140,13 @@
                             <div class="form-group">
                                 <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" required>
                                 <button type="submit" class="newsletter-btn">
-                                    <span>Abone Ol</span>
+                                    <span>@Localizer["NewsletterButton"]</span>
                                     <i class="fas fa-arrow-right"></i>
                                 </button>
                             </div>
                             <p class="newsletter-privacy">
                                 <i class="fas fa-lock"></i>
-                                Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.
+                                @Localizer["NewsletterPrivacy"]
                             </p>
                         </form>
                     </div>

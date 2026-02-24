@@ -1397,8 +1397,20 @@ body:not(.mobile-sidebar-open) {
     height: 250px;
   }
 
+  /* Keep floating cards visible on tablets but ensure they stay within the
+     viewport and do not break the layout */
   .floating-card {
-    display: none;
+    max-width: 260px;
+  }
+
+  .card-1 {
+    top: 12%;
+    left: 0;
+  }
+
+  .card-2 {
+    bottom: 12%;
+    right: 0;
   }
 
   /* Solutions CTA */
@@ -1524,8 +1536,21 @@ body:not(.mobile-sidebar-open) {
     border-radius: 6px;
   }
 
-  .floating-card {
+  /* On mobile, hide only the first card and pin the "Fast Trade" card
+     to the top-right of the chart area with the same floating animation */
+  .card-1 {
     display: none !important;
+  }
+
+  .card-2 {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    display: flex;
+    max-width: 70%;
+    padding: 0.75rem 1.25rem;
+    z-index: 5;
   }
 
   /* Solutions Section */

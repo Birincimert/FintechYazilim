@@ -19,18 +19,20 @@ public class ProductDetailViewModel
     [StringLength(500, MinimumLength = 10, ErrorMessage = "Kısa açıklama 10-500 karakter arasında olmalıdır")]
     public string ShortDescription { get; set; } = string.Empty;
     
-    [Required(ErrorMessage = "Açıklama gereklidir")]
-    [StringLength(5000, MinimumLength = 20, ErrorMessage = "Açıklama 20-5000 karakter arasında olmalıdır")]
+     [Required(ErrorMessage = "Açıklama gereklidir")]
     public string Description { get; set; } = string.Empty;
     
     [MinLength(1, ErrorMessage = "En az bir görsel gereklidir")]
     [MaxLength(10, ErrorMessage = "En fazla 10 görsel eklenebilir")]
     public List<string> Images { get; set; } = new();
-    
+
     [MinLength(1, ErrorMessage = "En az bir özellik gereklidir")]
     [MaxLength(20, ErrorMessage = "En fazla 20 özellik eklenebilir")]
     public List<string> KeyFeatures { get; set; } = new();
-    
+
+    [StringLength(100, ErrorMessage = "Navbar icon adı en fazla 100 karakter olabilir")]
+    public string NavbarIconName { get; set; } = string.Empty;
+
     public bool IsActive { get; set; } = true;
     
     [Range(0, int.MaxValue, ErrorMessage = "Sıralama değeri 0 veya daha büyük olmalıdır")]

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<!-- Hero Section -->
+	<data name="HeroBadge" xml:space="preserve">
+		<value>Blog &amp; News</value>
+	</data>
+	<data name="HeroTitle1" xml:space="preserve">
+		<value>News and Content from the</value>
+	</data>
+	<data name="HeroTitle2" xml:space="preserve">
+		<value>Fintech World</value>
+	</data>
+	<data name="HeroDescription" xml:space="preserve">
+		<value>Latest news, analysis and educational content from the world of cryptocurrency, blockchain technology and digital finance.</value>
+	</data>
+	<!-- Search Box -->
+	<data name="SearchPlaceholder" xml:space="preserve">
+		<value>Search blog...</value>
+	</data>
+	<!-- Sidebar Widgets -->
+	<data name="CategoriesTitle" xml:space="preserve">
+		<value>Categories</value>
+	</data>
+	<data name="CategoriesAllLabel" xml:space="preserve">
+		<value>All</value>
+	</data>
+	<data name="RecentPostsTitle" xml:space="preserve">
+		<value>Recent Posts</value>
+	</data>
+	<data name="TagsTitle" xml:space="preserve">
+		<value>Tags</value>
+	</data>
+	<!-- Filter Bar -->
+	<data name="ResultsCountSuffix" xml:space="preserve">
+		<value>posts found</value>
+	</data>
+	<data name="SortNewest" xml:space="preserve">
+		<value>Newest</value>
+	</data>
+	<data name="SortOldest" xml:space="preserve">
+		<value>Oldest</value>
+	</data>
+	<!-- No Results -->
+	<data name="NoResultsTitle" xml:space="preserve">
+		<value>No Results Found</value>
+	</data>
+	<data name="NoResultsDescription" xml:space="preserve">
+		<value>No blog posts matching your search criteria were found. Please try a different search.</value>
+	</data>
+	<!-- Newsletter Section -->
+	<data name="NewsletterTitle" xml:space="preserve">
+		<value>Don't Miss Blog Updates</value>
+	</data>
+	<data name="NewsletterDescription" xml:space="preserve">
+		<value>Subscribe to our newsletter to stay informed about our latest blog posts and exclusive content.</value>
+	</data>
+	<data name="NewsletterButton" xml:space="preserve">
+		<value>Subscribe</value>
+	</data>
+	<data name="NewsletterPrivacy" xml:space="preserve">
+		<value>We respect your privacy. You can unsubscribe at any time.</value>
+	</data>
+</root>

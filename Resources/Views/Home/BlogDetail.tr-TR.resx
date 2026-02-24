@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<!-- Back Link -->
+	<data name="BackLink" xml:space="preserve">
+		<value>Blog Sayfasına Dön</value>
+	</data>
+	<!-- Social Share -->
+	<data name="ShareTitle" xml:space="preserve">
+		<value>Bu Yazıyı Paylaş</value>
+	</data>
+	<data name="ShareButtonTwitter" xml:space="preserve">
+		<value>Twitter</value>
+	</data>
+	<data name="ShareButtonFacebook" xml:space="preserve">
+		<value>Facebook</value>
+	</data>
+	<data name="ShareButtonLinkedIn" xml:space="preserve">
+		<value>LinkedIn</value>
+	</data>
+	<data name="ShareButtonWhatsApp" xml:space="preserve">
+		<value>WhatsApp</value>
+	</data>
+	<data name="ShareButtonCopyLink" xml:space="preserve">
+		<value>Linki Kopyala</value>
+	</data>
+	<!-- Related Posts -->
+	<data name="RelatedPostsTitle" xml:space="preserve">
+		<value>İlgili Yazılar</value>
+	</data>
+	<!-- Newsletter Section -->
+	<data name="NewsletterTitle" xml:space="preserve">
+		<value>Blog Güncellemelerini Kaçırmayın</value>
+	</data>
+	<data name="NewsletterDescription" xml:space="preserve">
+		<value>En yeni blog yazılarımızdan ve özel içeriklerimizden haberdar olmak için e-bültenimize abone olun.</value>
+	</data>
+	<data name="NewsletterButton" xml:space="preserve">
+		<value>Abone Ol</value>
+	</data>
+	<data name="NewsletterPrivacy" xml:space="preserve">
+		<value>Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.</value>
+	</data>
+	<!-- Toast Notification -->
+	<data name="LinkCopiedMessage" xml:space="preserve">
+		<value>Link panoya kopyalandı!</value>
+	</data>
+</root>

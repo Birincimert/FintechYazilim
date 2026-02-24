@@ -3,6 +3,10 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" />
+}
+
 <!-- Category Management Page -->
 <div class="admin-category-container">
     <!-- Header -->
@@ -40,6 +44,7 @@
                 <div class="category-list-header">
                     <input type="text" class="search-input" id="categorySearch" placeholder="Kategori ara...">
                     <span class="result-count">Toplam: <span id="categoryCount">0</span> kategori</span>
+                    <span class="drag-hint">Sıralamak için sürükleyin</span>
                 </div>
 
                 <div class="category-list" id="categoryList">
@@ -82,11 +87,33 @@
                         <textarea class="form-control" id="categoryDescription" rows="4" placeholder="Detaylı kategori açıklaması" required></textarea>
                     </div>
 
-                    <!-- Icon -->
+                    <!-- Navbar Icon -->
                     <div class="form-group">
-                        <label for="categoryIcon">İkon (Font Awesome Class) *</label>
-                        <input type="text" class="form-control" id="categoryIcon" placeholder="fas fa-chart-line" required>
-                        <small class="form-text">Örnek: fas fa-bolt, fas fa-shield-alt, fas fa-puzzle-piece</small>
+                        <label for="categoryNavbarIcon">Navbar İkonu (Phosphor) *</label>
+                        <div class="icon-selector-wrapper">
+                            <select id="categoryNavbarIcon" class="form-control" required>
+								<option value="">-- İkon Seçin --</option>
+								<!-- Only list icons that exist under wwwroot/icons/phosphor -->
+								<option value="speedometer">⚡ HFT (Speedometer)</option>
+								<option value="laptop">💻 CRM & Back Office (Laptop)</option>
+								<option value="funnel-simple">🔍 Diğer Ürünler (Funnel Simple)</option>
+								<option value="lightning">⚡ Hızlı (Lightning)</option>
+								<option value="safe">🛡️ Güvenli (Safe)</option>
+								<option value="puzzle">🧩 Entegrasyon (Puzzle)</option>
+								<option value="trending-up">📈 Yükselen (Trending Up)</option>
+								<option value="shield-check">✅ Güvenlik (Shield Check)</option>
+								<option value="database">🗄️ Veri (Database)</option>
+								<option value="wallet">💼 Cüzdan (Wallet)</option>
+								<option value="swap">🔄 Takas (Swap)</option>
+								<option value="currency">💱 Para (Currency)</option>
+							</select>
+                            <div id="categoryIconPreview" class="icon-preview">
+                                <div class="preview-icon">
+                                    <p>Seçim yapın</p>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="form-text">Navbar'da görüntülenecek Phosphor ikonu</small>
                     </div>
 
                     <!-- Header Image -->
@@ -161,5 +188,7 @@
 </div>
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
     <script src="~/js/admin-category-management.js" asp-append-version="true"></script>
 }
